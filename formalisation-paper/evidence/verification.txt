@@ -1,0 +1,94 @@
+Verification of the December 2026 source edition
+
+Run from the repository root with the pinned dependencies available.
+    bash scripts/verify.sh --full
+
+Lean (version 4.21.0, arm64-apple-darwin23.6.0, commit 6741444a63ee, Release)
+Mathlib 308445d7985027f538e281e18df29ca16ede2ba3
+Python 3.15.2
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+Macaulay2 1.26.06
+
+Build and inputs
+
+The local build started with no project build directory. It reused the
+pinned dependency checkouts and their build caches. All 573 library
+modules, including the root, were built from source. The library does
+not import the numerical checks or the supplementary proof files.
+
+The source manifest lists 665 files. The 18-file comparison manifest
+and 14-file computation manifest were checked separately. SHA256SUMS
+at the repository root covers the source manifest, this record and both
+reading copies. Recompiled PDF bytes may vary with build metadata.
+
+Library axiom audit and Lean kernel replay
+
+Checked 12444 theorem declarations in 573 project modules. Axioms [propext, Quot.sound, Classical.choice]
+Checked 15778 distinct declarations from 573 project modules
+Found 12444 theorem entries, including 97 identical repeats
+Kernel replay succeeded
+
+The 12,347 distinct theorem names include generated and private ones.
+Replay excludes unsafe and partial compiler code. The external
+dependencies form the starting environment for the library replay.
+
+Selected checked declarations
+
+'HilbertModality.classificationStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.presentationStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.exactTwoStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.finiteClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.residualBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.higherModalityBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Verification.lawOrbit_open_in_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Verification.stratum_finite_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Verification.stratum_le_of_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Counts.f_formula_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Counts.f_sharp_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Counts.count_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Counts.count_at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.Counts.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separate replays over the imported library and Mathlib
+
+Replayed 22 declarations in 3 project checks, including 19 theorem names
+Replayed 65 declarations in 7 supplements, including 65 theorem names
+Both reported only propext, Quot.sound and Classical.choice.
+The recomputed dependency table matched evidence/dependencies.txt.
+The following two results in scripts/ReviewClassification.lean are
+separate from the replay totals.
+
+'RevisionReview.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevisionReview.narrow_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent arithmetic and transcription checks
+
+28 syntax, boundary and example checks passed
+16384 candidates, 178 finite, 72 one, 3 exact two, 509 other excluded
+Macaulay vs lexicographic extension counts: 2048 pairs
+Through length 15: all 762 keys, threshold labels and positive rows agree
+Rows A, B, E, F through k = 120: all 6512 boundary inputs agree
+Lengths 1–256: all 68005 listed functions agree, covering field, F1–F12 and A–G
+Printed TeX verified against 68005 listed functions through length 256
+1792 row coefficients, 60 initial entries, 36 starting entries and 12 residue corrections agree
+Finite and combined formulas, preceding failures, recurrence and length 35 agree
+All admissible inputs through length 43 agree with counts.txt and the union test
+Full truncations and quadratic correction through 100000 passed.
+Exact word and parameter rank comparisons by jump {0: 3, 1: 7, 2: 30}
+All 16 markings have rank 15. A flipped selector has support 2.
+Checked 125 numerical bounds, including b=9, c=5.
+Checked 3283 samples. 0 to inspect.
+
+The separate Macaulay2 run described in Appendix C reproduced all 40
+rows and the final message of computations/Witness.txt byte for byte.
+These numerical checks apply to the tested inputs.
+
+Manuscripts
+
+Both papers compiled from their supplied sources with pdfLaTeX and
+BibTeX. The mathematical paper has 88 pages and the formalisation report
+has 23. Neither build reported an unresolved reference or citation.
+
+5985962af942fc0f09da0aefa324c9d2dc0c28d141c1cffed32dcfa79a9076ef  formalisation-paper/evidence/sources.sha256
+fda61a0c6e96248f6eb6c3590d8cab378aed4dd0a576eb0498725252ad61ef16  manuscript/main.pdf
+97980db616c9c859a29dbc5057254eed6e54b5c6cb145157c325ca59ca923963  formalisation-paper/main.pdf

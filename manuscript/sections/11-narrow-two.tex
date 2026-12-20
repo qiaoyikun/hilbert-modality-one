@@ -1,0 +1,389 @@
+\section{The two-output rows: four generators and sharpness}\label{sec:narrow-two}
+
+We continue the study of the functions
+\[
+ H=(1,n,2^{[k-1]},1^{[s]}),\qquad n\ge3,\quad k\ge2,\quad s\ge0,\quad e=k+s.
+\]
+The finite cases and the lower bound one for $n=3$ are in
+Section~\ref{sec:three-two-outputs}. We determine the remaining
+bounds and treat all $n\ge4$.
+
+\begin{theorem}[Row E]\label{thm:row-E}
+Let \(H=(1,3,2^{[k-1]},1^{[s]})\) with \(k\ge2\) and \(s\ge0\). Then \(\mu(H)=1\) exactly for the functions of row~E, that is, for \(k\ge3\) with either \(s=0\) and \(k\equiv2\pmod3\), or \(s>0\), \((k,s)\notin\{(3,1),(4,2)\}\) and \(s\notin[3,2k-7]\). Moreover, \(\mu(H)=0\) exactly for the functions (F9) and (F10), that is, for \(k=2\), or for \(k\ge3\), \(s=0\) and \(k\not\equiv2\pmod3\); and \(\mu(H)\ge2\) otherwise.
+\end{theorem}
+
+\begin{theorem}[Row F]\label{thm:row-F}
+Let \(H=(1,4,2^{[k-1]},1^{[s]})\) with \(k\ge2\) and \(s\ge0\). Then \(\mu(H)=1\) if and only if \(k=2\) or \(s=0\); in all other cases \(\mu(H)\ge2\).
+\end{theorem}
+
+\begin{proposition}\label{prop:h2-two-many}
+For every \(n\ge5\), \(k\ge2\) and \(s\ge0\), the function \(H=(1,n,2^{[k-1]},1^{[s]})\) satisfies \(\mu(H)\ge2\).
+\end{proposition}
+
+\begin{theorem}[Exact modality two]\label{thm:exact-two}
+Let \(H=(1,3,2^{[k-1]},1^{[s]})\) with \(k\ge3\) and \(s\ge0\). If \(H\) is neither in row~E nor one of the functions (F9), (F10), then \(\mu(H)=2\). Equivalently, this is the case precisely for \((k,s)=(3,1)\), \((4,2)\), or \(3\le s\le2k-7\).
+\end{theorem}
+
+\subsection{Normal forms and two obstructions after a drop}\label{subsec:gf-normal-forms}\label{subsec:gf-obstructions}
+
+Use Lemmas~\ref{lem:leading-relation} and~\ref{lem:gf-leading}
+for $k\ge3$. In the double case recall
+\[
+ \rho=k-1,\quad t=s+1,\quad e=\rho+t,\quad R=x^\rho y,\quad X=x^e.
+\]
+For the two lower bounds take $s\ge1$, $K=0$ and $x^{\rho-1}y^2=0$
+in~\eqref{eq:gf-double}. We compare arbitrary generator images
+as in~\eqref{eq:gf-tangent}--\eqref{eq:gf-W}. Primes indicate
+source data viewed in the target. Write $D(x)$ for the pure part
+of $V_2$ and $D_i=[x^i]D$.
+
+\paragraph{The endpoint pair.}
+Let \(E=\C y\oplus Z\) and \(r=n-1\). Prescribe the entire product on \(E\) by two arbitrary symmetric forms:
+\begin{equation}\label{eq:gf-pair}
+ ij=C(i,j)R+T(i,j)X,\qquad i,j\in E.
+\end{equation}
+This is a family in \eqref{eq:gf-double} of dimension \(r(r+1)\) with the extra vanishing of this subsection. In \((x')^k\) any product containing a factor in $Z$ or two $y$ factors vanishes. Its pure part is \(x^k\) times a unit, and its mixed part can only be a multiple of \(R\). Thus \((x')^ky'=0\) forces \(\operatorname{ord}D\ge t\). The mixed coefficients below \(R\) in the square of \(y'\) force \(\operatorname{ord}D\ge\rho\) as well, since the mixed part there is twice \(D\) times \(y\) times a unit. Here the transported \(R'=(x')^\rho y'\) has no term below degree \(k\). We get
+\[
+ R'=a^\rho(bR+D_t X).
+\]
+Indeed all terms with two \(y\) factors in this word vanish, and the leading degree of \(D\) suffices for the pure part.
+
+Let \(L\) on \(E\) be given by \(y\mapsto b y+h\), \(z\mapsto Pz\), and let \(\eta\) be the covector dual to \(y\) killing \(Z\). Using \eqref{eq:gf-W} we obtain
+\begin{equation}\label{eq:gf-paircmp}
+ \begin{aligned}
+ a^\rho b\,C' &=L^t C L+2bD_\rho\,\eta^2,\\
+ a^e T'+a^\rho D_t C' &=L^t T L+[x^e]D^2\,\eta^2 .
+ \end{aligned}
+\end{equation}
+Higher mixed corrections in \(y'\) have a factor \(xy\) and contribute nothing here because \(\operatorname{ord}D\ge\rho\). The last coefficient of \(D^2\) is zero unless \(\rho=t\), when it is \(D_t^2\). Thus for a fixed target all equivalent pairs depend on at most
+\[
+ 1+(r^2-r+1)+1
+\]
+parameters, namely \(a\), the parabolic matrix \(L\), and \(D_{\max(\rho,t)}\). This gives modality at least \(2r-3=2n-5\). In particular all \(n\ge4\) are excluded, and \(n=3\) always has positive modality.
+
+When \(t=\rho\) the target has automorphisms scaling \(x\) by \(\lambda\) and \(E\) by \(\lambda^\rho\). This follows directly from \(e=2\rho\) and \eqref{eq:gf-pair}. Postcomposition sets \(a=1\), improving the lower bound by one. Even \(n=3\) is now excluded. In the original variables this is \(s=k-2>0\).
+
+\paragraph{An interior interval.}
+For \(n=3\) and \(3\le s\le2k-7\) put
+\[
+ r=\min(\rho,t)-1,\qquad r\ge3,\quad 2r\ge t+2,\quad r+1\le\rho,\quad 2r+1\le e,
+\]
+and take the two-parameter family
+\begin{equation}\label{eq:gf-interval}
+ y^2=x^r y+x^{2r}(\lambda+x),\qquad
+ yz=dX,\qquad z^2=R,\qquad xz=x^ky=0.
+\end{equation}
+This lies in \eqref{eq:gf-double}, with \(x^{\rho-1}y^2=0\) by \(2r\ge t+2\). Use \eqref{eq:gf-tangent} with \(P=f\) scalar and \eqref{eq:gf-W}.
+
+In any binary word of length at least \(k\) containing at least two \(y\) factors, a mixed output has length greater than \(k\) after reduction, hence vanishes. A pure output requires a substitution of the pure part of \(y^2\) and has degree at least \(k+2r-2>e\). Thus \((x')^ky'=0\) again forces \(\operatorname{ord}D\ge t\) and \(R'=a^\rho(bR+D_t X)\). Now \((z')^2=R'\) gives \(D_t=0\) and \(f^2=a^\rho b\), while \(y'z'=d'X'\) forces \(h=0\) and \(d'a^e=fb\,d\).
+
+Use weights \(1,r\) on \(x,y\). Through weight \(2r+1\) of the square comparison, the relevant parts of \(x',y'\) are
+\[
+ ax+a_2x^2,\qquad b y+b_1xy.
+\]
+Indeed \(D\) starts at order \(t+1\ge r+2\), \(uy\) in \(x'\) has weight at least three, and every product on the right containing a factor in $Z$ vanishes. Reduction of \(y^2\) does not lower weight. Comparing \(x^ry,x^{r+1}y\) in
+\[
+ (y')^2=(x')^r y'+(x')^{2r}(\lambda'+x')
+\]
+gives \(b=a^r\) and \(b_1=ra^{r-1}a_2\). Comparing \(x^{2r},x^{2r+1}\) gives
+\[
+ b^2\lambda=a^{2r}\lambda',\qquad
+ b^2+2bb_1\lambda=a^{2r+1}+2r a^{2r-1}a_2\lambda'.
+\]
+Thus \(\lambda'=\lambda\), \(a=b=1\) and \(d'=\pm d\), as required for two parameters. Both signs are realized by scaling \(z\).
+
+The union of the two obstructions for \(n=3\) is exactly \((3,1)\), \((4,2)\) and the interval \(3\le s\le2k-7\): \(t=\rho\) means \(s=k-2\), which for \(k\ge5\) already lies in that interval, while \(k=3\) gives \((3,1)\) and \(k=4\) gives \((4,2)\).
+
+\subsection{\texorpdfstring{One and two parameters for $n=3$}{One and two parameters for n=3}}\label{subsec:gf-remaining}\label{subsec:exact-two}
+
+Take $Z=\C z$, so $c,d,l,m$ are scalars.
+For $k\ge3$, $s\ge1$ we prove a uniform upper bound of two,
+then sharpen it to one outside the two obstructions. The latter
+ranges are precisely
+\begin{equation}\label{eq:gf-longer}
+ \text{longer final chain: }t>\rho,\quad t>2\rho-4,
+ \qquad\text{or}\qquad
+ \text{shorter final chain: }t<\rho,\quad t=2,3 .
+\end{equation}
+Indeed the preceding subsection removes \(t=\rho\) and \(4\le t\le2\rho-4\).
+
+\paragraph{Binary coefficients and elementary changes.}
+Let \(x'=xU(x)\), \(y'=yV(x)\), \(z'=fz\), with units \(U,V\) and \(a=U(0)\), \(b=V(0)\). Then
+\[
+ A'(xU)=VA\bmod x^{\rho+1},\qquad B'(xU)=V^2B\bmod x^{e+1},
+\]
+and the multipliers on \(c,d,l,m\) are respectively
+\begin{equation}\label{eq:gf-weights}
+ f/a^\rho,\qquad fb/a^e,\qquad f^2/(a^\rho b),\qquad f^2/a^e .
+\end{equation}
+These changes alone leave at most one binary parameter. If both polynomials are nonzero put \(A=x^rA_0\), \(B=x^jB_0\) with unit factors. For \(j\ne2r\) use
+\[
+ U^{j-2r}=B_0/A_0^2,\qquad V=U^r/A_0
+\]
+to reduce to \(x^r,x^j\). A single nonzero polynomial is even simpler. For \(j=2r\) the reduced possibilities are
+\begin{equation}\label{eq:gf-binary}
+ \begin{aligned}
+ &A=x^r,\quad B=x^{2r}C,\\
+ &\text{or}\quad A=x^r,\quad B=x^{2r}(C+x^i),\qquad
+ C\ne0,\quad 1\le i\le\min(\rho-r,e-2r).
+ \end{aligned}
+\end{equation}
+To see the precision bound take the ratio \(B_0/A_0^2\) through the displayed minimum. If constant there, choose the higher coefficients of the shorter factor to extend the constant ratio, since the factors are units and complex square roots exist. Otherwise choose any lifts and write the ratio as \(C+x^iL\) with \(L\) a unit. Use \(U^i=L\) and again \(V=U^r/A_0\). All unit roots and inverses in this proof use finite truncations, with arbitrary nonzero constant roots. This gives \eqref{eq:gf-binary} including the last accessible coefficient.
+
+When \(K\ne0\), \eqref{eq:gf-double} gives \(c=l=0\). The shift \(z\mapsto z-(d/K)R\) clears \(d\) without changing \(m\), as \(zR=R^2=0\). Apply the binary reduction and then scale \(z\) to normalize \(m\). This suffices in either range of \eqref{eq:gf-longer}.
+
+For \(K=0\) use three further changes. Write \(S=[x^{t+1}]B\). The following are exact modulo the indicated truncations of \(A,B\).
+
+1. Adding \(hz\) to \(y\) sends
+\begin{equation}\label{eq:gf-hz}
+ c\mapsto c+hl,\qquad d\mapsto d+hm,\qquad
+ A\mapsto A+(2hc+h^2l)x^\rho,\qquad
+ B\mapsto B+(2hd+h^2m)X .
+\end{equation}
+2. Adding a pure \(D(x)\) of order at least \(t\) to \(y\) sends
+\begin{equation}\label{eq:gf-D}
+ A\mapsto A+2D,\qquad B\mapsto B-AD-D^2,\qquad
+ d\mapsto d-cD_t,\qquad m\mapsto m-lD_t .
+\end{equation}
+Indeed \(R'=R+D_tX\), and \(x^kD=0\).
+3. Taking
+\begin{equation}\label{eq:gf-vz}
+ x'=x+vz,\qquad z'=z-vl x^{\rho-1}y-vm x^{e-1},\qquad y'=y
+\end{equation}
+only changes \(d\), to
+\[
+ d-vlS.
+\]
+In fact \(x^{\rho-1}y^2=SX\) since \(K=0\). The added terms in \(z'\) square to zero and cancel \(vz^2\) in \(x'z'\). In the binary relation \((x')^2-x^2\) is terminal, killed by \(y\), and every power of order at least three stays fixed. This verifies the change also at \(\rho=2\).
+
+If \(c=l=0\) use \eqref{eq:gf-hz} to clear \(d\) whenever \(m\ne0\). Apply the binary reduction, then normalize the one possible remaining \(m\) or \(d\) by \(f\). We may henceforth assume either \(l\ne0\) or \(l=0\), \(c\ne0\).
+
+\paragraph{The uniform bound.}
+The split case and the exceptional double case with $x^ky$ surviving
+have finitely many types. In~\eqref{eq:gf-double} only $K=0$,
+$(c,l)\ne(0,0)$ remains. If $l\ne0$, take $h=-c/l$
+in~\eqref{eq:gf-hz} and then $D=(m/l)x^t$ in~\eqref{eq:gf-D}
+to clear $c,m$. If $l=0$, use $D=(d/c)x^t$ to clear $d$.
+These changes preserve $K=0$. Binary reduction preserves the
+new zeros and leaves at most one coefficient $C$ in~\eqref{eq:gf-binary}.
+Scaling $z$ fixes $l$ or $c$ at one, leaving at most $d$ or $m$.
+
+For fixed indices the radical basis
+$x,\ldots,x^e,y,xy,\ldots,x^\rho y,z$ gives polynomial tables
+in these two parameters. For example $(x^iy)(x^jy)=x^{i+j}(Ay+B)$
+with cutoffs $x^ky=x^{e+1}=0$. The indices have finite ranges
+and root choices need only be made for each algebra separately.
+Lemma~\ref{lem:counting}(i) gives $\mu(H)\le2$.
+
+We now refine the reductions in~\eqref{eq:gf-longer}, starting again
+with $K=0$, $(c,l)\ne(0,0)$.
+\paragraph{The longer range of \eqref{eq:gf-longer}.}
+For \(l\ne0\) use \eqref{eq:gf-hz} to clear \(c\), and \eqref{eq:gf-D} with a multiple of \(x^t\) to clear \(m\). The latter leaves \(A\) unchanged since \(t>\rho\). If the resulting \(S\ne0\), clear \(d\) by \eqref{eq:gf-vz}. Reduce \(A,B\) as before and scale \(l\) to one. Apart from \eqref{eq:gf-binary}, only \(d\) can remain. In the constant case of \eqref{eq:gf-binary}, the further scaling \(b=a^r\), \(f^2=a^\rho b\) fixes \(l\) and the binary data and has weight
+\[
+ (3r-\rho-2t)/2
+\]
+on \(d\), nonzero since \(r\le\rho<t\). Here and below rational weights mean the corresponding integer weights after taking a power parameter. In the nonconstant case of \eqref{eq:gf-binary} one has \(r\le\rho-1\) and \(2r\ge t+1\) since \(K=0\). Together with \(t>2\rho-4\) these force
+\begin{equation}\label{eq:gf-special}
+ t=2\rho-3,\qquad r=\rho-1,\qquad i=1,\qquad S\ne0 .
+\end{equation}
+Thus \(d\) has already been removed. Only \(C\) can vary.
+
+For \(l=0\), \(c\ne0\) use \eqref{eq:gf-D} first to clear \(d\), then the binary reduction and \eqref{eq:gf-weights} to fix \(c=1\). Outside \eqref{eq:gf-binary} there is at most \(m\). In the constant case of \eqref{eq:gf-binary} the scaling \(b=a^r\), \(f=a^\rho\) fixes \(c\) and gives weight \(\rho-t\) on \(m\), leaving only \(C\). In the nonconstant case \eqref{eq:gf-special} applies. Here \(r\ge3\) because \(t>\rho\). Use \eqref{eq:gf-hz} to change the coefficient of \(x^\rho\) in \(A\) by \(2h\) and restore \(d=0\) by \eqref{eq:gf-D} with a multiple of \(x^t\). The changes to \(B\) have orders at least \(\min(e,r+t,2t)>2r+1\). Thus the coefficient of \(x\) in \(B_0/A_0^2\) becomes \(1-4hC\). Choose \(h=1/(4C)\). This is the entire relevant positive precision because \(\rho-r=1\). We are back in the constant case after the binary reduction and renormalization of \(c\).
+
+\paragraph{The shorter range of \eqref{eq:gf-longer}.}
+For \(l\ne0\) first clear \(c\) by \eqref{eq:gf-hz}. In both remaining branches use \eqref{eq:gf-D} to remove the terms of \(A\) of order at least \(t\). Thus \(A=0\), or \(t=3\) and \(A\) can be scaled to \(x^2\).
+
+If \(A=0\) reduce \(B\) by a unit to \(x^j\) or zero. In the zero case set \(j=3\) just to choose a subgroup of scalings. Preserve \(B\) with \(b^2=a^j\). For \(l\ne0\) scale \(l\) to one and keep \(f^2=a^\rho b\). The two weights on \(m,d\) are
+\[
+ j/2-t,\qquad 3j/4-\rho/2-t .
+\]
+They cannot both vanish, since that would give \(\rho=t\). Hence at most one parameter remains on every support. For \(l=0\), \(c\ne0\) normalize \(c=1\) and take \(f=a^\rho\). The weight \(\rho-t\) on \(m\) is nonzero, which suffices even if \(d\) is arbitrary.
+
+Suppose \(t=3\), \(A=x^2\), so \(\rho\ge4\). Now \(B\) starts at order four and \(S=[x^4]B\). Take \(V(0)=1\) and change
+\[
+ y'=Vy+(1-V)x^2/2,\qquad x'=x,\qquad z'=z .
+\]
+This preserves \(A\) and sends \(\Delta=B+x^4/4\) to \(V^2\Delta\). It can alter \(d,m\) by the rule \eqref{eq:gf-D} with \(D=(1-V)x^2/2\).
+
+If \(S\ne-1/4\) use this change to reduce \(B\) to \(Sx^4\).
+
+For \(l\ne0\) and \(c=0\) use \eqref{eq:gf-vz} to clear \(d\) when \(S\ne0\). Normalize \(l=1\) and keep \(b=a^2\), \(f^2=a^\rho b\). The weight on \(m\) is \(-1\). When \(S=0\) this still leaves at most \(d\), as \(S\) is now fixed.
+
+For \(l=0\), \(c\ne0\) normalize \(c=1\). If \(m\ne0\) clear \(d\) by \eqref{eq:gf-hz} and restore \(A=x^2\) by \eqref{eq:gf-D} with a multiple of \(x^\rho\). The latter has \(D_3=0\). The changes of \(B\) start in degree at least \(\rho+2\ge6\). Thus a further \(\Delta\) normalization can use \(V=1+O(x^2)\), preserving \(d=0\). Keeping \(b=a^2\), \(f=a^\rho\) gives weight \(\rho-3\ne0\) on \(m\). If \(m=0\) instead, the weight on \(d\) is \(-1\). Only \(S\) can vary.
+
+Finally, if \(S=-1/4\) it is a fixed scalar. For \(l\ne0\) remove \(d\) by \eqref{eq:gf-vz}. For \(l=0\), \(c\ne0\), \(m\ne0\) again clear \(d\) by \eqref{eq:gf-hz} and restore \(A\) by a shift of order \(\rho\) in \eqref{eq:gf-D}, without changing \(S\). In the remaining case \(m=0\) leave \(d\) free. Use \(x'=xU\), \(y'=yU^2\) to reduce \(B\) to \(x^4S\) or \(x^4(S+x^i)\) by extracting a root of the unit in the first nonconstant term of \(B/x^4\). These changes preserve all the zero entries just arranged. Normalize \(l\) or \(c\) last by scaling \(z\). At most one of \(m,d\) remains. This finishes the upper bounds for \(n=3\) and \(s\ge1\) in the complement of the two obstructions.
+
+\paragraph{The case \(n=3\), \(s=0\).}
+For $k\ge3$ Theorem~\ref{thm:three-two-finite} gives (F10)
+when $k\not\equiv2\pmod3$. At $k=3j-1$ with $j\ge2$ the only
+infinite family in~\eqref{eq:double-table} occurs at
+$p=2j$, $d=1$, $c=m=0$, $l=\lambda$. The comparison there
+gives exactly $\lambda'=\pm\lambda$, so this family has modality
+one. All other types, including the split ones, form a finite
+list. Together with Proposition~\ref{prop:three-two-tail} and
+the bounds for $s>0$ this proves Theorem~\ref{thm:row-E}.
+
+Consequently the complement of row~E and (F9), (F10) has
+$s>0$ and consists exactly of the two obstructions in
+Subsection~\ref{subsec:gf-obstructions}. Their lower bound and
+the uniform upper bound give Theorem~\ref{thm:exact-two}.
+
+\subsection{Row F: four generators}\label{subsec:rowF}
+
+Now let \(n=4\), \(H=(1,4,2^{[k-1]},1^{[s]})\).
+
+\paragraph{The case \(k=2\).}
+For $s=0$ use Proposition~\ref{prop:e-two}. For $s\ge1$ the
+reductions of Subsection~\ref{subsec:single-two} apply with
+four generators. They give finitely many types except possibly
+for the pure cube in~\eqref{eq:pure-table} with $p=0$.
+
+For the lower bound when \(p=0\) we work more generally with
+\(r=\dim E=n-1\ge3\). Take a basis consisting of \(1,x,\ldots,x^e\),
+the vectors of a basis of \(E\), and \(w\). Write \(X=x^e\) and set
+\[
+ x^{e+1}=0,\qquad xE=0,\qquad w\fm=0,\qquad
+ uv=Q(u,v)w+T(u,v)X\quad (u,v\in E),
+\]
+where \(Q=I\) and \(T=\operatorname{diag}(\lambda_1,\ldots,\lambda_r)\)
+has distinct entries. All triple products of elements of \(\fm\)
+involving \(E\) or \(w\) vanish, giving associativity. The products
+span \(\fm^2=\langle w,x^2,\ldots,x^e\rangle\), and for
+\(3\le i\le e\) they give \(\fm^i=\langle x^i,\ldots,x^e\rangle\).
+
+We show that the first and last equations of \eqref{eq:pure-transform}
+are necessary for every isomorphism between these models.
+The kernel \(E\) of contraction of the pure cubic on tangent vectors
+is intrinsic. Thus, writing the primed generators in the unprimed model,
+\[
+ x'=\alpha x+\tau+p_0(x)+\gamma w,\qquad
+ v'=Pv+q_v(x)+\beta(v)w\quad(v\in E),
+\]
+where \(\alpha\ne0\), \(\tau\in E\), \(P\in\GL(E)\), and \(p_0,q_v\)
+have order at least two. In \(x'v'=0\) the coefficient of \(w\)
+is \(Q(\tau,Pv)\), forcing \(\tau=0\). Hence
+\((\alpha x+p_0)q_v=0\), so \(q_v\in\C X\).
+Moreover \(\soc(A)\cap\fm^2=\langle w,X\rangle\), so
+\(w'=lw+\zeta X\) with \(l\ne0\) by reduction modulo \(\fm^3\).
+Consequently \(u'v'=(Pu)(Pv)\) and \((x')^e=\alpha^e X\).
+Comparing coefficients gives
+\[
+ P^tP=lI,\qquad
+ \alpha^e T'=P^tTP-\zeta I=lP^{-1}TP-\zeta I.
+\]
+The eigenvalues are thus determined up to a permutation and a
+common invertible affine transformation. Set the first two entries
+to \(0,1\) and vary the remaining distinct entries. Each permutation
+then allows at most one affine transformation, giving finite
+parameter fibres. The counting lemma yields
+\(\mu(H)\ge r-2=n-3\), in particular \(\mu(H)\ge1\) for \(n=4\).
+
+For the upper bound return to \(n=4\) with \(p=0\). We now allow
+general \(a,Q,T\) in \eqref{eq:pure-table} and use the generator
+changes realizing \eqref{eq:pure-transform}. First put \(Q\) in a fixed form by rank, and use \(\tau\) to clear \(a\) on a nondegenerate complement of its radical. On the radical \(a\) is zero or a chosen first covector.
+
+For $Q$ of rank three the regular-pencil argument in the proof
+of Proposition~\ref{prop:e-two} reduces the self-adjoint operator
+$Q^{-1}T$ to Jordan data by isometry. Formula~\eqref{eq:pure-transform}
+allows arbitrary affine changes of the eigenvalues via $\alpha,\zeta$,
+leaving at most one parameter among three.
+
+If \(Q\) has rank two, use a hyperbolic plane with matrix \(J\) and one radical coordinate. Write
+\[
+ P=\begin{pmatrix}R&0\\ r&c\end{pmatrix},\qquad
+ R^tJR=lJ,\qquad T=\begin{pmatrix}B&v\\ v^t&u\end{pmatrix}.
+\]
+Require \(\alpha c=l\) if the radical covector is nonzero. Any unwanted plane part of \(a'\) can again be killed by \(\tau\). If \(u\ne0\), the row \(r\) clears \(v\) and \(u\) can be normalized by \(R=tI\), \(l=c=t^2\), \(\alpha=1\). Clear the off-diagonal entry of \(B\) by \(\zeta\). The two diagonal entries have opposite nonzero weights under \(R=\operatorname{diag}(t,t^{-1})\), giving at most one parameter. The same reduction of \(B\) works for \(u=v=0\). If \(u=0\), \(v\ne0\), normalize \(v\) by its support using the two scalings just given, with weights \((3,3)\) and \((1,-1)\) on its entries. Then \(r\) changes \(B\) by the two-dimensional space of symmetrized products of \(v\) with an arbitrary covector. Only one coordinate remains.
+
+If \(Q\) has rank one, take \(Q=\operatorname{diag}(1,0,0)\) and
+\[
+ P=\begin{pmatrix}p_0&0\\ r&S\end{pmatrix},\qquad
+ \alpha=1,\qquad l=p_0^2=S_{11},
+\]
+with \(S\) any invertible lower triangular matrix on the radical. This suffices whether or not the radical covector is zero. Clear \(T_{11}\) by \(\zeta\). The radical block \(T_0\) of \(T\) has finitely many types by triangular congruence. If \(T_0\ne0\) the free column \(r\) changes the cross covector by a space of dimension \(\operatorname{rank}T_0\), leaving at most one coordinate. For \(T_0=0\) the covector transforms by \(p_0S^t\). The two diagonal scalings alone give finitely many supports.
+
+If \(Q=0\), then \(a\) is nonzero. Take \(a\) the first covector and allow every lower triangular \(P\) with \(\alpha=1\), \(l=P_{11}\). This leaves finitely many symmetric matrices up to congruence.
+
+For the triangular claim, induct on the size using the last column. A nonzero last diagonal permits a pivot clearing the other entries by adding the last vector to earlier ones. A zero last column deletes that index. Otherwise choose the latest nonzero index paired with the last vector. Use it to clear the earlier entries of the last column, then the last vector to clear the cross terms and diagonal of that partner. Diagonal rescaling normalizes the resulting pair, and induction applies on the remaining indices. This includes each singular boundary.
+
+Thus for \(k=2\) and \(s\ge1\) every model belongs to one of finitely many one-parameter families. Together with Proposition~\ref{prop:e-two} for \(s=0\), this gives \(\mu(H)=1\) for \(k=2\) and all \(s\ge0\).
+
+\paragraph{The case \(k\ge3\), \(s=0\).}
+Here $e=k$. For $n\ge4$ use~\eqref{eq:gf-split} with
+$\lambda=\beta=\gamma=0$, $m=I$ and $l$ diagonal with distinct
+nonzero entries. In degree two the common kernel is $Z$, and
+$xy=0$ distinguishes the two axes modulo $Z$ up to exchange.
+Since $x'Z'=y'Z'=0$, the corrections to $Z'$ start in degree
+$e-1$. An earlier leading term would survive multiplication by
+one of the axes below degree $e$. Products of corrections vanish since
+$2(e-1)>e$. The endpoints scale separately, so $m,l$ transform
+by simultaneous congruence and independent scalings, up to exchange.
+Thus the $n-2$ eigenvalues are determined up to permutation,
+common scaling and inversion. Fixing the first at one leaves
+finite orbit fibres and gives $\mu(H)\ge n-3$.
+
+For the upper bound take $n=4$.
+\emph{Split.} The changes following Lemma~\ref{lem:gf-leading}
+add $l(v,-)$ to $\beta$ and $m(h,-)$ to $\gamma$, leaving only
+the covectors modulo these images. If both forms are invertible,
+the self-adjoint argument for $k=2$ and independent scalings leave
+at most one parameter. Suppose $l$ alone is invertible, exchanging
+axes if necessary. For rank-one $m$, its defining covector is
+isotropic or nonisotropic for the dual of $l$. Each type gives
+one orbit up to scaling and isometry, as seen in a hyperbolic
+basis. Only one coordinate of $\gamma$ remains. For $m=0$,
+diagonal isometries in that basis leave at most one parameter
+in $\gamma$.
+
+Two rank-one forms are fixed up to finitely many choices by equality or independence of the defining lines, using independent scalings. There are at most two residual covector coordinates, and scaling \(x,y\) by \(t^2\) and \(Z\) by \(t^k\) fixes the forms and scales both coordinates by \(t^{2-k}\). For one rank-one form \(l\) and \(m=0\) take \(l=\operatorname{diag}(1,0)\). The shears adding the second basis vector to the first clear the first coordinate of \(\gamma\) when its second is nonzero. They preserve the residual coordinate of \(\beta\) modulo the image of \(l\). Again at most two coordinates remain before the same common scaling. With both forms zero, two covectors modulo \(\GL(Z)\) have at most one parameter, coming from proportionality. This completes the split bound.
+
+\emph{Double.} Use~\eqref{eq:gf-double} with $A=0$, as in~\eqref{eq:gf-double0}. We first reduce \((m,l,d,c)\) to finitely many choices while leaving \(B\) free (it is allowed to vary again under the shears), including its terminal coefficient; only then do we reduce \(B\). This avoids having to impose the stabilizer of an earlier choice of \(B\) in the resonant cases. This reduction also covers the boundary cases \(k=3\) (where \(B=\theta X\) is terminal) and \(k=4\) (where \(B=x^3\) or \(B=\theta X\)).
+
+Diagonal changes \(x'=ax\), \(y'=by\), \(z'=Pz\) pull the forms and covectors back by \(P\) and multiply them, in the order \(m,l,d,c\), respectively by
+\begin{equation}\label{eq:gf-weights4}
+ a^{-k},\qquad (a^{k-1}b)^{-1},\qquad b/a^k,\qquad a^{1-k}.
+\end{equation}
+For \(u\in\C\), \(v,h\in Z\), tangents \(x+uy+v\), \(y+h\), \(z\) realize
+\begin{equation}\label{eq:gf-shears}
+ \begin{aligned}
+ m'&=m,\qquad l'=l-ku m,\qquad d'=d+m(h,-),\\
+ c'&=c+l(h,-)-m(v,-)-(k+1)u d-ku\,m(h,-).
+ \end{aligned}
+\end{equation}
+Use the binary automorphism $\exp(u\partial)$ from the proof of
+Lemma~\ref{lem:lift}, with $\partial x=y$, $\partial y=B'(x)/2$.
+Add \(v,h\) to the resulting \(x,y\); products of at least three factors are unchanged, so \(X'=X+kuR\), \(R'=R\). In the image of \(z\) add
+\[
+ w(z)x^{k-1}+q(z)x^{k-2}y,\qquad
+ w=-u d-m(v,-),\qquad q=-u c-l(v,-)-u w .
+\]
+This kills \(x'z'\) and adds \(wR\) to \(y'z'\). The corrections square to zero and \(x^{k-2}y^2=0\). Comparing the two components gives \eqref{eq:gf-shears}. The new square error of \(y'\) is terminal. Absorb its pure component as a change in the coefficient of \((x')^k\) in the new polynomial, and kill the remaining mixed component by adding a multiple of \(x^{k-1}\) to \(y'\). Neither operation disturbs \eqref{eq:gf-shears}.
+
+Write \(D_1=\operatorname{diag}(1,0)\), \(D_2=\operatorname{diag}(0,1)\) and use \(J\) for the antidiagonal identity. The following exhausts the ranks.
+
+If \(m\) is nonsingular, \(h,v\) clear \(d,c\). The form \(l\) modulo isometry of \(m\), scalar and addition of a multiple of \(m\) has finitely many types by the two-dimensional self-adjoint calculation of the \(k=2\) case. Both affine operations are available by \eqref{eq:gf-weights4} and \eqref{eq:gf-shears}.
+
+For rank-one \(m\) take \(m=D_1\). The lower triangular group and the shift in \(l\) give \(l=D_2\), \(J\) or \(0\). Indeed if \(l_{22}\ne0\) clear the cross term by a shear, otherwise keep it if present. The first diagonal is removable by the shift and the remaining entry is scalable. Use \(h_1,v_1\) to clear \(d_1,c_1\). For \(l=D_2\), \(h_2\) clears \(c_2\) and \(d_2\) scales nontrivially by \eqref{eq:gf-weights4} with \(P=\operatorname{diag}(p,q)\), \(p^2=a^k\), \(q^2=a^{k-1}b\). For \(l=J\) impose \(p^2=a^k\), \(pq=a^{k-1}b\). The two weights on \(c_2,d_2\) are \(b/p\), \(b^2/(ap)\), independent since their determinant in \((a,b)\) is \((2-k)/2\). For \(l=0\), \(q\) is free, and the two factors have ratio \(b/a\) in the order \(d_2\) to \(c_2\). This gives finite support choices in all three cases.
+
+If \(m=0\) and \(l\) is nonsingular, use \(h\) to clear \(c\). Isometries of \(l\) and common scaling of the covector \(d\) leave finitely many possibilities (for example take \(a=1\), \(b=t^2\), \(P=tI\) for the common scaling).
+
+If \(m=0\), \(l=D_1\), use \(h\) to clear \(c_1\). For \(d_2\ne0\) a lower triangular shear clears \(d_1\), and \(u\) clears \(c_2\) with coefficient \(-(k+1)d_2\). Scale \(d_2\) by the second diagonal. Otherwise the possible \(d_1,c_2\) have independent factors \(pb/a^k\), \(q/a^{k-1}\) with \(p^2=a^{k-1}b\) and \(q\) free.
+
+If \(m=l=0\), the two covectors modulo \(\GL(Z)\) leave only a possible proportionality scalar, scalable by \(b/a\).
+
+Finally \(y\mapsto V(x)y\), with \(V(0)=1\), fixes the reduced four data and takes \(B\) to \(V^2B\). A truncated square root reduces \(B\) to zero or a single monomial with arbitrary nonzero coefficient. Thus even with both covectors active and with any exceptional weight on the polynomial, only one parameter can remain.
+
+Hence \(\mu(H)\le1\) for \(k\ge3\), \(s=0\); combined with the split lower bound this gives \(\mu(H)=1\).
+
+\paragraph{The case $k\ge3$, $s\ge1$.}
+The endpoint family~\eqref{eq:gf-pair} gives $\mu(H)\ge2n-5=3$
+for $n=4$. This proves Theorem~\ref{thm:row-F}.
+
+\subsection{At least five generators}\label{subsec:n-ge-5}
+
+For $n\ge5$, Proposition~\ref{prop:e-two} gives the bound two
+at $(k,s)=(2,0)$. The pure-cube family for $k=2$, $s>0$ and
+the split family for $k\ge3$, $s=0$ both give $n-3\ge2$ by the
+eigenvalue counts above. For $k\ge3$, $s>0$ use the stronger
+bound $2n-5$ from~\eqref{eq:gf-pair}. This proves
+Proposition~\ref{prop:h2-two-many}.

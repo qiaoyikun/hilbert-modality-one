@@ -1,0 +1,122 @@
+\section{Formal verification in Lean}\label{app:lean}
+
+\providecommand{\leanname}[1]{{\small\nolinkurl{#1}}}
+\subsection{Statements and definitions}\label{subsec:lean-statements}
+
+In the namespace \leanname{HilbertModality}, \leanname{fiveStatements}
+proves the conjunction of the first five assertions specified in
+\leanname{Statements.lean}. The counts are separate. The proofs
+over $\C$ sometimes use different normal forms or witnesses.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical assertion & Proof declaration \\
+\midrule
+Proposition~\ref{prop:admissibility}, including lex existence & \leanname{admissibilityStatement}\\
+Proposition~\ref{prop:finite-iff-zero}, finiteness equivalence & \leanname{finitenessCriterion}\\
+Theorem~\ref{thm:modality}, law and presentation comparison & \leanname{presentationStatement}\\
+Theorem~\ref{thm:main}, including the narrow complement & \leanname{classificationStatement}\\
+Theorem~\ref{thm:exact-two}, both directions & \leanname{exactTwoStatement}\\
+\midrule
+Theorem~\ref{thm:count-one}, modality one & \leanname{Counts.count_one}\\
+Theorem~\ref{thm:count-at-most-one}, combined count & \leanname{Counts.count_at_most_one}\\
+Corollary~\ref{cor:counts}, all four parts & \leanname{Counts.counts}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Conventions.}
+A well-formed \leanname{HF} starts with $1$, has positive entries
+and is read as zero past its end. In a \leanname{LocalModel},
+\leanname{HasHilbert} tests ordinary ideal powers. The difference
+inequality in the growth proof is \leanname{Lex.raise_split}. The lex quotient kills
+degrees above $e$, so factors through $T$.
+
+\leanname{affineDim} uses the Krull dimension of the coordinate ring
+of the closure, with a separate bottom value for the empty set.
+\texttt{ModalityAtLeast H r} means some nonempty $X_j$ has
+$\dim X_j\ge j+r$. Exact modality $r$ also excludes $r+1$.
+
+For every well-formed list with $e\ge1$, even with empty loci,
+Lean proves orbit correspondence, \eqref{eq:incidence} and equality
+of all thresholds. The shift \leanname{transportShift} holds for
+arbitrary invariant subsets. In \leanname{familyThresholds} a
+transversal meets each orbit finitely. An inverse coordinate and
+an irreducible component give the closed affine source of a
+\leanname{LawFamily}.
+
+\paragraph{Finiteness.}
+\leanname{FinitelyManyClasses} requires finitely many representatives.
+Lean compares minimal primes of orbit and stratum closures for
+Proposition~\ref{prop:finite-iff-zero}. Its additional clauses
+are checked in the namespace \leanname{Verification}.
+In \leanname{Checks/OrbitOpenness.lean}, \leanname{lawOrbit_open_in_closure}
+proves $\overline O\setminus O$ algebraic for every bilinear law orbit.
+In \leanname{Checks/Proofs.lean}, \leanname{stratum_finite_of_zero}
+restricts a finite orbit cover to each stratum.
+
+\subsection{The lists and the order of proof}\label{subsec:lean-lists}
+
+\leanname{finiteTemplate_iff_shape} and \leanname{oneTemplate_iff_shape}
+identify \leanname{FiniteShape} and \leanname{OneShape} with the tests
+in \leanname{Tables.lean}. These reconstruct and compare the entire
+list. For B and C see \leanname{bRange_iff_indices} and
+\leanname{cRange_iff_indices}. In E, \leanname{narrow_off_lists_iff}
+separates the exceptional pairs from $3\le s$, $s+7\le2k$.
+
+The theorem \leanname{intrinsicFiniteClassification} combines
+\leanname{FiniteTemplate.finite} and infinitude off the finite list.
+Admissibility and disjointness then give \leanname{OneTemplate.lower}.
+Off both lists \leanname{remainingCases} gives the lower bound two.
+The result with free indices is \leanname{modality_at_most_one_iff_shape}.
+
+\subsection{Methods and counts}\label{subsec:lean-methods}
+
+\leanname{Infinitesimal.Bound} is the two-derivation hypothesis of
+Proposition~\ref{prop:infinitesimal-lifting}. Where we use smooth
+transversality, \leanname{Infinitesimal.upper} differentiates equations
+for finite sets of coordinate values, first making their roots simple.
+\leanname{Verification.stratum_le_of_lifting} gives the stratum bound.
+Twisted scalars give \leanname{Infinitesimal.intrinsic}, used in B
+and E. The differential test is separate.
+For nets, \leanname{Ternary.Net.Extension.short} extends a law by a
+cocycle and descends a lift modulo the third power.
+Proposition~\ref{prop:e-two} extends a family of ideals.
+
+For lower bounds, \leanname{Infinitesimal.fromLaw} and
+\leanname{Infinitesimal.lower} prove finiteness of fibres over
+entire orbits. For upper bounds, \leanname{modalityAtMost_of_polynomial_tables}
+uses a finite collection of polynomial tables covering all models.
+In \leanname{Narrow.allPositive} two parameters suffice for $k\ge2$, $s\ge1$.
+\leanname{Examples.filteredExample} checks the Hilbert function,
+common initial ideal and nonisomorphism in Subsection~\ref{subsec:B-k3}.
+
+The counts concern distinct admissible lists of fixed sum and include
+the seven series, least eventual period and sharp cutoffs.
+In \leanname{Checks/Counts.lean}, \leanname{f_formula_17} proves
+the finite formula from $17$ and \leanname{f_sharp_17} its failure
+at $16$. The injection \leanname{Counts.sparseKey} bounds the
+exceptional set, with real cutoffs in \leanname{Counts.exceptional_real}.
+Singmaster's conjecture remains open.
+
+\subsection{Reproducing the verification}\label{subsec:lean-verification}
+
+In \leanname{HilbertModality} with the pinned Lean and Mathlib 4.21.0, run
+\begin{small}
+\begin{verbatim}
+lake build
+for f in Proofs OrbitOpenness Examples Counts Audit; do
+  lake env lean -DautoImplicit=false "Checks/$f.lean" || exit 1
+done
+lake env lean -DautoImplicit=false --run Checks/Replay.lean
+\end{verbatim}
+\end{small}
+The library audit covers private and generated theorems and permits
+only \leanname{propext}, \leanname{Classical.choice} and
+\leanname{Quot.sound}. In a fresh environment over external dependencies
+the kernel replay checks the library declarations, merging identical
+copies and omitting unsafe or partial compiler code. It rejects any
+excluded theorem. The additional check files run separately.

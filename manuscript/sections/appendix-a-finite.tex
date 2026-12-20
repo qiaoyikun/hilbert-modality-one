@@ -1,0 +1,86 @@
+\section{Finiteness and one-parameter witnesses}\label{app:finite-list}
+
+\begin{theorem}[The finite list]\label{thm:finite-list}
+An admissible $H$ has finitely many isomorphism classes if and only
+if $\mu(H)=0$, equivalently if $H=(1)$ or $H$ occurs in
+Table~\ref{tab:finite-sources}.
+\end{theorem}
+
+\begin{proof}
+Combine Proposition~\ref{prop:finite-iff-zero} with
+Theorem~\ref{thm:main}(i). The last column of
+Table~\ref{tab:finite-sources} gives the individual finiteness proofs.
+\end{proof}
+
+Table~\ref{tab:row-witnesses} locates a family for each positive row.
+A parameter may have finite identifications, as the examples below show.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{0.9\textwidth}@{}}
+\toprule
+Row & Witness or construction \\
+\midrule
+A & $\C[x,z]/(x^{e+1},x^kz,z^2-x^rz-cx^{2r})$ with
+$e=k+s$, $r=\lfloor s/2\rfloor+1$. The class determines $c$
+(Theorem~\ref{thm:quadratic}).\\
+B & For $k=3$ see Theorem~\ref{thm:row-B}. For $k\ge4$ use \eqref{eq:w-B}.\\
+C & On the pure plateau take $(y^3+hx^4y+x^6,(x,y)^{m+2})$ in
+$\C[x,y]$. The class determines $h^3$. For drops see Theorem~\ref{thm:row-C}.\\
+D & Dual binary quartics, the cubic $z(z-1)(z-\lambda)$ on a scalar
+tail, and squarefree quartics on a plateau
+(Lemma~\ref{lem:scalar-tail}, Theorem~\ref{thm:binary}).\\
+E & For $s>0$ use \eqref{eq:tail-table} and \eqref{eq:w-E}. For $s=0$ use the resonant family below.\\
+F & For $k=2$, $s>0$, set $a=p=0$, $Q=I$, $T=\operatorname{diag}(0,1,t)$,
+$t\ne0,1$. For $s=0$ use a pencil at $k=2$ and the split family
+at $k\ge3$ (Proposition~\ref{prop:e-two}, Theorem~\ref{thm:row-F}).\\
+G & For $(1,3,3,1^{[s]})$, $s\ge1$, take $e=s+2$ and
+$(yz,y^2-z^2,xy)=(1,\lambda,0)x^e$ with $x^{e+1}=0$ and all cubics
+involving $y,z$ zero. The ambiguity is sign
+(Theorem~\ref{thm:ternary-b1}). For $s=0$ and \eqref{eq:G-isolated}
+see Proposition~\ref{prop:e-two} and Theorems~\ref{thm:ternary-core}, \ref{thm:higher}.\\
+\bottomrule
+\end{tabular}
+\caption{Witnesses for the rows in Table~\ref{tab:main-rows}.}\label{tab:row-witnesses}
+\end{table}
+
+\emph{Row B.} For $k\ge4$, $s\ge0$, put $e=k+s$. Let $A_h$ be the algebra with basis
+\[
+1,\ x,\dots,x^e,\ y,xy,\dots,x^{k-1}y,\ y^2
+\]
+and relations $x^{e+1}=x^ky=0$, $xy^2=x(cy+d)$, $y^3=Uy+W$, where
+\begin{equation}\label{eq:w-B}
+(c,d,U,W)=
+\begin{cases}
+(0,\,x^{k-1},\,hx^{k-1},\,0) & \text{if }0\le s\le k-2,\\[1mm]
+(x^{k-2},\,x^{e-2},\,0,\,hx^e) & \text{if }s\ge k-1,
+\end{cases}
+\qquad h\in\C,
+\end{equation}
+with polynomials evaluated in $x$. The proof of Theorem~\ref{thm:row-B}
+shows that these tables have the stated powers and that no nonzero
+velocity of $h$ is absorbed, giving $\mu(H)\ge1$. At $(k,s)=(5,5)$
+the second line gives $xy^2=x^4y+x^9$ and $y^3=hx^{10}$.
+The substitution $(x,y)\mapsto(-x,-y)$ preserves the first relation
+and sends $h$ to $-h$. Thus $A_h\cong A_{-h}$ at this pair.
+
+
+\emph{Row E.} In~\eqref{eq:tail-table} take $yz=\lambda X$
+and vary $\lambda$. By~\eqref{eq:tail-lambda} and $f^2=a^e$,
+\begin{equation}\label{eq:w-E}
+ \lambda'=\xi\lambda,\qquad
+ \xi=fb/a^e,\qquad
+ \xi^2=\begin{cases}
+ 1&\text{in I},\\
+ a^{p-e},\quad a^{2s+2-p}=1&\text{in II}.
+ \end{cases}
+\end{equation}
+In II the exponent $2s+2-p$ is $s-1$ for $s\ge2$ and $-1$
+for $s=1$, $k\ge4$. At $(3,1)$ arbitrary $a\ne0$ occurs by
+scaling $(x,y,z)$ to $(ax,a^2y,a^2z)$, but $p=e$.
+Thus only finitely many roots of unity occur as multipliers.
+
+For $s=0$, $k=3j-1$ and $j\ge2$, take~\eqref{eq:double-nf} with
+$y^2=x^{2j}$, $yz=X$, $z^2=\lambda R$. Section~\ref{sec:three-two-outputs}
+shows that $\lambda'=\pm\lambda$, with both signs realized.

@@ -1,0 +1,84 @@
+\section{Introduction}\label{sec:intro}
+
+Appending a single entry can raise the number of parameters of
+isomorphism classes or lower it. The Lean theorem
+\lean{ModalityPaper.tail_examples} computes both jumps in one family.
+\[
+\begin{array}{c|ccc}
+ H &(1,3,2,2)&(1,3,2,2,1)&(1,3,2,2,1,1)\\ \hline
+ \mu(H)&0&2&1
+\end{array}
+\]
+Its proof decides three numerical tests and applies three general
+theorems. We describe the formalisation~\cite{project} behind these
+tests and its relation to the mathematical proofs~\cite{finite,modality}.
+
+For a commutative Artinian local $\C$-algebra $A$ with residue field $\C$
+put $h_i=\dim_\C \fm^i/\fm^{i+1}$, using ordinary powers of the maximal
+ideal and $\fm^0=A$. Write $H=(h_0,\ldots,h_e)$ up to the last nonzero
+term, $\ell=\sum_{i=0}^e h_i$, and $\power ab$ for $b$ copies of $a$.
+Modality $\mu(H)$ measures the largest dimension of a family meeting
+each isomorphism class only finitely often. Lean derives this
+interpretation from orbit strata in \cref{sec:modality}.
+Let $\fin$ consist of the field and rows F1--F12, and $\one$ of
+rows A--G, with the parameter ranges in~\cite[Tables~1--4]{modality}.
+
+\begin{theorem}[Classification verified in Lean]\label{thm:result}
+Suppose $H$ is admissible. Then
+\begin{align*}
+ H\in\fin
+ &\iff \text{there are finitely many isomorphism classes realising } H
+ \iff \mu(H)=0,\\
+ H\in\one &\iff \mu(H)=1,\\
+ H\notin\fin\cup\one &\iff \mu(H)\ge2.
+\end{align*}
+For $k\ge3$ and $s\ge0$, put $H_{k,s}=(1,3,\power{2}{k-1},\power{1}{s})$.
+Then
+\[
+ \mu(H_{k,s})=2\quad\Longleftrightarrow\quad
+ (k,s)\in\{(3,1),(4,2)\}\quad\text{or}\quad 3\le s\le2k-7.
+\]
+\end{theorem}
+
+The opening examples are $H_{3,s}$ for $s=0,1,2$, in F10, the
+exact-two range and E respectively. Off both lists the general
+conclusion is a lower bound.
+
+The first five propositions below are specified in \file{Statements.lean}
+and proved jointly by \lean{fiveStatements}. The others count distinct
+admissible functions by length. References are to~\cite{modality}.
+We omit the namespace \lean{HilbertModality}.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Lll@{}}
+\toprule
+Subject & Companion & Lean declaration\\
+\midrule
+Numerical test and existence & Prop.\ 2.11 & \lean{admissibilityStatement}\\
+Finiteness equivalence & Prop.\ 2.7 & \lean{finitenessCriterion}\\
+Presentations and families & Thm.\ 2.3, Prop.\ 2.5 & \lean{presentationStatement}\\
+Classification at the threshold & Thm.\ 14.1 & \lean{classificationStatement}\\
+Exact modality on $H_{k,s}$ at two & Thm.\ 11.4 & \lean{exactTwoStatement}\\
+Counting modality one & Thm.\ 15.1 & \lean{Counts.count_one}\\
+Counting modality at most one & Thm.\ 15.2 & \lean{Counts.count_at_most_one}\\
+Asymptotics and equivalences & Cor.\ 15.3 & \lean{Counts.counts}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The seven supplements are separate from the library. Among other
+consequences they give continuum many classes outside $\fin$ and a
+binary curve with an obstruction to standard grading
+(\cref{cor:continuum,prop:curve}). See \cref{sec:verification} for
+the scope of these checks.
+
+Loginov~\cite{loginov} attributes the finiteness question to Arzhantsev
+and solves the standard graded binary case. The abstract of
+Chertolyas~\cite{chertolyas} poses the general problem but does not
+establish the scope of the thesis results. See also the small-rank
+classification~\cite{poonen} and the work on nets of conics~\cite{nets}.
+We use Popov's orbit-family convention~\cite[\S2.1]{popov} for
+varying laws. Arzhantsev and Sharoyko~\cite{action} study an action
+attached to a fixed algebra. \Cref{sec:binary,sec:reuse} compare the
+binary classifications and relevant formal libraries.

@@ -1,0 +1,74 @@
+Imported project modules: 573
+Physical source lines, including the root, comments and blanks: 73177
+Check scripts (separate): 8
+Safe entries by kind: ('definition', 2946) ('other', 485) ('theorem', 12444)
+Distinct safe names: 15778 ('definition', 2946) ('other', 485) ('theorem', 12347)
+Reachability in project types and bodies, counting the root
+root                                  names   thms
+admissibilityStatement                  393    313
+finitenessCriterion                     269    196
+presentationStatement                   604    455
+transportShift                          331    245
+familyThresholds                        385    290
+Fibers.decomposition                    178    137
+Fibers.transversal                      213    169
+Infinitesimal.upper                     466    352
+Infinitesimal.intrinsic                 472    355
+intrinsicFiniteClassification          5196   4436
+OneTemplate.lower                      5229   4469
+OneTemplate.modality                   7838   6649
+remainingCases                         6439   5574
+residualBounds                        11806  10209
+higherModalityBounds                  11732  10146
+classificationStatement               11812  10213
+exactTwoStatement                      5842   4992
+fiveStatements                        12092  10430
+Examples.filteredExample                200    155
+Counts.count_one                      12109  10421
+Counts.count_at_most_one              12263  10534
+Counts.counts                         12360  10617
+Selected reachable names (not a test of logical necessity)
+admissibilityStatement: -
+finitenessCriterion: -
+presentationStatement: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift
+transportShift: -
+familyThresholds: Fibers.decomposition Fibers.transversal Fibers.parameter_bound
+Fibers.decomposition: -
+Fibers.transversal: Fibers.decomposition
+Infinitesimal.upper: Fibers.decomposition Fibers.transversal
+Infinitesimal.intrinsic: Fibers.decomposition Fibers.transversal Infinitesimal.upper
+intrinsicFiniteClassification: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Rows.Valid Rows.polynomial_count
+OneTemplate.lower: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Rows.Valid Rows.polynomial_count
+OneTemplate.modality: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
+remainingCases: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Rows.Valid
+residualBounds: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
+higherModalityBounds: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification
+classificationStatement: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
+exactTwoStatement: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification
+fiveStatements: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+Examples.filteredExample: -
+Counts.count_one: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+Counts.count_at_most_one: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+Counts.counts: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement Counts.sparseKey
+No path from classificationStatement to presentationStatement
+classificationStatement -> OneTemplate.modality -> OneTemplate.lower
+classificationStatement -> remainingCases
+classificationStatement -> remainingCases -> lower_at_first
+No path from classificationStatement to residualBounds
+No path from classificationStatement to higherModalityBounds
+No path from classificationStatement to classification_iff_higher
+classificationStatement -> classification_of_bounds
+No path from classificationStatement to exactTwoStatement
+fiveStatements -> fiveStatements_iff_classification -> presentationStatement
+intrinsicFiniteClassification -> intrinsicFiniteClassification_iff_remainingInfinitude -> intrinsicFiniteClassification_iff_frontier -> FiniteFrontier.lower -> lower_at_first
+No path from intrinsicFiniteClassification to classificationStatement
+intrinsicFiniteClassification -> intrinsicFiniteClassification_iff_remainingInfinitude -> cubic_scalar_lower -> low_second_lower -> twos_lower -> rowA_lower
+intrinsicFiniteClassification -> remainingInfinitude -> Rows.Four.lower -> Rows.polynomial_count
+intrinsicFiniteClassification -> intrinsicFiniteClassification_iff_remainingInfinitude -> intrinsicFiniteClassification_iff_frontier -> FiniteTemplate.finite -> MiddleFiniteRows.finite -> f9_finite
+classificationStatement -> OneTemplate.modality -> LaterOneRows.upper -> Binary.Lifting.Obstruction.upperRowC -> Binary.Lifting.Obstruction.Last.upper -> Infinitesimal.intrinsic
+classificationStatement -> remainingCases -> Rows.off_list -> Rows.Defect.ternary_done -> Rows.Defect.ternaryFive -> Rows.Tangent.Strand.Ribbon.lower -> Rows.Tangent.lower -> Infinitesimal.lower
+classificationStatement -> remainingCases -> Rows.off_list -> Rows.Defect.binary_done -> Rows.Defect.binary_four -> Tower.ThreeTwo.lower -> Tower.Shape.generic -> Infinitesimal.fromLaw
+classificationStatement -> Narrow.exactRange -> Narrow.allPositive -> Narrow.upper -> modalityAtMost_of_polynomial_tables
+classificationStatement -> remainingCases -> Rows.off_list -> Rows.Defect.binary_done -> Rows.Defect.binary_four -> Rows.vary_rank -> Rows.Vary.lower_rank -> Rows.countRows
+No path from classificationStatement to Pencil.finite_orbit_fiber
+Counts.counts -> Counts.exceptional_real -> Counts.exceptional_explicit -> Counts.exceptional_bound -> Counts.half_card -> Counts.sparseKey

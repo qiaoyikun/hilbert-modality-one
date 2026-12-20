@@ -1,0 +1,293 @@
+\section{Counting the functions of modality at most one}\label{sec:counts}
+
+For $\ell=\sum_{i=0}^e h_i$ let $f_\ell,g_\ell,a_\ell$ count the
+distinct admissible functions of modality zero, one and at most one,
+respectively. Thus $a_\ell=f_\ell+g_\ell$. Each function counts once
+irrespective of how many classes realise it. Put $D_j=1-q^j$ and
+write $[P]$ for the indicator of $P$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}c|rrrrrrrrrr@{}}
+\toprule
+$\ell$&1&2&3&4&5&6&7&8&9&10\\
+$g_\ell$&0&0&0&0&0&0&2&3&5&5\\
+$a_\ell$&1&1&2&3&5&8&12&16&19&22\\
+\midrule
+$\ell$&11&12&13&14&15&16&17&18&19&20\\
+$g_\ell$&11&7&14&13&12&14&18&19&20&18\\
+$a_\ell$&26&27&34&36&38&40&43&45&48&50\\
+\midrule
+$\ell$&21&22&23&24&25&26&27&28&29&30\\
+$g_\ell$&22&21&22&23&25&24&26&24&27&29\\
+$a_\ell$&54&53&55&57&60&61&65&66&67&70\\
+\bottomrule
+\end{tabular}
+\caption{Counts at each length through $30$.}\label{tab:lengths}
+\end{table}
+
+\begin{theorem}\label{thm:count-one}
+In $\Z[[q]]$ one has
+\[
+ \sum_{\ell\ge1}g_\ell q^\ell=\sum_{R=\mathrm A}^{\mathrm G}S_R ,
+\]
+where the seven row contributions are
+\begin{align*}
+ S_{\mathrm A}&=\frac{q^9}{D_1D_4},\\
+ S_{\mathrm B}&=q^8+q^9+q^{11}
+      +q^{10}+q^{11}+\frac{q^{13}}{D_1}
+      +q^{12}+\frac{q^{17}}{D_1}\\
+ &+\frac{q^{14}+q^{15}+q^{16}}{D_2}-q^{18}
+      +\frac{q^{19}}{D_4}+\frac{q^{21}}{D_1D_4},\displaybreak[1]\\
+ S_{\mathrm C}&=\frac{q^{18}}{D_3}+\frac{q^{11}+q^{14}+q^{13}}{D_1}+\frac{q^{13}}{D_2}-2q^{15},\displaybreak[1]\\
+ S_{\mathrm D}&=q^{11}+\frac{q^{17}}{D_1}+q^{14}+q^{18}+q^{22}+q^{26},\\
+ S_{\mathrm E}&=\frac{q^{12}}{D_6}+\frac{q^{10}+2q^{13}}{D_1}+q^{11}+\frac{q^{16}}{D_1D_4},\\
+ S_{\mathrm F}&=\frac{q^7}{D_1}+\frac{q^9}{D_2},\\
+ S_{\mathrm G}&=\frac{q^7}{D_1}+2q^{13}+q^{25}+q^{11}+q^{19}+q^{30}.
+\end{align*}
+The first thirty values are in Table~\ref{tab:lengths}.
+For every $\ell\ge31$,
+$$
+ g_{\ell+12}=g_\ell+9,\qquad
+ 4g_\ell=3\ell+c_{\ell\bmod12},
+$$
+where $(c_0,\dots,c_{11})=(20,21,14,23,12,21,22,19,12,25,14,19)$. The correction has least eventual period twelve and the
+recurrence starts sharply at $31$.
+\end{theorem}
+
+\begin{proof}
+Sum $q^\ell$ over the disjoint ranges in
+Tables~\ref{tab:main-rows}, \ref{tab:row-B} and~\ref{tab:row-C}.
+For A the length is $2k+1+s$, giving
+\[
+ \sum_{k\ge3}q^{2k+3}\frac{1-q^{2k-4}}{D_1}
+ =\frac1{D_1}\left(\frac{q^9}{D_2}-\frac{q^{11}}{D_4}\right)
+ =\frac{q^9}{D_1D_4}.
+\]
+For B the length is $2k+2+s$. The first line of $S_{\mathrm B}$
+lists $k=3,4,5$ in order. For $k\ge6$ the tails $s=0,1,2$ give
+three progressions of step two with $(7,2)$ removed at length $18$.
+The line $s=2k-7$ and the range $s=2k-5+u$, $u\ge0$, have lengths
+$4k-5$ and $4k-3+u$.
+
+For C the length is $3+3m+2b+s$. The pure plateau starts at
+$m=5$, giving step three from $18$. The three infinite scalar tails
+at $(m,b)=(2,0),(3,0),(2,1)$ start at $11,14,13$.
+The block $m=2$, $b\ge2$, $s=0$ gives step two from $13$.
+The exclusions $(3,0,3)$ and $(2,3,0)$ both subtract $q^{15}$.
+The lengths for D are $11$, $15+s$ for $s\ge2$, and $10+4u$
+for $1\le u\le4$.
+
+For E we again have $\ell=2k+2+s$. With $s=0$ the values
+$k=5,8,\ldots$ give step six from $12$. For $s>0$ the first
+two indices $k=3,4$ give $q^{10}/D_1$ and $q^{11}+q^{13}/D_1$.
+For $k\ge5$ the tails $s=1,2$ or $s\ge2k-6$ give
+\[
+ \sum_{k\ge5}\left(q^{2k+3}+q^{2k+4}+\frac{q^{4k-4}}{D_1}\right)
+ =\frac{q^{13}}{D_1}+\frac{q^{16}}{D_1D_4}.
+\]
+For F the lengths are $7+s$ or $2k+3$ for $k\ge3$. For G they
+are $7+s$ and the six isolated lengths $13,25,11,19,13,30$ in
+the order of~\eqref{eq:G-isolated}.
+
+\emph{Recurrence and period.} Coefficientwise, $q^a/(D_1D_4)$ contributes
+$$
+ [q^\ell]\frac{q^a}{D_1D_4}=\Bigl\lfloor\frac{\ell-a}{4}\Bigr\rfloor+1\qquad(\ell\ge a),
+$$
+whose value increases by $3$ under $\ell\mapsto\ell+12$. There
+are three terms of this form, with $a=9,16,21$. Each term $q^a/D_j$
+has coefficient $[\ell\ge a][j\mid\ell-a]$, with $a\le21$ and
+$j\in\{1,2,3,4,6\}$. Since $j\mid12$, these coefficients are unchanged
+by the shift once $\ell\ge21$. The polynomial terms have degree at most
+$30$. Hence $g_{\ell+12}-g_\ell=9$ for every $\ell\ge31$.
+Expansion gives the $g_\ell$ entries of Table~\ref{tab:lengths}.
+
+For $31\le\ell\le42$ the numbers $4g_\ell-3\ell$ are
+$$
+ 19,12,25,14,19,20,21,14,23,12,21,22,
+$$
+which gives the stated vector of corrections. The recurrence propagates
+$4g_\ell=3\ell+c_{\ell\bmod12}$ to every $\ell\ge31$. If $p$ is an
+eventual period of this correction, addition of $p$ preserves the
+values on all twelve residue classes. It generates the same subgroup
+modulo $12$ as $\gcd(p,12)$. But $c_0=20$ differs from
+$c_1,c_2,c_3,c_4,c_6$, whose values are $21,14,23,12,22$.
+Thus $12\mid p$, proving minimality.
+
+Finally $g_{30}=29$ and $g_{42}=37$, so the recurrence fails at
+$30$. In $(1-q)(1-q^{12})\sum_{\ell\ge1}g_\ell q^\ell$ all
+coefficients above degree $43$ vanish by the recurrence, and the
+coefficient of $q^{43}$ is
+\[
+ (g_{43}-g_{31})-(g_{42}-g_{30})=9-8=1.
+\]
+This gives a polynomial of degree $43$ supported in degrees $7$
+through $43$.
+\end{proof}
+
+Now let
+$$
+ B(\ell)=\#\Bigl\{(n,e)\in\Z_{\ge2}^2:\binom{n+e}{e}=\ell\Bigr\},\qquad
+ Q(\ell)=[\,8\ell+9\ \text{is a square}\,].
+$$
+The pairs in $B(\ell)$ are ordered.
+
+\begin{theorem}\label{thm:count-at-most-one}
+For every $\ell\ge31$ the finite count $f_\ell$ and the combined
+count $a_\ell=f_\ell+g_\ell$ are given by
+\begin{equation}\label{eq:threshold-counts}
+ \begin{aligned}
+ f_\ell&=\ell+5+\left\lfloor\frac{\ell-3}{4}\right\rfloor
+        +[2\mid\ell\ \text{and}\ 6\nmid\ell]+B(\ell)+Q(\ell),\\
+ a_\ell&=2\ell+8+[\ell\ \text{odd}]+[3\mid\ell]+B(\ell)+Q(\ell).
+ \end{aligned}
+\end{equation}
+The first formula holds already for $\ell\ge17$. The cutoffs $17$ and
+$31$ for the respective formulas are sharp.
+The first thirty values of $a_\ell$ appear in Table~\ref{tab:lengths}.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:main} it remains to add the disjoint
+finite cases. With $u_+=\max(u,0)$ their contributions are as follows.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Template & Contribution to $f_\ell$\\
+\midrule
+Field & $[\ell=1]$\\
+(F1) & $[\ell\ge2]+[\ell\ge3]+B(\ell)$\\
+(F2) & $(\ell-3)_+$\\
+(F3) & $[\ell\ge9]Q(\ell)$\\
+(F4) & $[\ell\ge5]+\left\lfloor(\ell-3)_+/4\right\rfloor$\\
+(F5), (F6) & $[\ell\ge7]$, $[\ell\ge12]$, respectively\\
+(F7) & $[\ell=10]+[\ell\ge12]$\\
+(F8) & $[\ell\in\{9,12,15\}]$\\
+(F9) & $[\ell\ge6]$\\
+(F10) & $[\ell\ge8][2\mid\ell\ \text{and}\ 6\nmid\ell]$\\
+(F11) & $[\ell\in\{8,16\}]$\\
+(F12) & $[\ell\ge12]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For (F1), summing the monomial dimensions gives
+$\ell=\binom{n+e}{e}$. The pair $(n,e)$ is recovered from $h_1$ and
+the last degree. The cases $n=1$ and $e=1$ give one function together
+at $\ell=2$ and two at each $\ell\ge3$. The remaining pairs are counted
+in both orders when $n\ne e$. In (F2) each $2\le n\le\ell-2$ determines
+a unique tail. For (F3) we have
+\[
+ \ell=\binom{n+2}{2}-1,\qquad 8\ell+9=(2n+3)^2.
+\]
+Conversely a square at $\ell\ge9$ has odd positive root at least $9$,
+so it gives a unique $n\ge3$.
+
+In (F4) we have $\ell=3+2t+s$, where $t\ge1$ counts the twos
+\emph{after} $h_1$. The two choices $s=0,1$ together give one
+function at each $\ell\ge5$, according to parity. The range $s\ge2t$
+gives exactly $1\le t\le(\ell-3)/4$. In (F10) the length is
+$4+2t$, with $t\ge2$, and $t\equiv1\pmod3$ is equivalent to
+$6\mid\ell$. The other contributions follow by reading off the fixed
+prefix and the allowed lengths of the final block. In particular,
+(F8) has lengths $6+3u$ for $1\le u\le3$.
+
+Put $p_\ell=f_\ell-B(\ell)-Q(\ell)$ for $\ell\ge17$. In this range
+(F8) and (F11) have disappeared, and the table gives
+\[
+ p_\ell=2+(\ell-3)+1+\left\lfloor\frac{\ell-3}{4}\right\rfloor+5
+       +[2\mid\ell\ \text{and}\ 6\nmid\ell].
+\]
+The five unit contributions here are (F5), (F6), (F7), (F9) and
+(F12). This proves the first formula of \eqref{eq:threshold-counts}.
+At $\ell=16$ the extra function $(1,3,5,7)$ in (F11) gives $f_{16}=26$
+in place of $25$.
+
+For $\ell\ge31$ both $p_\ell+g_\ell$ and
+$2\ell+8+[\ell\ \text{odd}]+[3\mid\ell]$ increase by $24$ under a
+shift by $12$. Indeed $p_{\ell+12}-p_\ell=15$ and
+Theorem~\ref{thm:count-one} gives $g_{\ell+12}-g_\ell=9$. The twelve
+initial comparisons are
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+\ell &31&32&33&34&35&36&37&38&39&40&41&42\\ \hline
+p_\ell &43&45&45&47&48&49&50&52&53&55&55&56\\
+g_\ell &28&27&31&29&31&32&33&32&35&33&36&37\\
+p_\ell+g_\ell &71&72&76&76&79&81&83&84&88&88&91&93
+\end{array}
+\]
+The last row equals $2\ell+8+[\ell\ \text{odd}]+[3\mid\ell]$.
+Adding back $B(\ell)+Q(\ell)$ proves the second formula.
+
+For the initial table it suffices to test $2\le n,e\le6$ in $B(\ell)$,
+since an index at least $7$ forces $\ell\ge\binom92=36$. The finite
+contributions above, added to the initial values of $g_\ell$, give
+the stated entries. At length $30$ the second formula gives $69$,
+whereas $f_{30}+g_{30}=41+29=70$. The isolated function $(1,4,9,16)$
+in row G accounts for the extra unit.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}\label{cor:counts}
+For each $\ell\ge2$ let $M(\ell)$ denote the number of occurrences of $\ell$ in Pascal's triangle.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Outside $O(\sqrt X)$ lengths $\ell\le X$ one has $a_\ell=2\ell+8+[\ell\ \text{odd}]+[3\mid\ell]$.
+\item $a_\ell=2\ell+O(\log\ell)$, $f_\ell=\frac54\ell+O(\log\ell)$ and $g_\ell=\frac34\ell+O(1)$.
+\item The estimate $a_\ell=2\ell+O(1)$ is equivalent to uniform boundedness of $M(\ell)$ for $\ell\ge2$. The estimate $f_\ell=\frac54\ell+O(1)$ is equivalent to the same assertion, which is Singmaster's conjecture \cite[Conjecture~1.1]{MRSTT2021}.
+\item $\displaystyle\lim_{\ell\to\infty}\frac{g_\ell}{a_\ell}=\frac38$, and the proportion of functions with finitely many classes tends to $\frac58$.
+\end{enumerate}
+\end{corollary}
+\end{samepage}
+
+\begin{proof}
+(i) Fix a real number $X\ge1$ and put $R=\lfloor\sqrt{8X+9}\rfloor$.
+By Theorem~\ref{thm:count-at-most-one}, the formula in (i) fails at a length
+$31\le\ell\le X$ exactly when $Q(\ell)=1$ or $B(\ell)>0$.
+The first condition holds for at most $R+1$ lengths, since the integer
+$\sqrt{8\ell+9}\in\{0,\ldots,R\}$ determines $\ell$.
+
+To bound the number of lengths with $B(\ell)>0$, it suffices by symmetry
+to count pairs $2\le j\le k$ with $\ell=\binom{k+j}{j}\le X$.
+For fixed $k$ put $b_i=\binom{k+i}{i}$. Since
+$b_i/b_{i-1}=(k+i)/i\ge2$ for $1\le i\le k$, we have $b_j\ge2^{j-2}b_2$.
+
+Write $j-2=2r+\varepsilon$ with $r\in\Z_{\ge0}$ and $\varepsilon\in\{0,1\}$,
+and put $m=2^r(2k+1)$. The exponent of $2$ in $m$ is $r$, and its odd part
+is $2k+1$. Thus the map $(j,k)\mapsto(\varepsilon,m)$ is injective.
+Since $(2k+1)^2\le4(k+1)(k+2)=8b_2$, we obtain
+$$
+ m^2=2^{2r}(2k+1)^2\le8\cdot2^{j-2}b_2\le8b_j=8\ell\le8X.
+$$
+Thus $m\le R$, so there are at most $2(R+1)$ such pairs.
+Allowing also for the first $30$ lengths, we bound the number of exceptions by
+$$
+ 30+(R+1)+2(R+1)=33+3\lfloor\sqrt{8X+9}\rfloor=O(\sqrt X).
+$$
+
+(ii)--(iv) For a fixed length, doubling from $b_0=1$ gives
+$2^j\le\ell$ with $j=\min(n,e)$ in $B(\ell)$. Strict increase
+in the larger index leaves at most two orders for each $j$, so
+$B(\ell)\le2\lfloor\log_2\ell\rfloor$. By
+Theorems~\ref{thm:count-one} and~\ref{thm:count-at-most-one},
+\[
+ a_\ell-2\ell=B(\ell)+O(1),\qquad
+ f_\ell-\tfrac54\ell=B(\ell)+O(1),\qquad
+ g_\ell-\tfrac34\ell=O(1).
+\]
+This proves (ii). Dividing by $\ell$ gives the proportions in (iv).
+Each of the first two errors is bounded exactly when $B$ is bounded.
+For $\ell\ge3$ the positions $(\ell,1)$ and $(\ell,\ell-1)$ in
+Pascal's triangle are distinct. Every other occurrence is
+$(n+e,e)$ for an ordered pair counted by $B(\ell)$. Thus
+$M(\ell)=B(\ell)+2$, with $M(2)=1$ separately. Finitely many
+initial values do not affect boundedness, proving (iii).
+\end{proof}
+
+\begin{remark}\label{rem:counts}
+At length $35$ we have $g_{35}=31$ and $a_{35}=82$, of which $51$
+are finite. Indeed, $35=\binom73=\binom74$ gives two full truncations,
+one in three variables and one in four, while $8\cdot35+9=17^2$
+gives the single function $(1,7,27)$ in (F3).
+\end{remark}

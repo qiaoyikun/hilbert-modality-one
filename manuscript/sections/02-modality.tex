@@ -1,0 +1,512 @@
+\section{Modality and parameter counting}\label{sec:modality}
+
+We compare laws with presentations and give two ways to measure
+parameters, by orbit fibres and by infinitesimal changes of basis.
+Throughout, isomorphisms are unmarked $\C$-algebra isomorphisms and
+$H$ records ordinary powers of $\fm$. We allow any list starting
+with $1$ and having positive entries, with $n,D,e$ as in
+Section~\ref{sec:introduction}. Dimensions of constructible sets are
+those of their closures, with $\dim\emptyset=\max\emptyset=-\infty$.
+
+\paragraph{Laws.}
+On $V=\C^D$ write $V^1=V$, $V^{i+1}=\beta(V,V^i)$ (linear span)
+for a multiplication $\beta:\Sym^2 V\to V$. Put
+\[
+ X_H=\left\{\beta:\ \beta\text{ associative},\quad
+       \dim V^i=\sum_{r=i}^e h_r\quad(1\le i\le e+1)\right\}.
+\]
+Associativity is polynomial and the power dimensions are ranks of
+iterated product maps, so $X_H$ is locally closed. Since $V^{e+1}=0$,
+the unitization $A_\beta=\C\oplus V$ with product
+$(c,v)(d,w)=(cd,cw+dv+\beta(v,w))$ is local with radical $V$.
+Identifying the maximal ideal of any algebra of type $H$ with $V$
+reverses this construction. Isomorphism classes are exactly the orbits
+of $\GL(V)$ acting by $g\beta=g\circ\beta\circ\Sym^2(g^{-1})$.
+
+\begin{definition}\label{def:modality}
+For a linear algebraic group $G$ acting on a quasi-projective variety
+$X$, set
+\[
+ X_j=\{x\in X:\dim Gx=j\},\qquad
+ \mu_G(X)=\max_{X_j\ne\emptyset}(\dim X_j-j).
+\]
+The strata are locally closed by upper semicontinuity of stabilizer
+dimension, and $0\le j\le\dim G$. We put $\mu(H)=\mu_{\GL(V)}(X_H)$.
+Thus $\mu(H)=-\infty$ for an empty locus and $\mu((1))=0$.
+\end{definition}
+
+\begin{definition}\label{def:family}
+A family in which each orbit occurs finitely often is a morphism
+$f:P\to X$ from an irreducible variety with $f^{-1}(Gx)$ finite for
+every $x\in X$. If $f(P)\subset X_j$, we call it a family of
+$j$-dimensional orbits.
+\end{definition}
+
+\paragraph{Presentations.}
+For $e\ge1$ put
+\[
+ T=\C[x_1,\ldots,x_n]/(x_1,\ldots,x_n)^{e+1},\qquad T_+=(x_1,\ldots,x_n).
+\]
+The group $\Aut(T)$ consists of substitutions with invertible linear
+part, by the degree filtration. It acts on the ideals $J\subset T_+^2$
+satisfying
+\[
+ \dim (T_+^i+J)/J=\sum_{r=i}^e h_r\qquad(1\le i\le e+1).
+\]
+This locus $Y_H$ is locally closed in the Grassmannian of codimension
+$D$ subspaces of $T_+$ by the closed ideal conditions and the indicated
+ranks. It is empty if $D>\dim T_+$. The point $J$ presents
+$\beta$ if $T/J\cong A_\beta$.
+
+\paragraph{Two quotient charts.}
+Fix $D$ vectors of $T_+$ forming a basis modulo $J$ on an open chart.
+The quotient map $q_+:T_+\to\C^D$ sending them to the standard basis
+determines the normalized map on $T/J=\C\bar1\oplus T_+/J$ by
+$c+v\mapsto(c,q_+(v))$. More generally use any fixed $D+1$ marks in
+$T$ giving a basis modulo $J$. Changes of marks are regular by matrix
+inversion. Products of $e$ factors from $\{1,x_1,\ldots,x_n\}$ span
+$T$ by padding with $1$, so they determine the map and supply a finite
+cover by such charts. For any subset of $Y_H$ its dimension is the
+maximum over these charts, taking closures after restriction. The
+marks stay fixed, so no basis parameters enter.
+
+\begin{theorem}\label{thm:modality}
+For $e\ge1$, presentation induces a bijection of orbits.
+Corresponding orbits of dimensions $j_X,j_Y$ satisfy
+\begin{equation}\label{eq:incidence}
+ j_X+nD=j_Y+D^2.
+\end{equation}
+The same shift holds for corresponding constructible unions of
+orbits of fixed dimension. In particular
+$\mu(H)=\mu_{\Aut(T)}(Y_H)$, including the empty case.
+This is the largest dimension of a family as in
+Definition~\ref{def:family} in either model.
+\end{theorem}
+
+\begin{proof}
+Consider the incidence space of pairs $(\beta,\underline v)$ with
+$\beta\in X_H$ and $\underline v\in V^n$ a basis modulo $V^2$.
+The fibres over $X_H$ are nonempty opens of dimension $nD$.
+Evaluation $x_i\mapsto v_i$ surjects onto $A_\beta$ by successive
+lifting along the powers of $V$. Its matrix is polynomial of rank
+$D+1$, so the kernel defines a morphism to $Y_H$ by maximal minors.
+The fibre over $J$ identifies with $\operatorname{Isom}_{\C}(T_+/J,V)$
+by transporting multiplication and the ordered variables. Both maps
+are regular in a quotient chart. This fibre has dimension $D^2$,
+since the unit is fixed even in the $D+1$ dimensional chart.
+
+An isomorphism of quotients lifts to a substitution by lifting the
+images of the variables. Its linear part is invertible since both
+ideals lie in $T_+^2$ (see also Proposition~\ref{prop:presentation}).
+Thus corresponding orbits, and hence corresponding unions $Z,Z'$,
+have the same inverse image. Constructibility transfers by projection,
+and the fibre dimensions give
+$\dim Z+nD=\dim Z'+D^2$. Applying this first to single orbits and
+then to whole strata proves \eqref{eq:incidence} and the equality of
+modalities. The assertion about families follows from
+Proposition~\ref{prop:family-interpretation}.
+\end{proof}
+
+\begin{lemma}[Counting lemma]\label{lem:counting}
+Let $f:P\to X$ be a constructible map from a constructible set for
+an action as in Definition~\ref{def:modality}. Put
+$P_j=f^{-1}(X_j)$, $S_j=Gf(P_j)$ and
+\[
+ E_j=\{(p,x)\in P_j\times S_j:x\in Gf(p)\}.
+\]
+For $P_j\ne\emptyset$ the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item $\dim E_j=\dim P_j+j$ and $\dim S_j\le\dim P_j+j$.
+\item If $\dim f^{-1}(Gx)\le b$ for every $x\in S_j$, then
+$\dim S_j-j\ge\dim P_j-b$, so $\mu_G(X)\ge\dim P_j-b$.
+\item If $\dim f^{-1}(Gx)\ge b$ for every $x\in S_j$, then
+$\dim S_j-j\le\dim P_j-b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$E_j$ is the image of $(p,g)\mapsto(p,gf(p))$. Its projections have
+fibres $Gf(p)$ and $f^{-1}(Gx)$, respectively. Apply the fibre
+dimension formula on constructible pieces to both projections.
+\end{proof}
+
+In particular, finitely many constructible families of dimension
+at most $q$ meeting every orbit give $\mu_G(X)\le q$ by (i).
+Finite choices, such as labels or roots of units in a fixed
+truncation, preserve this bound. For (ii) one may choose $j$ with
+$\dim P_j=\dim P$ if the bound on the fibres is uniform.
+
+\begin{proposition}\label{prop:family-interpretation}
+The maximum dimension of a family in Definition~\ref{def:family}
+is $\mu_G(X)$. In each nonempty $X_j$ one can attain $\dim X_j-j$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:counting}(ii) with $b=0$ bounds the dimension of
+every such family. For attainment, take a smooth irreducible affine
+open $U\subset X_j$ of dimension $\dim X_j$, avoiding the other
+components. At $x\in U$ choose regular functions $l_1,\ldots,l_j$
+whose differentials restrict to a basis of $T_x(Gx)^*$.
+Near $x$ their common level set is smooth of dimension $\dim X_j-j$.
+Shrink it to an irreducible open neighbourhood $S$ of $x$ on which
+these differentials still give a basis on the orbit tangents.
+Indeed this is a nonvanishing minor of the infinitesimal action
+followed by $\dd l$, since orbit maps are separable in characteristic
+zero. We have
+\[
+ T_z S\cap T_z(Gz)=0\qquad(z\in S).
+\]
+Every intersection with an orbit is therefore zero-dimensional and
+finite. The inclusion $S\hookrightarrow X_j$ gives the desired family.
+\end{proof}
+
+For laws one may require a closed irreducible affine parameter variety
+and polynomial structure constants. A nonempty affine open $U\subset P$
+has dimension $\dim P$ and $(f|_U)^{-1}(Gx)=U\cap f^{-1}(Gx)$ stays
+finite. In a closed affine embedding of $U$, each regular coordinate
+of the law is the restriction of a polynomial.
+
+\begin{remark}\label{rem:families}
+Finiteness concerns the inverse image of the entire orbit.
+A constant map from $\mathbb A^1$ meets just one orbit in one point
+but has infinite inverse image there. Conversely, precomposing a
+family on $\mathbb A^1$ with $t\mapsto t^2$ allows repetitions while
+preserving finite inverse images.
+\end{remark}
+
+\begin{proposition}\label{prop:finite-iff-zero}
+For admissible $H$, $\mu(H)=0$ if and only if there are finitely many
+isomorphism classes. In this case each $X_j$ is a finite union of
+orbits and every orbit is open in its closure.
+\end{proposition}
+
+\begin{proof}
+An orbit $O$ is irreducible and constructible as an image of $\GL(V)$.
+Translates of a nonempty relatively open subset of $\overline O$
+contained in $O$ cover $O$, proving openness. If $\mu(H)=0$, each
+nonempty $X_j$ has dimension $j$. Each orbit closure there is then
+an irreducible component of $\overline{X_j}$. Distinct orbits have
+distinct closures since two dense opens in one component meet.
+There are finitely many components and strata. Conversely a finite
+union of $j$-dimensional orbits has dimension $j$ when nonempty.
+\end{proof}
+
+\begin{lemma}[Differential test]\label{lem:differential-test}
+Let $S$ be a smooth irreducible locally closed subvariety of an affine space and let $f:S\to X$ be a morphism, where $X=X_H$ with $G=\GL(V)$ or $X=Y_H$ with $G=\Aut(T)$. Suppose that all orbits $G\cdot f(p)$ with $p\in S$ have the same dimension $j$. Put
+\[
+ L_p=(df_p)^{-1}\bigl(T_{f(p)}(G\cdot f(p))\bigr)\subset T_pS.
+\]
+Then the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item The differential at $(g,p)$ of $\Phi:G\times S\to X$, $(g,p)\mapsto g\cdot f(p)$, has rank $j+\dim S-\dim L_p$.
+\item If $\dim S-\dim L_p\le q$ on a dense open subset of $S$, then $\dim\overline{G\cdot f(S)}\le j+q$. Consequently, if the saturations of finitely many such pieces cover $X$ with a common bound $q$, then $\mu(H)\le q$.
+\item If $\dim S-\dim L_p=q$ at the generic point of $S$, then $\dim\overline{G\cdot f(S)}=j+q$ and hence $\mu(H)\ge q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Translate to $(1,p)$. The image of the differential is
+$T_{f(p)}(Gf(p))+\dd f_p(T_pS)$, giving (i). Both groups are
+smooth and irreducible, since for $\Aut(T)$ the higher coefficients
+are free over the invertible linear part. In characteristic zero,
+separability identifies generic rank with image dimension, hence
+\[
+ \dim\overline{Gf(S)}-j=\dim S-\dim L_\eta
+\]
+at the generic point $\eta$ of $S$. The saturation lies in $X_j$.
+Taking the maximum over a finite cover on each stratum proves (ii),
+and one saturation gives (iii).
+\end{proof}
+
+\begin{remark}\label{rem:differential-test}
+The transverse rank $\dim S-\dim L_p$ is the rank of $\dd f_p$
+modulo the orbit tangent. For a lower bound one must use the full
+infinitesimal action. A nonzero minor of size $j+q$ at one point
+persists generically, so on a piece of constant orbit dimension
+this suffices for $\mu(H)\ge q$.
+
+For an upper bound even a subgroup can supply $\dim S-q$ independent
+velocities in $L_p$. A pointwise rank bound restricts to smooth
+subpieces. A generic bound alone requires separate treatment of
+strata where orbit dimension drops. Low rank at one point gives no
+upper bound, as $(u,v)\mapsto(u^2,v^2)$ at the origin shows for
+the trivial group.
+
+For $f:S\to Y_H$ let $J=f(p)$ and choose ideal generators $r_i$
+varying regularly near $p$. Writing nearby subspaces as graphs over
+$J$ identifies the Grassmannian tangent space with $\Hom_\C(J,T_+/J)$.
+Then $v\in T_pS$ lies in $L_p$ precisely when some $u_1,\ldots,u_n\in T_+$
+satisfy
+\[
+ \partial_v r_i\equiv\sum_{\nu=1}^n u_\nu\,\partial_{x_\nu}r_i
+ \pmod J\qquad\text{for every }i.
+\]
+Indeed differentiating the moving generators gives the left side.
+The substitution $x_\nu\mapsto x_\nu+\eps u_\nu$, $\eps^2=0$, gives
+the right side and preserves the cutoff since $u_\nu\in T_+$.
+Both maps on $J$ are $T$-linear since terms differentiating a
+multiplier vanish modulo $J$. Thus testing the generators suffices.
+The $u_\nu$ may be lifted arbitrarily from $T_+/J$. Since $\Aut(T)$
+is open in $(T_+)^n$, these substitutions give all tangent directions
+at the identity, hence the full orbit tangent by separability in
+characteristic zero.
+\end{remark}
+
+\paragraph{Admissibility.}
+For $i,h\ge1$ write the greedy binomial expansion
+\[
+ h=\sum_{r=j}^i\binom{b_r}{r},\qquad
+ b_i>b_{i-1}>\cdots>b_j\ge j\ge1,\qquad
+ h^{\langle i\rangle}=\sum_{r=j}^i\binom{b_r+1}{r+1}.
+\]
+Set $0^{\langle i\rangle}=0$. Index variables here from $0$ to $n-1$
+and encode monomials by their weakly decreasing words of indices,
+in increasing lexicographic order. The length-$i$ prefix of a degree-$(i+1)$
+word is its largest degree-$i$ divisor. For a set $\mathcal W$ of
+degree-$i$ words let $E(\mathcal W)$ consist of all one-letter
+extensions with prefix in $\mathcal W$.
+
+\begin{lemma}\label{lem:shadow-count}
+If $\mathcal W$ consists of the first $h$ words of degree $i\ge1$,
+$0\le h\le N_i(n)$, then $E(\mathcal W)$ consists of the first
+$h^{\langle i\rangle}$ words of degree $i+1$.
+\end{lemma}
+
+\begin{proof}
+The prefix map preserves weak order. For the count assume $h>0$
+and set $r=b_i-i+1$. The first $\binom{b_i}{i}$ words use just the
+first $r$ letters, so their extensions number $\binom{b_i+1}{i+1}$.
+The remainder $h'=h-\binom{b_i}{i}$ is less than $\binom{b_i}{i-1}$
+by maximality. If zero this finishes, including $i=1$. Otherwise
+$r<n$ and the remaining words start with $r$, followed by the first
+$h'$ words of degree $i-1$ on $0,\ldots,r$. By induction these have
+$(h')^{\langle i-1\rangle}$ extensions. Adding gives the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:admissibility}
+For $H=(1,h_1,\ldots,h_e)$ with positive entries, the following
+conditions for admissibility are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $h_{i+1}\le h_i^{\langle i\rangle}$ for $1\le i<e$.
+\item A graded quotient of $\C[x_1,\ldots,x_n]$ has Hilbert function $H$.
+\item A local algebra has Hilbert function $H$, equivalently
+$X_H\ne\emptyset$ or, equivalently, $Y_H\ne\emptyset$.
+\end{enumerate}
+One may take a lex quotient $T/I$.
+\end{proposition}
+
+\begin{proof}
+For $e=0$ use $T=\C$ and $Y_H=\{0\}$. In general (ii) gives (iii)
+since the positive-degree ideal is nilpotent and generated in degree
+one. Conversely $\gr_\fm A$ gives (ii). The law and presentation
+descriptions give the two nonemptiness tests.
+
+Assume (i). Starting with all $n$ letters, choose in each degree the
+first $h_i$ words $\mathcal W_i$. This is possible inductively since
+$h_{i+1}\le |E(\mathcal W_i)|\le N_{i+1}(n)$ by
+Lemma~\ref{lem:shadow-count}. Each word of $\mathcal W_{i+1}$
+has its largest degree-$i$ divisor, hence every such divisor, in
+$\mathcal W_i$. Together with $1$ these sets form a divisor-closed
+basis. Their complement defines a lex ideal, with all degrees above
+$e$ killed, proving (ii).
+
+For necessity, retain each monomial whose class is independent of
+the earlier ones of its degree. Multiplication by a variable preserves
+the order and hence any dependence on earlier terms. Thus every
+one-letter deletion of a retained word is retained. We give the
+counting argument for this shadow bound
+(cf.\ \cite[Theorem~2.18(1)]{MerminPeeva2007}).
+
+Write $F_i(h)=h^{\langle i\rangle}$. Suppose $A,B$ are sets of
+words of lengths $i,i+1$, with all deletions of $B$ in $A$.
+We claim $|B|\le F_i(|A|)$. Induct on $(i,|A|)$ lexicographically.
+If $B\ne\emptyset$, pick a letter occurring in $B$. Let $a,b$ count
+the words of $A$ avoiding and containing that letter, so $b>0$.
+At most $F_i(a)$ words of $B$ avoid it. Dividing the others by it
+gives words in $A$ whose deletions belong to the $b$-element family
+obtained by the same division in $A$. Thus it suffices to prove
+\[
+ F_i(a+b)-F_i(a)\ \ge\ \min\{a+b,F_{i-1}(b)\}.
+\]
+At $i=1$ use just $a+b$ on the right, since $b>0$ and
+$F_1(t)=\binom{t+1}2$.
+
+\emph{Moving to a block boundary.}
+By Lemma~\ref{lem:shadow-count}, $F_i$ is increasing, $F_i(t)\ge t$
+and for $i\ge2$
+\[
+ F_i(N_i(m)+u)=N_{i+1}(m)+F_{i-1}(u)
+ \quad(0\le u\le N_{i-1}(m+1)).
+\]
+Pascal's identity includes the right endpoint. For $0\le x,y\le L=N_i(n)$,
+replacing $(x,y)$ by $(\min(x+y,L),\max(x+y-L,0))$ cannot decrease
+$F_i(x)+F_i(y)$. This gives superadditivity by taking $L\ge x+y$.
+
+Indeed for $i=1$ this follows from convexity. Induct on $i$ and
+assume $0<y\le x<L$. Write
+\[
+ x=N_i(m)+u,\quad 0\le u<C=N_{i-1}(m+1),\qquad
+ y=N_i(l)+v,\quad 0<v\le N_{i-1}(l+1).
+\]
+Then $l\le m<n$. Apply the preceding replacement to $(u,v)$ in
+degree $i-1$ with limit $C$. By the block formula the sum does not
+decrease. The first argument stays at most $N_i(m+1)\le L$, and
+the second strictly decreases. Repeat until $x=L$ or $y=0$.
+
+\emph{Proof of the difference inequality.}
+Induct on $i\ge2$ using the base case above. Write
+$a+b=N_i(n)+r$ with $0\le r<N_{i-1}(n+1)$. If $a\ge N_i(n)$,
+apply superadditivity in the last block. If $a\le N_i(n-1)$,
+the difference is at least $N_i(n)+F_{i-1}(r)\ge a+b$.
+Otherwise put $a=N_i(n-1)+u$ and $C=N_{i-1}(n)$.
+Then $u+b=C+r$, and the difference equals
+\[
+ N_i(n)+F_{i-1}(r)-F_{i-1}(u).
+\]
+For $b\le C$ the replacement of $(u,b)$ by $(C,r)$ in degree $i-1$
+gives the bound $F_{i-1}(b)$. For $b=C+v>C$ we have $r=u+v$.
+At $i=2$ the last two terms give at least $r$, as required.
+Assume $i>2$. Induction gives at least $\min\{r,F_{i-2}(v)\}$ for those terms.
+If $v\le N_{i-2}(n+1)$ the block formula gives
+$F_{i-1}(b)=N_i(n)+F_{i-2}(v)$. Otherwise
+$F_{i-2}(v)\ge N_{i-1}(n+1)>r$, so the bound $a+b$ suffices.
+This proves the inequality and hence (i).
+\end{proof}
+
+\begin{remark}\label{rem:admissibility-converse}
+The construction supplies compatible bases in all degrees.
+In particular any lower-degree divisor of a standard word is standard.
+\end{remark}
+
+\paragraph{Lifting field derivations.}
+We give a second way to bound the number of parameters. It is useful
+when the possible changes of generators can be computed separately at
+each algebra, without choosing normal forms uniformly in a family.
+
+A field derivation $\delta:\C\to\C$ is additive and satisfies
+$\delta(cd)=\delta(c)d+c\delta(d)$. It kills $\Q$ and need not be
+continuous. A \emph{lift} of $\delta$ to a law $\beta$ is an additive map
+$L:V\to V$ satisfying
+\begin{equation}\label{eq:lift-rules}
+ \begin{aligned}
+ L(cv)&=\delta(c)v+cL(v),\\
+ L(\beta(v,w))&=\beta(L(v),w)+\beta(v,L(w)).
+ \end{aligned}
+\end{equation}
+Conjugating $L$ by an isomorphism of laws transports a lift.
+In a fixed basis let $\delta_0$ act on vectors coordinatewise and let
+$\delta[\beta]$ denote the bilinear map obtained by differentiating the
+structure constants. The first rule says that $M=\delta_0-L$ is
+$\C$-linear. Expanding the second rule on basis vectors gives
+\begin{equation}\label{eq:lift-orbit}
+ \delta[\beta](v,w)=M\beta(v,w)-\beta(Mv,w)-\beta(v,Mw).
+\end{equation}
+Conversely this identity gives a lift $\delta_0-M$ by the product rule
+for scalars. The right hand side is the infinitesimal action of $M$ for
+our convention on $\GL(V)$.
+
+\begin{proposition}[Infinitesimal lifting criterion]\label{prop:infinitesimal-lifting}
+Suppose that for every $\beta\in X_H$ and every pair of field derivations
+$D,E$ of $\C$ there are $a,b\in\C$, not both zero, such that $aD+bE$
+lifts to $\beta$. The pair $(a,b)$ may depend on $\beta,D,E$. Then $\dim X_j\le j+1$ for each nonempty stratum
+$X_j$, and hence $\mu(H)\le1$.
+\end{proposition}
+
+\begin{proof}
+Fix a nonempty $X_j$ and take the smooth locally closed slice
+$S\subset X_j$ from Proposition~\ref{prop:family-interpretation},
+of dimension $\dim X_j-j$. Let $K$ be generated over $\Q$ by
+the coefficients of finitely many generators of the vanishing ideal
+of $\overline S$. For $z\in S$, differentiating these equations by
+any $\delta$ killing $K$ gives $\delta[z]\in T_zS$, since $S$ is
+open in its closure. If $\delta$ also lifts to $z$, then
+\eqref{eq:lift-orbit} gives
+\[
+ \delta[z]\in T_zS\cap T_z(\GL(V)z)=0.
+\]
+
+If $\dim S\ge2$, some two coordinate functions are algebraically
+independent over $\C$ since the coordinates generate $\C(S)$.
+Projection onto them is dominant, so its constructible image contains
+a nonempty principal open of $\mathbb A^2$. Enlarge $K$ by the
+coefficients of its defining polynomial. It is still countable.
+Choose $u$ transcendental over $K$ and $v$ transcendental over $K(u)$.
+Then $(u,v)$ lies in this open, so some $z\in S$ has these coordinates.
+
+There are derivations $D,E$ killing $K$ with values $(1,0)$ and
+$(0,1)$ on $(u,v)$. Indeed extend $u,v$ to a transcendence basis,
+assign zero to the other elements and use the quotient rule. At an
+algebraic element $\alpha$ with minimal polynomial $P$, the unique
+extension has
+\[
+ \delta(\alpha)=-(\delta P)(\alpha)/P'(\alpha),
+\]
+where $\delta P$ differentiates the coefficients. Separability makes
+the denominator nonzero and the formula kills the defining relation,
+so the extensions exist and agree on finite subextensions.
+
+By hypothesis $aD+bE$ lifts to $z$ for some nonzero pair $(a,b)$.
+The vanishing above gives $a=b=0$, a contradiction. Thus
+$\dim X_j-j\le1$ for every such $j$.
+\end{proof}
+
+\paragraph{Comparison with the differential test.}
+Equation~\eqref{eq:lift-orbit} identifies the specific velocity
+$\delta[\beta]$ absorbed by a change of basis. For a polynomial family
+$f$ defined over a field killed by $\delta$, the chain rule gives
+$\delta[f(t)]=\dd f_t(\delta[t])$. On a smooth irreducible parameter
+piece defined over the same field and mapping into one $X_j$,
+$\delta[t]$ is tangent to the piece. A lift therefore puts $\delta[t]$
+in $L_t$ of Lemma~\ref{lem:differential-test}. The lemma measures
+the full differential modulo the orbit tangent space.
+Proposition~\ref{prop:infinitesimal-lifting} gives a sufficient
+condition on individual laws without choosing a parametrization.
+We use the two criteria separately.
+
+\paragraph{Constructing lifts in a presentation.}
+Let $A=\C\oplus V$ be the unitization and give $A[\eps]/(\eps^2)$ the
+$\C$-algebra structure $c\mapsto c+\eps\delta(c)$. A lift defines a
+section of reduction modulo $\eps$ by
+\[
+ c+v\longmapsto c+v+\eps\bigl(\delta(c)+L(v)\bigr).
+\]
+Conversely the second component $\widetilde L$ of a section with these
+scalars is a derivation of $A$ extending $\delta$. It preserves $\fm$.
+Indeed, if
+$u\in\fm$ has nilpotence index $r$, differentiating $u^r=0$ gives
+$r u^{r-1}\widetilde L(u)=0$, so $\widetilde L(u)$ cannot be a unit. Restricting to $\fm$
+gives \eqref{eq:lift-rules}.
+
+Choose generators $u_i$ of $A$ and tentative images $u_i+\eps v_i$.
+It suffices to verify the defining relations with the twisted scalars.
+Equivalently, one can bound the dimension of the subalgebra they
+generate over these scalars by $\dim_\C A$. Its reduction already maps
+onto $A$, so this bound makes reduction an isomorphism and its inverse
+gives the section. A spanning set of the required size follows, for
+instance, from a subspace containing $1$ and stable under each lifted
+generator. If all derivations killing one scalar $\lambda$ lift at a
+given algebra, solve $aD(\lambda)+bE(\lambda)=0$ for a nonzero pair
+$(a,b)$. This verifies the criterion at that algebra. See
+\eqref{eq:B-table}--\eqref{eq:B-vel} for the generator equations in row B.
+
+\paragraph{Finite orbit fibres and polynomial tables.}
+There is also a lower-bound test. Let $P\subset\mathbb A^r$ be
+constructible and let $f:P\to X_H$ be polynomial. Suppose that for
+every $t\in P$ each field derivation lifting to $f(t)$ kills all the
+coordinates of $t$. Fix a law $\gamma$ and let $K$ be generated over
+$\Q$ by its structure constants. Every derivation killing $K$ lifts
+coordinatewise to $\gamma$, hence to all laws in its orbit. Each
+coordinate of every $t\in f^{-1}(\GL(V)\gamma)$ is therefore algebraic
+over $K$, by the derivation construction above. This fibre is
+constructible, and each coordinate projection is a countable
+constructible subset of $\C$, hence finite. Thus the whole fibre is
+finite and Lemma~\ref{lem:counting}(ii) gives $\mu(H)\ge\dim P$.
+The pencil in Proposition~\ref{prop:e-two} illustrates this test.
+
+In the opposite direction, suppose that finitely many multiplication
+tables with entries polynomial in at most $q$ scalars meet every orbit
+in $X_H$. Restrict each parameter space to the constructible locus
+where the table belongs to $X_H$. Lemma~\ref{lem:counting}(i) applied
+on each orbit-dimension stratum gives $\mu(H)\le q$, regardless of
+repetitions. In particular, the upper bound of two in
+Theorem~\ref{thm:exact-two} can be obtained from tables of this kind.

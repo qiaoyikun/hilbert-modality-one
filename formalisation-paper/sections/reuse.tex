@@ -1,0 +1,139 @@
+\section{Mathematical provenance and reuse}\label{sec:reuse}
+
+The finite and modality-one classifications appear in~\cite{finite,modality}.
+The mathematical companion includes the series, the recurrence failure
+at $30$, the least-period proof and the lifting criterion.
+It also gives the direct encoding of \cref{prop:exception}.
+The order of the exceptional-set bound is classical~\cite{aeh}.
+We make no priority claim for the encoding.
+
+\subsection{What Mathlib supplies}
+
+HilbertModality uses Lean~4~\cite{lean} and Mathlib~\cite{mathlib}.
+The development is pinned to v4.21.0. We compared the corresponding
+Mathlib revision \file{308445d} with upstream revision
+\file{2cf3a86}, whose toolchain is v4.38.0-rc1~\cite{mlsrc}.
+The latter was inspected at source level. All compilation results in
+this paper refer to the pin.
+
+Both snapshots supply constructible images for schemes and prime
+spectra~\cite{schemes}. Projection on complex points still needs the
+rational-point step of \cref{sec:modality}. Upstream,
+\lean{MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite}
+gives $\dim R[X_i\mid i\in I]=\dim R+|I|$ for Noetherian $R$ and
+finite $I$. After identifying the coordinate ring of a cylinder this
+could simplify the product proof, which at the pin uses a field
+calculation and Noether normalisation.
+
+The pin supplies Kähler differentials, square-zero extensions and base
+change for formally étale algebras~\cite[Tags 00RM and 031U]{stacks}.
+Upstream adds
+\lean{Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable}.
+The perfect-field instance assumes an essentially finite type extension,
+unavailable for $\C$ over a countable subfield in \cref{lem:sep}.
+
+\subsection{Comparisons with other Lean developments}
+
+\paragraph{Macaulay theory.}
+The ATLAS library~\cite{atlas} proves
+\lean{Finsupp.card_le_macaulayPow_card_of_forall_sub_single_mem},
+a deletion bound on monomial exponent vectors. Its
+\lean{MathlibExt.RingTheory.ProjectiveHilbertGrowth.macaulay_growth}
+proves the positive-degree growth inequality for homogeneous
+quotients over any field, including the case of zero variables.
+Tau Ceti~\cite{tau} proves existence and uniqueness of Macaulay
+expansions and strict monotonicity of \lean{Nat.macaulayUpper} in
+positive degree. The similar name \lean{Nat.macaulayRaise} refers
+to raising only the top indices. For $h=1$ and $d>0$ this would
+give $d+1$ instead of $1$. Tau Ceti also has
+\lean{MonomialOrder.finrank_map_weightedHomogeneousSubmodule},
+which computes a graded piece from standard monomials.
+
+Useful next steps are to compare the greedy recursions, identify
+multisets with exponent vectors respecting the chosen variable order,
+and construct a lex witness and local algebra for a prescribed sequence.
+
+\paragraph{Orbits.}
+Tau Ceti's \lean{TauCeti.SchemeAction} namespace contains the local closedness
+of an orbit-map range and
+\lean{topologicalKrullDim_orbitScheme_add_stabilizer}~\cite{tau}.
+The latter concerns an action over a field at a rational point, with
+the group and space locally of finite type and with compact underlying
+spaces. It proves the dimension formula for the orbit and the
+scheme-theoretic stabiliser. Our slice argument starts with the
+dimension of the classes and constructs a large subset meeting each
+class finitely. Combining the two results would require a comparison
+of these dimensions with those of the corresponding algebraic point
+sets, including the hypotheses on the base field.
+
+\paragraph{Pascal multiplicity.}
+The Formal Conjectures statement~\cite{pascallean} uses interior
+positions, which suffice at values greater than one.
+Schlesinger~\cite{pascalcounter} gives a finite search with a bound
+on the row. The proof of \lean{ncard_choose_eq_le_two_mul_log}
+in~\cite{pascallog} bounds all positions, including the two exterior
+ones relevant for $M$. These comparisons concern the counting of
+binomial coefficients. In this project the two bounded-error
+equivalences depend also on the classification and on the square
+indicator in \cref{thm:a}.
+
+\subsection{Two extraction experiments}
+
+Two supplements import Mathlib alone at the project pin.
+
+\paragraph{Vanishing ideals.}
+In \file{checks/DenseFibres.lean} we prove the ideal equality of
+\cref{lem:dense} for infinite fields and arbitrary index types $I,J$
+(\lean{ModalityPaper.vanishingIdeal_of_fibrewise_principal_open}).
+The defining nonzero polynomial of the principal open can vary
+arbitrarily with the base point. This is a small candidate for
+Mathlib review, independent of dimension and constructibility.
+
+\paragraph{Derivations.}
+For a tower of commutative rings $R\to S\to T$ with $S\to T$
+formally étale and a $T$-module $M$ with compatible restricted actions,
+every $R$-derivation $S\to M$ extends uniquely to $T\to M$.
+The theorem \lean{ModalityPaper.existsUnique_extension_of_formallyEtale}
+in \file{checks/EtaleDerivations.lean} proves this directly at the pin. Indeed the base-change map gives
+\[
+       T\otimes_S\Omega_{S/R}\simeq\Omega_{T/R}.
+\]
+Apply the universal property to the given derivation, extend its
+linear map by base change, and compose with the universal derivation
+of $T$. Uniqueness follows from the same two universal properties.
+This includes separable algebraic field extensions of arbitrary
+degree. It covers the algebraic extension step, leaving the choice of
+transcendental values and countability in \cref{lem:sep}.
+
+The experiment keeps the three rings in one universe.
+Tau Ceti already provides \lean{Derivation.extendOfFormallyEtale},
+agreement on scalars, uniqueness and naturality with more general
+universe parameters~\cite{tau}. Coordination with that implementation
+is preferable to proposing another construction.
+
+\paragraph{Other reusable statements.}
+For ideals $J\subseteq I$ of a commutative semiring, $I^d=J^d$ with
+$d>0$ implies equality in every higher degree. Indeed for $i\ge d$,
+\[
+ I^{i+1}=J^i I\subseteq JI^i=J^{i+1}
+\]
+by induction. \lean{Binary.Scalar.ideal_powers_eq_of_eq} treats this
+once for tails in two, three and four generators. If $x\in I$
+and $I^d=(x^d)$ in a commutative ring, \lean{Binary.Scalar.adjust}
+finds, for every $y\in I$, a ring element $a$ with
+$x^{d-1}(y+ax)=0$. In degree three,
+\lean{Binary.Scalar.mixed_cube_mem} recovers $x^2y$ modulo an ideal
+from the cubes of $x+y,x-y,y$ by dividing by six over $\C$.
+
+The quotient by the intersection of evaluation kernels has the test
+\lean{Middle.eq_iff_evaluate}. Equality there is pointwise equality on
+all marked models. Distributing universal quantification over
+conjunction transfers each multiplication table for F7--F10 at once.
+
+The invariant cover in \cref{thm:pieces} and the finite-label lemma
+in \cref{lem:labels} use no group action. Isolating them would first
+require a common account of projection, cylinder dimensions and
+one-coordinate fibres on algebraically closed points. The word
+construction in \cref{prop:rows} allows several rows per degree
+but uses natural-number letters and complex coefficients. Full
+duality over varying base rings remains a separate problem.

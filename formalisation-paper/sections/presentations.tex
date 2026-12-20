@@ -1,0 +1,117 @@
+\section{Presentation independence}\label{sec:presentations}
+
+\subsection{The two orbit relations}
+
+For well-formed $H$ write $T=\C[X_1,\ldots,X_n]/(X_1,\ldots,X_n)^{e+1}$
+and $T_+=\ker\epsilon$ for the augmentation ideal. The locus $Y_H$
+consists of ideals $J\subseteq T_+^2$ with
+$\dim((T_+^i+J)/J)=\sum_{a=i}^e h_a$ for $1\le i\le e+1$.
+Otherwise set $Y_H=\varnothing$. In \lean{Presents}, $J\in Y_H$
+presents $\beta\in X_H$ when $T_+/J$ with its product is linearly
+isomorphic to $(V,\beta)$.
+
+Lifts of a basis of $V/V^2$ give a surjection from $T$ to the
+unitisation with kernel in $T_+^2$. Conversely a frame on $T_+/J$
+gives a law. Quotient isomorphisms lift to substitutions whose linear
+parts are invertible, hence to automorphisms of $T$. This proves
+orbit correspondence and completes \cref{prop:adm}. Dimensions can
+still change. For $H=(1,n,\binom{n+1}2)$, $n\ge1$, the only ideal
+is zero, but the law orbit has positive dimension.
+
+\subsection{Quotient charts and a common determinant}
+
+The companion frames $T_+/J$ with $D$ vectors. Lean uses $D+1$
+marks $u_i\in T$ for $T/J$. If their images form a basis, the map
+$q:T\to\C^{D+1}$ with kernel $J$ and $q(u_i)=e_i$ is unique.
+Its array records values on spanning words of $e$ slots, each a
+variable or $1$. Changing marks multiplies $q$ by the inverse matrix
+of the new marks, regular on the overlap. Taking $u_0=1$ and other
+marks in $T_+$ recovers the smaller charts. For $R\subseteq Y_H$,
+\lean{idealDim} takes $\dim_Y R=\sup_u\dim C_u(R)$ over the array
+sets for fixed marks. Varying the marks as coordinates would count
+extra choices.
+
+\begin{lemma}[Dense fibres]\label[lemma]{lem:dense}
+Let $B$ be any subset of affine space and $W\subseteq B\times\A^m$.
+Suppose that over every $x\in B$ the set $W_x$ contains a nonempty
+principal open of $\A^m$. Then $I(W)=I(B\times\A^m)$ and
+$\dim W=\dim B+m$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ vanish on $W$, and take $p_x$ with
+$\varnothing\ne\{p_x\ne0\}\subseteq W_x$. Then $p_xf(x,-)$ vanishes
+on the whole space. The field is infinite, so this is a polynomial
+identity. Since $p_x$ is nonzero, $f(x,-)=0$. This holds for every
+$x$ independently. Apply the product dimension formula.
+\end{proof}
+
+\begin{theorem}[Change of presentation]\label{thm:shift}
+For an invariant subset $S\subseteq X_H$ let
+$R=\{J:\exists\beta\in S,\ J\text{ presents }\beta\}$. Then
+\begin{equation}\label{eq:shift}
+             \dim S+nD=\dim_Y R+D^2.
+\end{equation}
+For each pair of corresponding orbits of dimensions $j_X,j_Y$ one has
+$j_X+nD=j_Y+D^2$. Thus the two presentations give the same modality
+at every natural threshold.
+\end{theorem}
+
+\begin{proof}
+For fixed marks use a linear map $L:T\to V$ compatible with $\beta$
+on the augmentation ideal, meaning
+$L(ab)=\beta(La,Lb)$ for $a,b\in T_+$. Put
+\[
+       w=(\epsilon,L),\qquad
+       M=\big(w(u_0)\ \cdots\ w(u_D)\big),\qquad \Delta=\det M.
+\]
+Impose $\Delta\ne0$. Then $w$ is onto, its kernel presents $\beta$,
+and $q=M^{-1}w$. Crucially $L(1)$ is free. Compatibility applies to
+products of positive elements. There are two sets of coordinates for
+these incidence points.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lLL@{}}
+\toprule
+ & Law coordinates & Quotient coordinates\\
+\midrule
+Base & $\beta\in S$ & Values of $q$ in $C_u(R)$\\
+Additional data & $L(1),L(X_1),\ldots,L(X_n)$
+ & Bottom $D$ rows of $M$\\
+Ambient fibre dimension & $(n+1)D$ & $(D+1)D$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+From the left data evaluate products to compute $w$ and then $M$.
+From the right data the top row of $M$ is $(\epsilon(u_i))_i$ and
+$w=Mq$. To recover $\beta$, lift $(0,e_i)$ by the linear combinations
+of the marks prescribed by $M^{-1}$, multiply these lifts in $T$
+and apply $L$. Both changes become polynomial after adjoining the
+same $\Delta^{-1}$. Since adjoining this inverse leaves the dimension
+unchanged, the two images have equal dimension for every $u$.
+This is \lean{Marked.change}.
+
+Over a fixed $q$ every invertible completion of the top row works.
+The resulting law belongs to $S$ by invariance. By \cref{lem:dense}
+the right image has dimension $\dim C_u(R)+(D+1)D$.
+On the left, every assignment of the $n+1$ vectors extends uniquely
+to a compatible $L$ before imposing $\Delta\ne0$. For each law some
+assignment is surjective on the radical. For that assignment one
+can choose $D+1$ words giving a basis. This particular determinant
+remains nonzero on a nonempty principal open in the vector data.
+Taking the finite union over word tuples and applying \cref{lem:dense}
+gives dimension $\dim S+(n+1)D$ for the union of the left images.
+
+The word charts suffice for the lower bound, and every left image
+lies in $S\times V^{n+1}$. Taking suprema gives equality of the
+augmented dimensions. Cancel the common $D$ for nonempty sets.
+Both sides are bottom for empty sets. Applying the shift to orbits
+matches the stratum indices. Applying it to entire strata then
+preserves \eqref{eq:threshold}.
+\end{proof}
+
+\lean{PresentationStatement} requires well-formedness and puts the
+comparison under $e\ge1$, including unrealised lists.
+\lean{transportShift} works for arbitrary invariant subsets without
+constructibility. In the example above it gives $j_X=D(D-n)$.
+All comparisons concern complex points and closure dimensions.

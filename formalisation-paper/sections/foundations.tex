@@ -1,0 +1,103 @@
+\section{From a numerical list to a local algebra}\label{sec:foundations}
+
+In \file{Numerics.lean}, \lean{HF} is \lean{List Nat} and
+\lean{wellFormed} requires $1$ followed by positive entries. Extend
+by zeros after the last position. Put
+\[
+ n=h_1,\qquad D=\sum_{i=1}^e h_i=\ell-1,\qquad
+ N_i(n)=\binom{n+i-1}{i}\quad(i>0).
+\]
+Thus $(1)$ has $e=n=D=0$, while $(1,0)$ is ill-formed.
+
+\lean{Admissible} adds the computable inequalities
+\begin{equation}\label{eq:mac}
+ h_{d+1}\le\M_d(h_d)\qquad(1\le d<e).
+\end{equation}
+Here $\M_d$ raises both indices in each term of the greedy Macaulay
+expansion $\sum_{i=j}^d\binom{b_i}i$, $b_d>\cdots>b_j\ge j$.
+For $h\le d$ it returns $h$. Otherwise \lean{macaulay} searches up to
+$h+d$, since $\binom bd\ge b-d+1$ for $b\ge d$. Pascal's identity
+bounds the remainder by $<\binom{b_d}{d-1}$ and recursion decreases $d$.
+
+\lean{Realizable} asks for a \lean{LocalModel}, a finite-dimensional
+commutative local Artinian $\C$-algebra with bijective residue map from
+$\C$. Its carrier is in \lean{Type}, as one can arrange by transport to
+a coordinate space. \lean{HasGradedQuotient} instead asks for a
+homogeneous ideal in $\C[X_1,\ldots,X_n]$ with degree-$i$ image of
+rank $h_i$ for every $i$, including $i>e$. \lean{HasLexQuotient}
+additionally requires a lex ideal.
+
+\begin{proposition}[Numerical realisability]\label[proposition]{prop:adm}
+For well-formed $H$, \eqref{eq:mac}, realisability and the existence
+of a graded quotient are equivalent. In the affirmative case a lex
+quotient exists. The same conditions characterise nonemptiness of the
+law and ideal loci of \cref{sec:modality,sec:presentations}.
+\end{proposition}
+
+\subsection{Ordinary powers in dependent types}
+
+For $U_i=\fm^i\subseteq A$, Lean needs a denominator in $U_i$.
+Thus \lean{layerRank} uses the inverse image (\lean{comap}) along
+$\iota_i:U_i\hookrightarrow A$. The predicate \lean{HasHilbert}
+requires well-formedness, $\fm^e\ne0$, $\fm^{e+1}=0$ and the first
+equality below for every $i$. Telescoping gives the second.
+\begin{equation}\label{eq:tails}
+ \dim_\C(U_i/\iota_i^{-1}(U_{i+1}))=h_i,\qquad
+ \dim_\C U_t=\sum_{i=t}^e h_i\quad(0\le t\le e+1).
+\end{equation}
+In \lean{Realizable.graded}, evaluation at lifts of a basis of
+$\fm/\fm^2$ maps homogeneous forms onto these successive quotients.
+Multiplying a kernel element by a variable raises its order by one,
+so the kernels sum to a homogeneous ideal. Conversely, the $i$th power
+of the positive ideal in the graded quotient is the sum of the pieces
+of degree at least $i$.
+
+One lemma handles locality here, in truncated presentations, in
+unitisations and in the filtered example. For a nonzero commutative
+algebra $R$ over a field $K$, let $N$ be a \emph{set} of nilpotents
+such that every $x$ differs from some scalar $a$ by a member of $N$.
+If $x\notin N$ then $a\ne0$, so $x$ is a unit. If $x\in N$ then $1-x$
+is a unit. Hence $R$ is local, $N$ is exactly its maximal ideal and
+$K\to R/N$ is bijective (\lean{Augmentation.local_of_nil}). For a
+nilpotent ideal and a finite-type algebra over a commutative base,
+the same scalar representatives also give module finiteness by
+integrality (\lean{Augmentation.finite}).
+
+\subsection{The combinatorial core}
+
+Lean proves the growth theorem~\cite{lex} internally.
+In each degree retain a monomial if its residue is independent
+of earlier residues in the chosen order. Dependence on preceding
+monomials persists under multiplication by a variable, so the retained
+set is closed under division (\lean{HasGradedQuotient.standardSet}).
+
+\begin{lemma}[One-letter deletion]\label[lemma]{lem:deletion}
+Let $A$ and $B$ be finite sets of multisets of sizes $d$ and $d+1$,
+respectively, with $d\ge1$. If deleting any one letter of a word of $B$
+produces a word of $A$, then $|B|\le\M_d(|A|)$.
+\end{lemma}
+
+\begin{proof}
+In \file{ShadowBound.lean}, split $A$ at a letter occurring in $B$,
+if any. Let $a,b$ count its absence and presence. Induction on
+$(d,|A|)$ bounds the words of $B$ avoiding it by $\M_d(a)$.
+Dividing the others by it gives words in $A$ whose deletions lie in
+the divided $b$-element part. For $d\ge2$ apply \lean{Lex.raise_split},
+\begin{equation}\label{eq:split}
+ \M_d(a)+\min\{a+b,\M_{d-1}(b)\}\le\M_d(a+b).
+\end{equation}
+For $d=1$ use $\M_1(a)+a+b\le\M_1(a+b)$ since $b>0$.
+The block argument in \file{Carry.lean} is given in
+\cite[proof of Proposition~2.11]{modality}.
+\end{proof}
+
+At $d=2,a=6,b=1$, using $a+b$ alone would give
+$10+7>11=\M_2(7)$. The other bound is $\M_1(1)=1$.
+
+Conversely, \lean{Lex.seg} takes the first $h_i$ monomials in each
+degree, comparing the largest differing letter first. The remainder
+block adjoins one copy of the next letter to a lower-degree segment.
+By \lean{Lex.shadow} every deletion of a word in the raised segment
+lies in the original. Thus \eqref{eq:mac} and nesting give a finite
+order ideal whose complement defines the lex quotient. This proves
+the numerical part of \cref{prop:adm}.

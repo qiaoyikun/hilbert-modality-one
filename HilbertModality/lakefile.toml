@@ -1,0 +1,14 @@
+name = "HilbertModality"
+version = "0.1.0"
+defaultTargets = ["HilbertModality"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.21.0"
+
+[[lean_lib]]
+name = "HilbertModality"

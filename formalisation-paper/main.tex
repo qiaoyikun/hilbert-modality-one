@@ -1,0 +1,163 @@
+% Standalone paper. Build with latexmk -norc -pdf main.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[a4paper,top=27mm,bottom=28mm,left=29mm,right=29mm,
+  headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{newtxtext}
+\usepackage{mathtools,amsthm}
+\usepackage{newtxmath}
+\usepackage[scaled=0.94]{inconsolata}
+\usepackage[final,protrusion=true,expansion=true]{microtype}
+\usepackage{xcolor,booktabs,array,tabularx,enumitem,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec}
+\usepackage[obeyspaces]{url}
+\def\UrlBreaks{\do\.\do\/\do\_\do\-}
+\usepackage[bookmarksnumbered=true,unicode=true,psdextra]{hyperref}
+\usepackage{bookmark}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\definecolor{ink}{HTML}{173954}
+\definecolor{ocean}{HTML}{185E67}
+\definecolor{quiet}{HTML}{435868}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Formalising the Classification of Artinian Local Algebras of Modality at Most One in Lean},
+  pdfauthor={},pdfsubject={Formal verification and commutative algebra}}
+\urlstyle{tt}
+\newcommand{\leantxt}[1]{{\small\color{ink}\nolinkurl{#1}}}
+\newcommand{\lean}[1]{\ifmmode\text{\leantxt{#1}}\else\leantxt{#1}\fi}
+\newcommand{\file}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathbb A}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\Der}{\mathrm{Der}}
+\newcommand{\linspan}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\emb}{\operatorname{edim}}
+\newcommand{\fin}{\mathcal F}
+\newcommand{\one}{\mathcal U}
+\newcommand{\cld}{\operatorname{dim}}
+\newcommand{\pre}{\operatorname{pr}}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\power}[2]{#1^{[#2]}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\M}{\mathsf M}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\dstar}{\mathord\star}
+\newcommand{\vs}{\mathcal V}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{example}{Example}{Examples}
+\crefname{corollary}{Corollary}{Corollaries}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{3.1ex plus .5ex minus .4ex}{1.6ex}
+\titlespacing*{\subsection}{0pt}{2.4ex plus .5ex minus .3ex}{.9ex}
+\setlength{\parindent}{1.22em}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=7500
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\color{quiet}\textsc{HilbertModality}}
+\fancyhead[R]{\small\color{quiet}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Title and abstract}{front}
+\noindent{\color{ocean}\small\textsc{Technical report}\hfill December 2026}
+\par\vspace{2.2ex}
+\hrule height .6pt
+\vspace{3.8ex}
+{\centering\color{ink}\fontsize{23}{27}\selectfont\bfseries
+Formalising the Classification of\\
+Artinian Local Algebras of Modality\\
+at Most One in Lean\par}
+\vspace{3.4ex}
+
+\begin{abstract}
+We describe a Lean 4 proof classifying the Hilbert functions of
+commutative Artinian local complex algebras with at most one parameter
+of isomorphism classes. It uses ordinary powers of the maximal ideal
+and tests every stratum of fixed orbit dimension.
+A decomposition of constructible relations yields large families meeting
+each orbit finitely. An infinitesimal criterion bounds modality by one
+when some nontrivial linear combination of every pair of field derivations
+lifts to the algebra. The formal proof uses polynomial paths and an argument
+with finite sets of labels. Filtered inverse systems give lower bounds
+without a uniform choice of monomial basis. Supplementary proofs
+give continuum many classes in every infinite case and an obstruction
+to standard grading in a binary family. The classification implies
+exact formulas for counts by length, including two equivalences with
+Singmaster's conjecture. We explain the distinctions between the formal
+and geometric proofs and test two extractions using Mathlib alone.
+\end{abstract}
+\begingroup\small
+\noindent\textbf{Contributions.}
+GPT-6, working through Codex, was the main contributor to the mathematics,
+Lean formalisation and writing of both papers.
+The human contribution was small, chiefly choosing the problem
+and guiding revisions.\par
+\endgroup
+\tableofcontents
+\clearpage
+
+\input{sections/introduction}
+\input{sections/foundations}
+\input{sections/modality}
+\input{sections/presentations}
+\input{sections/lifting}
+\input{sections/families}
+\input{sections/classification}
+\input{sections/enumeration}
+\input{sections/reuse}
+\input{sections/verification}
+
+\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\markboth{References}{}
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

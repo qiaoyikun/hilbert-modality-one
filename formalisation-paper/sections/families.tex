@@ -1,0 +1,165 @@
+\section{Constructing families and proving lower bounds}\label{sec:families}
+
+\subsection{Filtered inverse systems on positive words}
+
+For inverse systems and the Gorenstein orbit problem
+see~\cite{inversesystems,jelisiejew}. Here a word $w$ is a finite
+multiset of natural numbers with size $|w|$. Write $u+v$ for
+concatenation. A system assigns a set $R_k$ of complex-valued functions
+on words to each order $k$. For well-formed $H$, \lean{Rows.Valid}
+requires the following.
+\begin{enumerate}
+\item For $1\le k\le e$, list $R_k$ by $h_k$ rows such that the
+columns $(f(w))_{f\in R_k}$ for $|w|=k$ span $\C^{h_k}$.
+All layers above $e$ are empty.
+\item If $f\in R_k$ and $|w|>k$, then $f(w)=0$.
+\item For every letter $i$ and every row of positive order, the shifted
+row belongs to the span of all positive-order rows. The shift takes
+$w$ to $f(w+\{i\})$ for $w\ne0$ and is zero at the empty word.
+\end{enumerate}
+The degree bound permits an infinite alphabet. Only positive words
+are needed since the unit is adjoined afterwards.
+
+\begin{proposition}[Realisation of rows]\label[proposition]{prop:rows}
+Stack the columns of all listed rows to obtain $v(w)\in\C^D$.
+A valid system gives a unique law on this space satisfying
+\begin{equation}\label{eq:table}
+           \beta(v(u),v(w))=v(u+w)\qquad(|u|,|w|>0).
+\end{equation}
+It belongs to $X_H$, and $V^t$ is spanned by the $v(w)$ with
+$|w|\ge t$ for every $t\ge1$.
+\end{proposition}
+
+\begin{proof}
+Let $W_t$ be the span of these columns for $|w|\ge t$.
+The block of order $t$ projects $W_t$ onto $\C^{h_t}$ and kills
+$W_{t+1}$. Consequently
+\[
+       \dim W_t\ge h_t+\dim W_{t+1}.
+\]
+The sum of the $h_t$ for $t\ge1$ is the dimension of the ambient space.
+All the inequalities for $1\le t\le e$ are equalities, and $W_1=V$.
+This is the rank argument of \lean{Rows.gain}, \lean{Rows.ranks}
+and \lean{Rows.generates}.
+
+Any linear relation among positive columns remains a relation after
+adjoining one letter, by the shift condition tested on each row.
+Iteration allows any nonempty word to be appended. Hence
+\eqref{eq:table} descends to a bilinear product, uniquely since the
+columns span. Addition of multisets gives symmetry and associativity.
+The containment $\beta(V,W_t)\subseteq W_{t+1}$ is immediate. Conversely
+a word of length at least $t+1$ splits into one letter and a word
+of length at least $t$. Thus $V^t=W_t$ by induction. The ranks just
+computed give the defining conditions of $X_H$.
+\end{proof}
+
+\lean{Rows.Valid.model} allows a change of coordinates.
+\lean{Rows.Arrow.transport} pulls a target functional of order $k$
+back along an isomorphism and eliminates higher rows by top independence.
+On words of length $k$ the nonlinear substitutions then disappear.
+Thus the linear part must pull degree-$k$ target rows into the
+degree-$k$ source span. Matching individual selector lines as in
+the discussion after~\cite[Lemma~3.4]{modality} also requires tracking
+the marked sets degree by degree. Even identical graded data can
+conceal a filtered obstruction.
+
+\begin{example}[A coefficient invisible in the graded ring]\label[example]{ex:filtered}
+Let
+\[
+ I_c=((x,y)^5,xy^2,y^3-cx^4,x^3y),\qquad A_c=\C[x,y]/I_c.
+\]
+For $c=0,1$ the ideal of lowest homogeneous parts is $I_0$ and the
+Hilbert function is $(1,2,3,2,1)$. Indeed the coefficient extractions
+\[
+ [1], [x],[y], [x^2],[xy],[y^2], [x^3],[x^2y], [x^4]+c[y^3]
+\]
+kill the generators and their monomial multiples. Reduction leaves the
+nine indicated monomials ending in $x^4$, independent by these rows.
+The initial ideal contains $I_0$, hence equals it by length.
+
+In $A_0$, $y\notin\fm^2$ has cube zero. In $A_1$ let $u=ax+by+h$
+with $h\in\fm^2$. The coefficient of $x^3$ in $u^3$ modulo $\fm^4$
+is $a^3$. If $u^3=0$ then $a=0$, so $u^3=b^3x^4$ since
+$y^2\fm^2=\fm^5=0$. Thus $b=0$ too. This distinguishes the algebras.
+\lean{Examples.filteredExample} verifies the ranks, equality of the
+initial ideals and nonisomorphism in the polynomial quotients,
+using \lean{Augmentation.local_of_pow} for locality.
+\end{example}
+
+\subsection{The graph of a family of multiplication tables}
+
+Over a constructible $P\subseteq\C^m$ suppose $R(x)$ is valid at
+each $x$. The predicate \lean{Rows.Vary} supplies lists of prescribed
+sizes with entries polynomial in $x$ at every fixed word. A basis
+minor for the columns may depend on $x$. Instead impose all equations
+\eqref{eq:table} on $(x,\beta)$. Even infinitely many polynomial tests
+define a closed set in the ambient space. Its restriction over $P$
+has singleton fibres by \cref{prop:rows}, hence dimension $\dim P$.
+Projection to laws is polynomial.
+
+\begin{proposition}[Counting with a loss of parameters]\label[proposition]{prop:rowcount}
+Under the preceding hypotheses suppose $\dim P\ge r+k$ and, for each
+member of the family, the parameters yielding an isomorphic algebra
+lie in some subset of dimension at most $k$. Then $\mu(H)\ge r$.
+\end{proposition}
+
+\begin{proof}
+A class missed by the family has empty inverse image. For any class
+met by it, let $U$ be the indicated subset. The part of the graph over
+$P\cap U$ has dimension at most $k$ by \cref{thm:pieces}, even if $U$
+is not constructible. This bounds the whole orbit fibre. Stratify the
+graph by orbit dimension and apply \cref{prop:count} on a piece of
+full dimension, as in \cref{thm:families}.
+\end{proof}
+
+This proves \lean{Rows.countRows} via \lean{Rows.count_graph}.
+For infinitude, \lean{Rows.count} needs only $\dim P>k$ and the
+dimension bound on class fibres, even for arbitrary $P$ and arbitrary
+variation. A finite cover by such fibres is impossible.
+In \lean{Rows.Gap.fibre_bound} both systems have degree-$(r+1)$
+rows given by evaluation at $q$ coordinate axes. A point evaluation
+in their span vanishes on $x_i^r x_j$ for $i\ne j$, so for $r>0$
+the point has at most one nonzero coordinate. Thus \lean{Rows.Gap.mark}
+applies \lean{Rows.Arrow.sparse} to the $m\times m$ block of the
+linear part. Each of its first $q$ columns has at most one nonzero
+entry. Allow arbitrary entries in the remaining columns. Fixing the
+possible positions in the first $q$ gives a polynomial image of
+dimension at most
+$q+m(m-q)$, since a scalar on a degree-$r$ form, $r>0$, can be
+absorbed by taking an $r$th root.
+
+Alternatively, suppose every liftable derivation at a member kills all
+its parameters. A derivation killing the structure constants of a fixed
+orbit representative lifts there coordinatewise and hence throughout
+its orbit. Its parameter fibre is constructible, thus finite by
+\cref{lem:sep} and its consequence. This gives $k=0$ in
+\lean{Infinitesimal.lower} for rows and \lean{Infinitesimal.fromLaw}
+for polynomial laws.
+
+\subsection{A pencil with collisions}
+
+On a radical with basis $e_1,\ldots,e_4,a,b$ let all products be zero
+except
+\[
+    e_1^2=a,\qquad e_2^2=b,\qquad e_3^2=a+b,\qquad e_4^2=a+tb .
+\]
+The Hilbert function is $(1,4,2)$ throughout. The lines in the square
+arising as images of rank-one multiplication operators are precisely
+the four displayed directions, with possible repetitions. Multiplication
+by $\sum c_i e_i$ has image spanned by the directions with $c_i\ne0$.
+
+Fix a target parameter. Each isomorphism gives one of $4^4$ assignments
+of source directions to target indices. For the same assignment,
+composing one identification with the inverse of another fixes the
+first three lines, hence acts by a scalar on the square. Equality of
+the last lines forces equal parameters. This covers collisions at $0,1$
+in \lean{Pencil.finite_orbit_fiber} and \lean{pencil_family}.
+
+The supplement \file{checks/PencilLift.lean} gives another proof.
+For a lift $L$, $L(e_i^2)=2e_iL(e_i)$ lies on the line of $e_i^2$.
+The first three products force $L(a)=u a$ and $L(b)=u b$. Thus
+$L(a+tb)=u(a+tb)+\delta(t)b$ forces $\delta(t)=0$
+(\lean{ModalityPaper.pencil_stationary}).
+\lean{ModalityPaper.pencil_lower_by_lifting} applies
+\lean{Infinitesimal.fromLaw} on the whole line. The classification
+uses finite type to obtain the lower bound for row F.

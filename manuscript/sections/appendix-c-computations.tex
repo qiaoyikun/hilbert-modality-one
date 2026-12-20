@@ -1,0 +1,69 @@
+\section{Computational checks}\label{app:computations}
+
+In \texttt{computations/} use Python 3.10 or later with
+assertions enabled.
+\begin{verbatim}
+python3 -B replay.py
+\end{verbatim}
+The default run checks the SHA-256 manifest,
+rebuilds \texttt{through-15.tsv}, tests boundary cases and verifies
+the format and matrix sizes of forty transcript rows. Add
+\texttt{--full} to perform all three independent checks in
+Table~\ref{tab:checks}, including recomputation of the ranks.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.62\linewidth}@{}}
+\toprule
+Script in \texttt{computations/} & Comparison \\
+\midrule
+\texttt{check\_threshold.py} &
+All $1{,}567{,}257$ admissible functions through length $43$,
+$6{,}512$ boundary inputs, the numerator of the generating function
+and its coefficients through length $120$.\\
+\texttt{lengths.py --check} & The formulas against $68{,}005$ listed
+functions through length $256$, and both arithmetic corrections by
+enumeration up to $100{,}000$.\\
+\texttt{word\_check.py} & The actual Hilbert functions and both ranks
+of all forty families in \texttt{Witness.txt}, by polynomial elimination
+over $\Q(u,v)$.\\
+\bottomrule
+\end{tabular}
+\caption{Additional checks in the full Python run.}\label{tab:checks}
+\end{table}
+
+The classifier \texttt{modality.py} takes the entire list starting
+with $1$, without trailing zeros. It rejects inadmissible inputs.
+The threshold scan compares its decisions with \texttt{validate.py},
+\texttt{finite\_type.py} and independent list generators.
+Through length $15$ the $762$ functions split as $178,72,512$ at
+modalities $0,1,\ge2$. Through length $43$ the corresponding numbers
+are $1{,}341,825,1{,}565{,}091$. The last group includes $115$ marked
+exactly $2$ by Theorem~\ref{thm:exact-two}. The counts are of functions.
+
+\subsection{An independent Macaulay2 calculation}\label{subsec:macaulay}
+
+To reproduce the transcript generated with Macaulay2 1.26.06, run
+in \texttt{computations/}
+\begin{small}
+\begin{verbatim}
+M2 --no-threads -q --silent --no-prompts --stop --no-debug \
+    -e 'pilotOnly=false; load "witnesses.m2"; exit 0'
+\end{verbatim}
+\end{small}
+Each row records the family, Hilbert function, word and relation-column
+counts, substitution rank $r$, rank $r_+$ after adjoining parameter
+velocities, and $r_+-r$. Jumps $0,1,2$ occur $3,7,30$ times.
+To infer a lower bound by Lemma~\ref{lem:differential-test}, the
+relations must give the prescribed actual powers and the columns
+must include all nonlinear substitutions. The generic rank concerns
+only the stratum tested. For example, at $(k,s)=(4,1)$ in N5a the
+ranks are $14,14$ for $m=0$ and $14,15$ for $m=1$.
+Thus a zero jump need not imply finiteness. The finite computations
+give no uniform upper bound.
+
+The earlier programs and transcript carry the MIT License,
+Copyright (c) 2026 The Authors, including the prior MIT notice
+for adapted code. The earlier manuscript and notes carry a
+CC BY 4.0 notice.

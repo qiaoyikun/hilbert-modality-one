@@ -1,0 +1,437 @@
+\section{Three generators with two quadratic outputs}\label{sec:three-two-outputs}
+
+Write $H=(1,3,2^{[k-1]},1^{[s]})$ with $k\ge2$, $s\ge0$
+and $e=k+s$. We prove finiteness for (F9) and (F10) and construct
+one-parameter families for the other functions. The upper bounds
+in row~\rowE{} and the exact value two outside the lists follow
+in Section~\ref{sec:narrow-two}.
+
+\begin{theorem}\label{thm:three-two-finite}
+Let $H=(1,3,2^{[k-1]},1^{[s]})$, $k\ge2$, $s\ge0$. If $k=2$, or if $s=0$ and $k\not\equiv2\pmod3$, then $\mu(H)=0$. These are exactly the functions (F9) and (F10).
+\end{theorem}
+
+\begin{proposition}\label{prop:three-two-tail}
+For $k\ge3$ and $s\ge1$, the function $H=(1,3,2^{[k-1]},1^{[s]})$ satisfies $\mu(H)\ge1$.
+\end{proposition}
+
+Write $G=\gr_\fm A$, $G_i=\fm^i/\fm^{i+1}$ and $V=G_1$.
+For $\lambda\in G_3^*$ put $C_\lambda(u,v,w)=\lambda(uvw)$.
+Its polars $C_\lambda(u,-,-)$ are the images of
+$g\mapsto\lambda(ug)$ under $G_2^*\hookrightarrow\Sym^2V^*$.
+Their span has dimension equal to the number of essential
+variables, since the contraction kernel is the largest subspace
+modulo which $C_\lambda$ descends.
+
+\subsection{A single two}\label{subsec:single-two}
+
+For $k=2$, Proposition~\ref{prop:e-two} settles $s=0$.
+For $s>0$ we give the common reductions for three and four
+generators. Take $0\ne\lambda\in G_3^*$ and write $C=C_\lambda$,
+with $X$ the dual basis of $G_3$.
+
+\begin{lemma}\label{lem:contractions}
+Let $H=(1,n,2,1^{[s]})$ with $n\ge3$, $s\ge1$ and $e=2+s$.
+\begin{enumerate}[label=(\roman*)]
+\item $C$ depends on at most two variables.
+\item If $e\ge4$, then $C$ is a pure cube.
+\item If $C$ has two essential variables, then $e=3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The polars span at most two dimensions as $\dim G_2=2$.
+For $e\ge4$ use Lemma~\ref{lem:scalar-chain} with $d=3$.
+\end{proof}
+
+\emph{Two essential variables.}
+Here $e=3$. Write $V=W\oplus Z$ with $Z$ the contraction
+kernel. Then $W\times G_2\to G_3=\C X$ is a perfect pairing.
+The polars of $C$ span the image of $G_2^*$, determining quadratic
+multiplication up to a basis of $G_2$. In particular $ZV=0$ in $G_2$.
+
+After choosing lifts and a splitting of $\fm^2\to G_2$, the remaining
+corrections to products in $V$ form a symmetric bilinear form $cX$.
+Changing lifts by $q:V\to G_2=W^*$ adds
+$\langle u,q(v)\rangle+\langle v,q(u)\rangle$ to $c(u,v)$.
+Take $q(v)=-c(v,-)|_W/2$ on $W$ and $q(v)=-c(v,-)|_W$ on $Z$.
+This leaves only $c|_Z$, classified by rank. The binary cubic
+has finitely many types by root multiplicities.
+
+\emph{A pure cube.}
+Suppose $C=\ell^3$, including the possible case $e=3$.
+Choose $x$ with $\ell(x)=1$ and put $E=\ker\ell$.
+Lemma~\ref{lem:scalar-chain} gives the basis $x^3,\ldots,x^e$
+of $\fm^3$. From now on put $X=x^e$.
+
+Lift a generator of the kernel of $x:G_2\to G_3$ to $w\in\fm^2$.
+As $xw\in\fm^4=x\fm^3$, adjust $w$ in $\fm^3$ to make $xw=0$.
+Then $\fm^2=\langle w,x^2,\dots,x^e\rangle$. For $v\in E$ the
+coefficient of $x^2$ in $xv$ is $C(x,x,v)=0$.
+Subtracting the predecessors of the higher pure powers from
+each lift, linearly in $v$, gives $xv=a(v)w$ for $a\in E^*$.
+
+Since $x(vw)=v(xw)=0$, $vw\in\fm^3$ and $x:\fm^3\to\fm^4$ has kernel $\C X$, we have $vw=p(v)X$ for a linear form $p\in E^*$. Comparing $x(uv)$ with $(xu)v$, and comparing triple products in $E$, gives
+\begin{equation}\label{eq:pure-table}
+ uv=Q(u,v)w+a(u)p(v)x^{e-1}+T(u,v)X\qquad(u,v\in E),
+\end{equation}
+with $Q,T$ symmetric. Indeed $x(uv)=a(u)p(v)X$ determines $uv$
+modulo $\langle w,X\rangle$. Hence $a\otimes p$ is symmetric.
+Since $x^{e-1}E=0$, associativity on $E$ makes $Q\otimes p$
+symmetric as well. Also $w\fm\subseteq\C X$ gives $w\fm^2=0$,
+and $(a,Q)\ne0$ since tangent products span $G_2$.
+This argument works for any dimension of $E$.
+
+At $e=3$ we must have $p=0$ since the pure cube gives
+$a\otimes p=Q\otimes p=0$ and $(a,Q)\ne0$.
+
+\emph{Case $p\ne0$.} Choose $y$ with $p(y)=1$. Symmetry gives
+$a=Ap$ and $Q=Bp\otimes p$. Adding multiples of $w$ to the lifts
+kills $T(y,E)$, leaving $T|_{\ker p}$ up to congruence.
+The products off $\ker p$ are
+\[
+ xy=Aw,\qquad y^2=Bw+Ax^{e-1},\qquad yw=X .
+\]
+Scaling $x,y,w$ by $\alpha,\beta,\alpha^e/\beta$ preserves $yw=X$
+and multiplies $A,B$ by $\alpha^{1-e}\beta^2,\alpha^{-e}\beta^3$.
+The determinant $3-e\ne0$ allows us to normalize every nonzero
+entry to one. Reducing the remaining form by rank proves finiteness.
+
+\emph{Case $p=0$.} Then every triple product in $\fm$ involving $E$ vanishes.
+For the upper bound we use the following changes of generators
+\[
+ x'=\alpha x+\tau,\quad w'=lw+\zeta X,\quad v'=Pv+\xi(v)x^{e-1}
+\]
+with $\alpha,l\ne0$, $\tau\in E$ and $P\in\GL(E)$.
+The $w$-coefficient of $x'v'$ determines $a'(v)$.
+Its $X$-coefficient is $T(\tau,Pv)+\alpha\xi(v)$, so we may
+choose $\xi$ linearly to make $x'v'=a'(v)w'$. Since
+$(x')^e=\alpha^e X$ and $u'v'=(Pu)(Pv)$, the resulting data satisfy
+\begin{equation}\label{eq:pure-transform}
+ lQ'=P^tQP,\qquad la'=P^t(\alpha a+Q\tau),\qquad \alpha^eT'=P^tTP-\zeta Q'.
+\end{equation}
+Return to $n=3$, so $\dim E=2$. If $Q$ is nonsingular, use a hyperbolic basis, clear $a$ by $\tau$ and the cross entry of $T$ by $\zeta$, then scale both diagonal entries independently, adjusting $l$. If $Q$ has rank one, put $Q=\operatorname{diag}(1,0)$ and, by translation and scaling, $a=(0,\epsilon)^t$ with $\epsilon=0,1$. Take $P$ with columns $(1,d)^t$, $(0,c)^t$, and $l=1$, $\alpha=1/c$, $\tau_1=-d\alpha\epsilon$. Removing $T'_{11}$ by $\zeta$, the other entries become $c^{e+2}T_{22}$ and $c^{e+1}(T_{12}+dT_{22})$, which gives finitely many choices. If $Q=0$, take $a=(1,0)^t$; every invertible lower triangular $P$ is allowed with $\alpha=1$, $l=P_{11}$. Its shear clears the cross entry if $T_{22}\ne0$, or the first diagonal if $T_{22}=0\ne T_{12}$; diagonal scalings normalize the surviving entries. Hence finitely many types occur in all cases.
+
+This proves Theorem~\ref{thm:three-two-finite} for $k=2$.
+
+\subsection{Normal forms for a block of twos}\label{subsec:no-tail}
+
+The following reductions also serve Section~\ref{sec:narrow-two}.
+Allow $n\ge3$ and suppose
+\[
+ H=(1,n,2^{[k-1]},1^{[s]}),\qquad k\ge3,\quad s\ge0,\quad e=k+s .
+\]
+
+\begin{lemma}\label{lem:leading-relation}
+Some $C_\lambda$ has two essential variables. Its polars span
+$G_2^*$ and have common radical $Z\subset V$ of dimension $n-2$.
+On $V/Z$ the quadratic relation is either split or double.
+For suitable generators the relation and bases of $G_j$ are
+\[
+\begin{array}{c|c|c}
+ &\text{relation}& 2\le j\le k\\ \hline
+ \text{split}&xy=0&x^j,y^j\\
+ \text{double}&y^2=0&x^j,x^{j-1}y .
+\end{array}
+\]
+The factors in $V/Z$ are intrinsic up to scaling and exchange.
+The binary subalgebra of any lifts contains $\fm^2$.
+\end{lemma}
+
+\begin{proof}
+Every cubic has at most two essential variables by contraction
+through $G_2^*$. The two-dimensional space of cubics cannot consist
+of pure cubes and zero, since the sum of two independent pure cubes
+has two essential variables. For such a rank-two contraction the
+polars span $G_2^*$ and their common radical is the contraction
+kernel by symmetry. Thus $ZV=0$ in $G_2$ and
+$\Sym^2(V/Z)\to G_2$ has a one-dimensional kernel. Factoring its
+generator gives the alternatives. The listed words span, hence are
+bases by dimension. Binary words still span every later layer, so
+lifting these bases gives the last assertion.
+\end{proof}
+
+Write $X=x^e$, $Y=y^k$, $\rho=k-1$, $R=x^\rho y$ and $t=s+1$.
+We use $Z$ also for a linear choice of lifts. In the following
+tables $z,z'\in Z$, the coefficients of a single argument are
+covectors and $l,m$ are symmetric bilinear forms on $Z$.
+In each case $Z\fm^2=0$ and the full cutoff $\fm^{e+1}=0$ is imposed.
+
+\begin{lemma}\label{lem:gf-leading}
+In the split case one can arrange
+\begin{equation}\label{eq:gf-split}
+ \begin{aligned}
+ &xy=0,\qquad y^{k+1}=\lambda X,\qquad
+ xz=\beta(z)Y,\qquad yz=\gamma(z)X,\\
+ &zz'=m(z,z')X+l(z,z')Y,\qquad
+ \lambda\beta=\lambda l=0,\qquad \lambda=0\text{ if }s=0 .
+ \end{aligned}
+\end{equation}
+In the double case, apart from a finite set of types with $s=1$
+and $x^ky\ne0$, one can arrange
+\begin{equation}\label{eq:gf-double}
+ \begin{aligned}
+ &x^ky=0,\qquad y^2=A(x)y+B(x),\qquad xZ=0,\\
+ &yz=c(z)R+d(z)X,\qquad zz'=l(z,z')R+m(z,z')X,\\
+ &A\in(x^2)\bmod x^k,\qquad B\in(x^{\max(3,t)})\bmod x^{e+1},\\
+ &K=[x^t]B,\qquad Kc=Kl=0 .
+ \end{aligned}
+\end{equation}
+Conversely each table with these conditions defines an algebra
+of type $H$. When $s=0$ the double relation can be reduced further to
+\begin{equation}\label{eq:gf-double0}
+ A=0,\qquad B=x^p\ (3\le p<k)\quad\text{or}\quad B=\theta X.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $s\ge2$, Lemma~\ref{lem:scalar-chain} gives a pure power in
+degree $k+1$. The relation then forces one surviving axis in the
+split case and kills the mixed word in the double case.
+
+\emph{Split.} Name a surviving axis $x$ when $s>0$.
+At each order $j\ge3$ subtract from $y,x$ multiples of
+$x^{j-1},y^{j-1}$ respectively to remove the degree-$j$ terms
+of $xy$, using just the first subtraction above $k$.
+The cross correction has order $2j-2>j$. Now $xy=0$, so
+$y^{k+1}$ is killed by $x$ in $\fm^{k+1}$ and is a multiple
+of $X$. In $xz,yz$ remove the pure $x$-terms and pure $y$-terms
+respectively by subtracting their predecessors from $z$. This
+works successively since $xy=0$ and all corrections have order
+at least two. The opposite terms are killed by $y,x$ respectively,
+leaving $\beta(z)Y,\gamma(z)X$ with $\lambda\beta=0$. Thus
+$Z\fm^2=0$, and $x,y$ kill $Z^2$, giving the last row
+of~\eqref{eq:gf-split}.
+
+\emph{Double.} The word bases give $\fm^2=x\fm$ and
+$\fm^3=x\fm^2$. Thus we may shift the lifts to make $xZ=0$,
+which implies $Z\fm^2=0$. Both $x,y$ kill $yZ$ and $Z^2$.
+If $x^ky$ survives in degree $k+1$, then $s=1$. A shear of $x$
+by $y$ kills $x^{k+1}$ since terms with two $y$'s vanish there.
+Make this choice before adjusting $Z$. Complete the square in
+$y^2=A(x)y+B(x)$ and divide $y$ by a unit to obtain $y^2=0$ or
+$x^p$ with $3\le p\le k$. On $\fm^3$ the common kernel of $x,y$
+is $\C x^ky$ by the word bases. Subtract multiples of $x^k$
+from the lifts of $Z$ to kill $yZ$ without changing $Z^2$.
+The remaining symmetric form is determined by rank.
+
+Otherwise the pure chain spans $\fm^{k+1}$. Subtract pure terms
+of order at least two from $y$ to kill $x^ky\in\fm^{k+2}$.
+Writing $y^2=Ay+B$ gives $x^kB=0$, hence the stated order of $B$.
+The kernel of $x$ on $\fm^3$ is $\langle R,X\rangle$, and $yR=KX$.
+This proves~\eqref{eq:gf-double}. For $s=0$ replace $y$ by
+$y-A/2$. Its square is $B+A^2/4$. At order $p<k$ divide by
+a square root of the unit factor, which exists by the finite
+binomial expansion. At order at least $k$ retain the terminal
+coefficient. These changes preserve $xZ=0$.
+
+Conversely, in the split case use the two pure chains through
+$e,k$ with $xy=0$ and the indicated last product. In the double
+case divide by the monic relation in $y$ over $\C[x]/(x^{e+1})$,
+then kill the span of $x^iy$ for $i\ge k$, an ideal since $x^kB=0$.
+This gives the basis $1,x,\ldots,x^e,y,xy,\ldots,x^{k-1}y$.
+Adjoin $Z$ with the displayed products. All positive triples
+involving $Z$ vanish by the conditions on $\lambda$ or $K$.
+Reductions never decrease degree, and the basis words are products
+of the indicated lengths, proving the assertions on powers.
+\end{proof}
+
+\emph{The split case for three generators.}
+If $\lambda\ne0$ then $\beta=l=0$. Shifting $z$ by
+$-\gamma(z)Y/\lambda$ kills $yz$ without changing $z^2$, since
+$Y^2=zY=0$. Scaling $y,z$ normalizes $\lambda$ and any nonzero
+$m$. For $\lambda=0$ the following shifts also work in arbitrary
+dimension. Given $v\in Z$, put
+\[
+ x'=x+v,\qquad y'=y-\gamma(v)x^{e-1},\qquad
+ z'=z-m(v,z)x^{e-1}.
+\]
+Multiplication in~\eqref{eq:gf-split} shows that this adds $l(v,-)$
+to $\beta$ and fixes every other entry. Exchanging $x,y$ and their
+chain lengths gives the shift adding $m(v,-)$ to $\gamma$.
+For $\dim Z=1$ the table reads
+\begin{equation}\label{eq:split-nf}
+ xy=0,\qquad xz=\beta Y,\qquad yz=\gamma X,\qquad z^2=mX+lY.
+\end{equation}
+After the shifts at most one entry survives in each pair
+$(l,\beta)$ and $(m,\gamma)$. Under scaling of $x,y$ their
+weights are $(0,-k),(1,-k)$ and $(-e,0),(-e,1)$ respectively.
+Any two surviving weights have determinant $-ke$ or $1-ke$.
+Thus all nonzero survivors can be normalized to one, giving at
+most nine labels.
+
+\subsection{The double relation without a tail}
+
+Return to $n=3$, $s=0$. With $Z=\C z$, abbreviate
+\eqref{eq:gf-double}--\eqref{eq:gf-double0} to
+\begin{equation}\label{eq:double-nf}
+ y^2=F,\qquad xz=0,\qquad yz=cR+dX,\qquad z^2=lR+mX,
+\end{equation}
+where $F=x^p$ for $3\le p<k$ in the interior branch, and
+$F=\theta X$ in the terminal branch.
+
+\emph{Necessity of the equations.} Let two models be isomorphic; primed data belong to the source and the primed symbols also denote the images of its generators in the target. The intrinsic radical and the repeated factor line in $V/Z$ force
+\begin{equation}\label{eq:double-tangent}
+ x'=ax+uy+vz+U,\quad y'=by+hz+V_2,\quad z'=fz+W,\qquad abf\ne0,\quad U,V_2,W\in\fm^2.
+\end{equation}
+The branch index is intrinsic. For $Y$ mapping to a nonzero vector of the repeated factor line in $V/Z$, take the maximum of $\min(k,\operatorname{ord}_\fm Y^2)$, with order infinity for zero; it equals $p$ in the interior branch and $k$ in the terminal branch. To see this, write $Y=B(x)y+D(x)+hz$ with $B(0)=b\ne0$ and $\operatorname{ord}D\ge2$. Modulo $\fm^k$ its square is $B^2F+D^2+2BDy$; if its order is at least $r\le k$, comparison of mixed terms below $r$ gives $\operatorname{ord}D\ge r-1$. Thus order $>p$ in the interior would leave the nonzero pure coefficient $b^2$ at $p$, and $Y=y$ attains the maximum.
+
+For an isomorphism take $r=p$ or $k$ respectively. Since $2r-2>r$, $D^2$ cannot affect the pure degree-$r$ comparison. With $X'=(x')^k$ and $R'=(x')^{k-1}y'$ we have
+\[
+ X'=a^kX+ka^{k-1}uR,\qquad R'=a^{k-1}bR.
+\]
+The pure coefficient of the square gives, respectively,
+\begin{equation}\label{eq:double-pure}
+ b^2=a^p,\qquad\text{or}\qquad a^k\theta'=b^2\theta+2bhd+h^2m.
+\end{equation}
+If $W$ started in degree $2\le i<k-1$, the first term of $x'W$ would survive, since multiplication by $ax+uy$ on the two graded words has matrix $\bigl(\begin{smallmatrix}a&0\\u&a\end{smallmatrix}\bigr)$ to the next layer; all terms in $fx'z$ are terminal. Thus $x'z'=0$ forces $W\in\fm^{k-1}$. Write $W=wx^{k-1}+qx^{k-2}y$ modulo $\fm^k$. Here $xW=wX+qR$, $yW=wR$, and $\fm^2W=W^2=zW=0$. Expanding $x'z'=0$, $(z')^2=l'R'+m'X'$ and $y'z'=c'R'+d'X'$ gives
+\begin{equation}\label{eq:double-compare}
+ \begin{aligned}
+ aw&=-f(ud+vm), & aq+uw&=-f(uc+vl),\\
+ a^km'&=f^2m, & a^{k-1}b\,l'+ka^{k-1}u\,m'&=f^2l,\\
+ a^kd'&=f(bd+hm), & a^{k-1}b\,c'+ka^{k-1}u\,d'&=f(bc+hl)+bw .
+ \end{aligned}
+\end{equation}
+In particular $w$ need not vanish; its occurrence in $bw$ is essential.
+
+\emph{Why the order of the lift matters.} A prescribed binary lift may require a change earlier than degree $k-1$. Take the same algebra on both sides with $k=4$, $p=3$, $m=d=1$, $c=l=0$: thus $y^2=x^3$, $yz=z^2=X=x^4$, $xz=0$. Set
+\[
+ a=4,\quad b=8,\quad f=16,\quad h=8,\quad u=v=0,\quad U_0=V_0=W_0=0.
+\]
+These are the exact binary scaling lifts; \eqref{eq:double-pure} and \eqref{eq:double-compare} hold with $w=q=0$ and unchanged data. For any $U,V_2\in\fm^3$,
+\[
+ (8y+8z+V_2)^2-(4x+U)^3\equiv192X\pmod{\C R}.
+\]
+Indeed $y\fm^3\subseteq\C R$, $z\fm^3=0$ and $x^2\fm^3=0$. Since $X,R$ are independent, no such adjustments work. But
+\[
+ x'=4x,\quad y'=8y+8z-12xy,\quad z'=16z
+\]
+is an automorphism: the new cross term $-192xy^2=-192X$ cancels the error. The quadratic term is essential for this choice of binary lift.
+
+\begin{lemma}[Lifting]\label{lem:lift}
+Fix two models of the same branch and the same interior index if applicable. A tangent matrix of the form \eqref{eq:double-tangent} is induced by an isomorphism if and only if \eqref{eq:double-pure}--\eqref{eq:double-compare} hold, with $w,q$ determined by the first line of \eqref{eq:double-compare}. One can keep the exact binary lift for $x$ and correct the lift for $y$ starting in order $k-p+1$ in the interior or $k-1$ in the terminal branch.
+\end{lemma}
+
+\begin{proof}
+Set $z'=fz+wx^{k-1}+qx^{k-2}y$, $C=2bhc+h^2l$, $D_0=2bhd+h^2m$. All products with $z'$ are prescribed by \eqref{eq:double-compare}, since $z'\fm^2=0$, and $X',R'$ depend only on the linear parts; it remains to solve the square relation.
+
+For any binary relation $y^2=F(x)$ with $F\in(x^3)$ and cutoff
+$k+1$, the derivation $\partial x=y$, $\partial y=F'(x)/2$
+preserves the relation and cutoff. It raises weight for weights
+$(2,3)$, so $\exp(t\partial)$ is a finite sum, multiplicative
+by Leibniz and inverted by $\exp(-t\partial)$.
+For $F=x^p$, $3\le p<k$, set $E=\exp((u/a)\partial)$ and take
+\[
+ x'=aE(x)+vz,\qquad \eta=bE(y)+hz.
+\]
+The linear parts are as required, and $b^2E(y)^2=b^2E(x^p)=(aE(x))^p$. Since $p\ge3$ and all positive triples involving $z$ vanish, $\eta^2=(x')^p+CR+D_0X$. Take
+\begin{equation}\label{eq:lift-13}
+ y'=(1+\epsilon x^{k-p})\eta+\gamma x^{k-1},\qquad
+ \epsilon=-\frac{D_0}{2a^p},\qquad
+ \gamma=-\frac{C+2\epsilon pa^{p-1}u}{2b}.
+\end{equation}
+Indeed $x^{k-p}(x')^p=a^pX+pa^{p-1}uR$ by the two degree-$p$ graded words and $x^{k-1}\eta=bR$; the change to the square is exactly $2\epsilon(a^pX+pa^{p-1}uR)+2b\gamma R$. The quadratic term in $\epsilon$ has order at least $2k-p>k$, and every other discarded term also exceeds $k$. Thus \eqref{eq:lift-13} removes both errors, including at $p=k-1$.
+
+For $F=\theta X$ put
+\[
+ x'=ax+uy+vz,\qquad
+ y'=by+hz+\frac{ka^{k-1}u\theta'-C}{2b}x^{k-1}.
+\]
+The pure part is \eqref{eq:double-pure}, and the correction makes the mixed part $ka^{k-1}u\theta'R$; thus $(y')^2=\theta'X'$. All remaining relations follow from \eqref{eq:double-compare} and the cutoff in both branches. The tangent matrix is invertible, so the resulting homomorphism generates the target and is an isomorphism by equal dimensions.
+
+For sharpness, if $D_0=0$ in the interior the degree-$k-1$ correction alone suffices. If $D_0\ne0$, corrections to both binary images starting in $\fm^{k-p+2}$ cannot work: omitting $vz,hz$ and transferring the binary equation back by the inverse of the exact binary automorphism leaves an error in $\langle X,R\rangle$ with nonzero $X$-coefficient. A correction of that order to $x$ leaves $x^p$ fixed; writing the corrected binary $y$ as $(1+B(x))y+D(x)$ with $\operatorname{ord}B\ge k-p+1$, the mixed square term $2(1+B)Dy$ must be a multiple of $R$, forcing $\operatorname{ord}D\ge k-1$. Then $D^2=Bx^p=0$, leaving no change to the pure coefficient. Thus \eqref{eq:lift-13} starts at exactly the necessary order in this situation.
+\end{proof}
+
+\emph{Congruence.} Keep the terminal branch separately, including at $k=3$ when there is no interior $p$. First set $a=b=f=1$ in \eqref{eq:double-pure}--\eqref{eq:double-compare}. Then
+\begin{equation}\label{eq:double-congruence}
+ \begin{aligned}
+ m'&=m,& l'&=l-kum,& d'&=d+hm,\\
+ c'&=c+hl-(k+1)ud-kuhm-vm,& \theta'&=\theta+2hd+h^2m,
+ \end{aligned}
+\end{equation}
+where the last equation applies only to the terminal branch. The coefficient $-(k+1)d$ at $m=0$ comes from $w=-ud$ as well as from the term of $X'$. The lifting lemma realizes every reduction in the following table; coefficients omitted from the last column are set to zero, and $\theta$ is ignored entirely in the interior branch.
+\begin{equation}\label{eq:double-table}
+ \begin{array}{c|c|c}
+ \text{condition} & \text{reduction in \eqref{eq:double-congruence}} & \text{remaining entries}\\ \hline
+ m\ne0 & \text{kill }d,l,c\text{ successively by }h,u,v & m\ne0,\ \theta\\
+ m=0,\ d\ne0 & \text{kill }\theta\text{ by }h\text{ when present, then }c\text{ by }u & d\ne0,\ l\\
+ m=d=0,\ l\ne0 & \text{kill }c\text{ by }h & l\ne0,\ \theta\\
+ m=d=l=0 & \text{no shear needed} & c,\ \theta
+ \end{array}
+\end{equation}
+In the terminal branch take $a=1$, $u=v=h=0$. The multipliers of $(m,l,d,c,\theta)$ are $(f^2,f^2/b,fb,f,b^2)$. In each displayed row the two entries are independent, and over $\C$ a map of two tori with nonzero integer determinant is surjective, by the adjugate matrix and root extraction. Normalizing every surviving nonzero entry to one gives $2+2+2+4=10$ terminal labels.
+
+In the interior take $a=t^2$, $b=t^p$, allowing also $f$. A single survivor can always be normalized. The only pair is $(d,l)$, with weights on $(t,f)$
+\[
+ (p-2k,1),\qquad (-2k+2-p,2),\qquad \det=3p-2k-2.
+\]
+When the determinant is nonzero there are $1+2+1+2=6$ labels for this $p$. It vanishes precisely when
+\[
+ k=3j-1,\qquad p=2j,\qquad j\ge2.
+\]
+In this case the only row requiring a parameter is $m=0$, $d\ne0$.
+There take $d=1$, $c=m=0$, $l=\lambda$. For an arbitrary isomorphism within this family \eqref{eq:double-pure}--\eqref{eq:double-compare} give $b=\pm a^j$, $fb=a^k$, hence
+\[
+ \lambda'=\frac{f^2}{a^{k-1}b}\lambda=\frac{a^{k+1}}{b^3}\lambda=\pm\lambda.
+\]
+Both signs occur, by the identity and the simultaneous change of
+signs of $y,z$. Thus the indicated row contributes a one-parameter
+family with finite parameter fibres. Every other row gives only
+finitely many classes. In the no-tail case there are finitely many
+types unless $k\equiv2\pmod3$. This completes the proof of Theorem~\ref{thm:three-two-finite} for $k\ge3$, $s=0$.
+
+\subsection{Positive tails}\label{subsec:two-tails}
+
+We first record the comparison used here and in
+Section~\ref{sec:narrow-two}. In~\eqref{eq:gf-double} suppose
+$s\ge1$, $K=0$ and $x^{k-2}y^2=0$. The radical and repeated factor
+of Lemma~\ref{lem:leading-relation} force an isomorphism to have
+generator images
+\begin{equation}\label{eq:gf-tangent}
+ \begin{aligned}
+ x'&=ax+uy+v+U,\qquad y'=by+h+V_2,\qquad z'=Pz+W(z),\\
+ &ab\ne0,\quad P\in\GL(Z),\quad v,h\in Z,\quad U,V_2,W(z)\in\fm^2.
+ \end{aligned}
+\end{equation}
+Then $X'=a^eX$, and $x'z'=0$ gives $x'W\subseteq\langle R,X\rangle$.
+Multiplication by $ax+uy$ on successive graded layers from degree
+two to degree $k$ is triangular with diagonal $a,a$. Thus
+$W\subseteq\fm^{k-1}$. The only remaining mixed words are
+$x^{k-2}y,R$, with products $aR,0$ by $x'$ since $x^{k-2}y^2=0$.
+The pure part of $x'$ is $x$ times a unit, so comparing pure
+coefficients successively eliminates all orders below $e-1$ in $W$.
+Consequently
+\begin{equation}\label{eq:gf-W}
+ W(Z)\subseteq\langle x^{k-2}y,R,x^{e-1},X\rangle,\qquad
+ yW=\fm^2W=W^2=0 .
+\end{equation}
+
+To prove Proposition~\ref{prop:three-two-tail}, take $n=3$, $k\ge3$, $s\ge1$, $e=k+s$, and put $X=x^e$, $R=x^{k-1}y$. Take $x^ky=xz=0$, $yz=\lambda X$ and the following data:
+\begin{equation}\label{eq:tail-table}
+ \begin{array}{c|c|c}
+ & y^2 & z^2\\ \hline
+ \text{I. } s\ge k-1 & R+X & R\\
+ \text{II. } 1\le s\le k-2 & x^p & R+X
+ \end{array}
+\end{equation}
+where in II $p=s+3$, except that $p=5$ for $s=1$, $k\ge4$. These are instances of~\eqref{eq:gf-double} with
+$K=0$ and $x^{k-2}y^2=0$. Write $Pz=fz$ in~\eqref{eq:gf-tangent}
+and use~\eqref{eq:gf-W}. Then $(z')^2=f^2z^2$ and $y'z'=f(b\lambda X+hz^2)=\lambda'a^eX$. Comparing the $R$-term gives $h=0$, and
+\begin{equation}\label{eq:tail-lambda}
+ \lambda'a^e=fb\lambda.
+\end{equation}
+
+In I, $(x')^k$ is $x^k$ times a pure unit plus a possible multiple of $R$. Products of length at least three containing two $y$'s or a $z$ vanish. Hence $(x')^ky'=0$ forces the pure part of $V_2$ to have order at least $s+1\ge k$; it is killed by $y$, and its square vanishes since $2s+2>e$. Thus
+\[
+ b^2(R+X)=(y')^2=R'+X'=f^2R+a^eX,
+\]
+and $\lambda'^2=\lambda^2$.
+
+In II, the mixed coefficients of $x^jy$ through $j=s+1\le k-1$ in $(y')^2=(x')^p$ force the pure part of $V_2$ to have order at least $s+2$. Indeed the mixed part on the left is twice that pure part times a unit times $y$, and the indicated words have degree below $p$. Since $2s+4>p$, comparison at $x^p$ gives $b^2=a^p$. In $R'=(x')^{k-1}y'$ a second $y$ gives order $\ge k-2+p>e$, a pure correction to $y'$ gives order $\ge k-1+s+2>e$, and a higher mixed term is killed by $x^ky=0$. Therefore $R'=a^{k-1}bR$. The square of $z'$ now gives
+\[
+ f^2=a^{k-1}b=a^e,\qquad b=a^{s+1},\qquad a^{2s+2-p}=1.
+\]
+Unless $(k,s)=(3,1)$ the exponent is nonzero, so $a$ takes
+finitely many values and $(fb/a^e)^2=a^{p-e}$. At $(3,1)$ we
+have $p=e=4$ and the same square equals one. By~\eqref{eq:tail-lambda}
+both families have finite parameter fibres over whole orbits.
+This proves Proposition~\ref{prop:three-two-tail}.

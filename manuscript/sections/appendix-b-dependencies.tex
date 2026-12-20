@@ -1,0 +1,112 @@
+\section{Dependencies, conventions and scope}\label{app:dependencies}
+
+\subsection{Dependency map}\label{subsec:dependencies-map}
+
+The case table in Section~\ref{sec:assembly} gives the exhaustion.
+Table~\ref{tab:dependencies} records the tools used to prove its entries.
+All upper bounds must include exceptional orbit strata.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{.62\linewidth}@{}}
+\toprule
+Cases & Sections & Main inputs \\
+\midrule
+$e=2$, A & \ref{sec:quadratic-two-generator} &
+Grassmannians, pencils, cubic extensions of nets, binary normal forms\\
+B & \ref{sec:binary-two-cubic} & Binary growth, differential test, filtered relations\\
+C & \ref{sec:binary-three-cubic} & Row changes, squarefree endpoints, differential test\\
+D & \ref{sec:binary-defect-four} & Scalar tails, graphs, \eqref{eq:M}, endpoint selectors\\
+E, F & \ref{sec:three-two-outputs}--\ref{sec:narrow-two} &
+Two-output normal forms, contractions, enlargement, two-parameter bound\\
+G, $3\le h_2\le5$, $e\ge3$ & \ref{sec:ternary-large}--\ref{sec:ternary-tail} &
+Conics, socle calculations, \eqref{eq:B-vel}, Lemma~\ref{lem:higher-growth}\\
+Higher ranks & \ref{sec:higher} &
+First defect, row changes, enlargement, ternary cubics\\
+(F1), (F2), (F12) & \ref{sec:finite-templates} & Truncation and elementary normal forms\\
+\bottomrule
+\end{tabular}
+\caption{Inputs to the local proofs. Table~\ref{tab:finite-sources} identifies the finite cases.}
+\label{tab:dependencies}
+\end{table}
+
+The isomorphism test is proved in Theorem~\ref{thm:modality}
+by lifting the variables. The net bound in Proposition~\ref{prop:e-two}
+uses the cubic case of Theorem~\ref{thm:ternary-b1}. That case
+depends on Lemma~\ref{lem:ternary-cubic}, independently of nets.
+Lemma~\ref{lem:higher-growth} precedes Theorem~\ref{thm:ternary-core}
+in the logical order, and that theorem is then used in
+Lemma~\ref{lem:higher-quadric}. Lemma~\ref{lem:f12-finite}
+is independent of Theorem~\ref{thm:higher}.
+
+The geometric row proofs include the positive lower bounds.
+Appendix~\ref{app:finite-list} is a consequence.
+Lean obtains the common lower bound on A--G from its independent
+finite classification. For the two exceptional pairs and the
+interval in Theorem~\ref{thm:exact-two}, the uniform upper bound
+of two in Subsection~\ref{subsec:gf-remaining} gives equality.
+Enumeration needs only the classification through modality one.
+
+\subsection{Changes of generators}\label{subsec:changes}
+For $V=T_+/T_+^2$ a substitution with linear part $L$ carries the
+degree-$i$ leading kernel to $\Sym^i(L)I_i$. An inequivalent leading
+kernel distinguishes classes. If the kernels agree, nonlinear terms
+can still identify parameters. Formula~\eqref{eq:M} gives a necessary
+condition at a common output degree. For different endpoints,
+Lemma~\ref{lem:selector-comparison} requires its transverse differential
+hypothesis. In Lemma~\ref{lem:higher-defect} up to four points
+with no three collinear allow a separating quadric at each point.
+Lemma~\ref{lem:graph-comparison} then bounds the ambiguity at all
+endpoints at once.
+Lemma~\ref{lem:squarefree} treats only its stated endpoints, leaving
+$b\ge2,\ s\ge1$ to explicit families.
+
+\subsection{Actual powers}\label{subsec:actual-powers}
+In $T/J$ the image of $T_+^i$ is $\fm^i$.
+By Proposition~\ref{prop:presentation} its successive quotient is
+$S_i/I_i$. Lifting a word basis degree by degree therefore gives
+a basis adapted to the actual powers. Lemma~\ref{lem:row-change}
+preserves this property. A finite set of leading ideals proves
+finiteness only after the filtered lifts have been controlled.
+
+\subsection{Tangent ranks}\label{subsec:tangent-ranks}
+In Lemma~\ref{lem:differential-test} the rank transverse to orbits
+on a smooth piece is $\dim S-\dim L_p$. Compute it with all
+substitution velocities, after fixing orbit dimension. A minor
+nonzero somewhere controls generic rank on that piece.
+Proposition~\ref{prop:infinitesimal-lifting} quantifies instead
+over every law. Its field derivations act on coefficients,
+whereas \eqref{eq:M} uses $\C$-linear derivations of the polynomial ring.
+
+For example, in $(1,4,9,16)$ write $z^2=F(x_1,x_2,x_3)$ modulo fourth
+powers. A quadratic shift changes the cubic by $2zq$, zero modulo
+$zS_2$. The linear part preserves $\C z$ and acts on $F$ by a
+ternary change of variables and scaling. At $F=\sum x_i^3$ the
+variations span the nine monomials $x_i^2x_j$, including scaling
+by Euler's identity. Thus $x_1x_2x_3$ is transverse.
+Lemma~\ref{lem:ternary-cubic} supplies the upper bound even for
+singular cubics.
+
+\subsection{Orbits and finiteness}\label{subsec:orbits}
+Here $V$ in the law model is the entire $D$-dimensional radical.
+For a component $Z$ of a fixed orbit stratum and $x\in Z$,
+\[
+ \dim Z-j=\dim Z-\dim G+\dim\operatorname{Stab}_G(x).
+\]
+The shift $j_X-j_Y=D^2-nD$ applies also to the dimensions of
+corresponding invariant constructible unions in these strata.
+It cancels in the difference. Proposition~\ref{prop:finite-iff-zero}
+identifies modality zero with finitely many classes for admissible $H$.
+The comparison concerns complex points and requires no coarse
+moduli space or assertion about nonreduced bases.
+
+\subsection{Index conventions}\label{subsec:scope-notes}
+Length includes the unit once,
+$\ell=\sum_{i=0}^e h_i=1+\sum_{i=1}^e h_i$.
+The block of twos ends in degree $k$ in A, B, E and F and has,
+respectively, $k,k-2,k-1,k-1$ terms. In C the threes end in degree
+$m+1$ and the local symbol $D=m+2$ is the next degree.
+In D the $u$ fours follow $h_3$. Final ones are counted by $s$.
+The finite checks in Appendix~\ref{app:computations} do not enter
+the proofs at arbitrary length.

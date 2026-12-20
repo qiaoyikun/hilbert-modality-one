@@ -1,0 +1,189 @@
+\section{Counting Hilbert functions by length}\label{sec:enumeration}
+
+The counts $f_\ell,g_\ell,a_\ell$ are cardinalities of fibres of
+\lean{List.sum} on the admissible lists of modality zero, one and at
+most one. Each list contributes once. The classification replaces
+these geometric predicates by unions of shapes.
+\lean{Counts.Size} couples a cardinality identity with finiteness,
+since \lean{Set.ncard} returns zero on infinite sets too.
+\lean{Counts.Counted.param} uses an injective parametrisation, its
+length formula and a tag for the image. \lean{Counts.Counted.join}
+adds the counts when the tag intervals are disjoint.
+
+\subsection{Series and period}
+
+\begin{theorem}[{\cite[Theorem~15.1]{modality}}]\label{thm:g}
+The series for $g_\ell$ is the sum of the seven row series there.
+For $\ell\ge31$,
+\begin{equation}\label{eq:g}
+  g_{\ell+12}=g_\ell+9,\qquad
+  4g_\ell=3\ell+c_{\ell\bmod12},
+\end{equation}
+where
+\[
+ (c_0,\ldots,c_{11})=(20,21,14,23,12,21,22,19,12,25,14,19).
+\]
+The recurrence starts sharply at $31$. The eventual periods of
+$4g_\ell-3\ell$ are exactly the multiples of twelve.
+\end{theorem}
+
+\begin{proof}
+For the row decomposition see~\cite[\S15]{modality}. Lean first
+counts coefficients. In $\Z[[q]]$, multiplying the series of $b+j\N$
+by $D_j=1-q^j$ gives $q^b$ for $j>0$. Taking $b=0$ constructs the
+inverse. The function \lean{Counts.stair} vanishes below $b$ and equals
+$\floor{(\ell-b)/4}+1$ thereafter. Multiplying its series by $D_4$
+leaves the progression of step one starting at $b$, giving the terms
+$q^b/(D_1D_4)$ for $b=9,21,16$ in A, B, E. A subtraction in the
+series ring is justified by membership of the deleted list before
+passing from natural to integer coefficients. For instance the two
+excluded parameters in C both contribute at length $15$.
+
+Under a shift of twelve each of these three terms adds three to its
+coefficient once $\ell\ge31$. The other progressions are then periodic
+and all polynomial terms have ended. Evaluating the twelve consecutive
+values starting at $31$ gives \eqref{eq:g}. For an eventual period
+$t$ evaluate the correction at a sufficiently large multiple of twelve
+and at its translate by $t$. Since $20$ occurs only at residue zero,
+$12\mid t$. The reverse implication follows from \eqref{eq:g}.
+Finally $g_{30}=29$ and $g_{42}=37$, disproving the recurrence at $30$.
+\end{proof}
+
+The packaged statement is \lean{Counts.count_one}. A separate result
+\lean{Counts.numerator} constructs the monic polynomial of degree $43$
+equal to $D_1D_{12}\sum g_\ell q^\ell$. Its support lies in $[7,43]$.
+The leading coefficient is $(g_{43}-g_{31})-(g_{42}-g_{30})=9-8=1$.
+
+\subsection{Ordered pairs, squares and the two cutoffs}
+
+Use $\ind{P}$ for a truth indicator and set
+\[
+ B(\ell)=\#\{(n,e)\in\N^2:n,e\ge2,\ \tbinom{n+e}{e}=\ell\},
+ \qquad Q(\ell)=\ind{8\ell+9\ \text{is a square}} .
+\]
+The pairs in $B$ are ordered. The symbol $B(\ell)$ here is independent
+of row B.
+
+\begin{theorem}[The two counts]\label{thm:a}
+One has $a_\ell=f_\ell+g_\ell$. The following formulas hold with
+the indicated sharp lower endpoints.
+\begin{align}
+ f_\ell&=\ell+5+\floor{\frac{\ell-3}{4}}
+       +\ind{2\mid\ell,\ 6\nmid\ell}+B(\ell)+Q(\ell)
+                                      &&(\ell\ge17),\label{eq:f}\\
+ a_\ell&=2\ell+8+\ind{\ell\ \mathrm{odd}}+\ind{3\mid\ell}+B(\ell)+Q(\ell)
+                                      &&(\ell\ge31).\label{eq:a}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The row counts are derived in~\cite[Theorem~15.2]{modality}.
+In F1 the length is $\binom{n+e}e$ and both indices can be recovered
+from the list. In F3 the condition $8\ell+9=(2n+3)^2$ accounts for
+$Q$. The last sporadic F11 term, $(1,3,5,7)$, gives $26$ in place of
+$25$ at length $16$.
+
+Set $p_\ell=f_\ell-B(\ell)-Q(\ell)$ for $\ell\ge17$.
+The two sides of
+\[
+        p_\ell+g_\ell=2\ell+8+\ind{\ell\ \mathrm{odd}}+\ind{3\mid\ell}
+\]
+increase by $24$ under the shift by twelve for $\ell\ge31$.
+The contributions on the left increase by $15$ and $9$. Checking
+$31,\ldots,42$ suffices. The proof \lean{Counts.base_main} indexes
+these cases by \lean{Fin 12} and uses \lean{decide}. The theorem
+\lean{Counts.combine} then proceeds by strong induction.
+At $30$ the count is $70$ and the right side of \eqref{eq:a} is $69$.
+\end{proof}
+
+The initial lists in \file{Checks/Counts.lean} start with zero at
+index $0$, followed by the entries in~\cite[Table~5]{modality}.
+For these entries $2\le n,e\le6$ suffices in $B$ since
+$\binom{7+2}2=36$. At $\ell=35$ the pairs $(4,3)$ and $(3,4)$ give
+the distinct lists $(1,4,10,20)$ and $(1,3,6,10,15)$.
+Moreover $8\ell+9=17^2$. The test \lean{Counts.length35} gives
+$f_{35}=51$, $g_{35}=31$ and $a_{35}=82$.
+The combined result and cutoff are part of \lean{Counts.count_at_most_one}.
+The sharp version of \eqref{eq:f} is checked by
+\lean{Counts.f_formula_17} and \lean{Counts.f_sharp_17}
+in \file{Checks/Counts.lean}.
+
+\subsection{A direct bound on the exceptional lengths}
+
+Let $m_\ell=2\ell+8+\ind{\ell\ \mathrm{odd}}+\ind{3\mid\ell}$ and
+$E(X)=\#\{\ell\in\N:1\le\ell\le X,\ a_\ell\ne m_\ell\}$.
+Here $X$ may be real.
+
+\begin{proposition}\label[proposition]{prop:exception}
+For every real $X\ge0$,
+\[
+            E(X)\le33+3\floor{\sqrt{8X+9}}.
+\]
+\end{proposition}
+
+\begin{proof}
+For the support of $B$ only, take $2\le j\le k$ with
+$P(k,j)=\binom{k+j}j\le X$. Write $j-2=2r+\varepsilon$,
+$\varepsilon\in\{0,1\}$. The function \lean{Counts.sparseKey} encodes
+the pair as $(\varepsilon,(2k+1)2^r)$. Unique odd part gives
+injectivity (\lean{Counts.sparse_inj}). Since $P(k,i+1)\ge2P(k,i)$
+for $i<k$, \lean{Counts.sparse_bound} gives
+\[
+ ((2k+1)2^r)^2\le 8P(k,2)\,2^{j-2}\le8P(k,j).
+\]
+For $R=\floor{\sqrt{8X+9}}$ this leaves at most $2(R+1)$ keys,
+$R+1$ square roots and thirty small lengths. The library gives the
+explicit estimate for natural $X$ and $O(\sqrt X)$ for real $X$.
+\lean{ModalityPaper.real_exception_bound} passes to $\floor X$
+to preserve the constant.
+\end{proof}
+
+The order $O(\sqrt X)$ for integers with more than two Pascal
+occurrences already follows from Abbott, Erd\H os and Hanson
+\cite[Theorem~1 and proof]{aeh}. The short encoding is useful here
+because it gives a finite box with explicit endpoints.
+
+\subsection{Two equivalent formulations of a conjecture}
+
+For $\ell\ge2$ let $M(\ell)$ count all positions $(N,j)$ with
+$0\le j\le N$ and $\binom Nj=\ell$. With $(n,e)=(N-j,j)$ the two
+exterior positions give $M(\ell)=B(\ell)+2$ for $\ell\ge3$.
+At $\ell=2$ they coincide. Write $\mathcal S$ for Singmaster's
+conjecture~\cite{sing}, the assertion
+\[
+       \exists K\in\N\ \forall\ell\ge2,\quad M(\ell)\le K .
+\]
+For results on the interior
+of Pascal's triangle see~\cite{interior}.
+
+\begin{corollary}\label[corollary]{cor:count}
+As $\ell\to\infty$,
+\[
+ a_\ell=2\ell+O(\log\ell),\qquad
+ f_\ell=\tfrac54\ell+O(\log\ell),\qquad
+ g_\ell=\tfrac34\ell+O(1).
+\]
+Each of the following bounded-error assertions is equivalent to
+$\mathcal S$.
+\[
+      a_\ell-2\ell=O(1),\qquad f_\ell-\tfrac54\ell=O(1).
+\]
+Moreover $g_\ell/a_\ell\to3/8$ and $f_\ell/a_\ell\to5/8$.
+\end{corollary}
+
+\begin{proof}
+For a fixed value $\ell$, doubling gives $2^j\le P(k,j)=\ell$
+when $j\le k$. The smaller index and the orientation determine the
+ordered pair by strict monotonicity in the larger index. Hence
+$B(\ell)\le2\floor{\log_2\ell}$. Apply \eqref{eq:g}--\eqref{eq:a}.
+Both errors in the equivalences are $B(\ell)$ plus a bounded function,
+so either one is bounded precisely when $B$ is bounded. Finiteness
+of each omitted initial position set promotes an eventual bound to a
+uniform one. The ratios follow by dividing by $\ell$.
+\end{proof}
+
+In \lean{Counts.counts} the subtractions are performed after conversion
+to $\R$. Subtracting in $\N$ would truncate negative differences.
+Both directions of both equivalences are proved without an assumption
+on the truth of $\mathcal S$. The denominators in the two proportions
+count the functions of modality at most one.

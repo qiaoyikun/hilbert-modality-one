@@ -1,0 +1,348 @@
+\section{Three generators with one or two cubic outputs}
+\label{sec:ternary-tail}
+
+With three quadratic outputs we now consider one or two cubic
+outputs. For one output we classify the leading planes and the
+remaining corrections. For two we construct families and apply
+Section~\ref{sec:modality}. The first argument also supplies the
+upper bound for nets in Proposition~\ref{prop:e-two} by truncation.
+
+\begin{theorem}\label{thm:ternary-b1}
+Let $s\ge1$. The Hilbert function $H=(1,3,3,1^{[s]})$ has $\mu(H)=1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:ternary-b2}
+Let $t\ge1$ and $s\ge0$. The Hilbert function $H=(1,3,3,2^{[t]},1^{[s]})$ has $\mu(H)\ge2$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ternary-b1}]
+Let $e=s+2\ge3$ and $V=\langle x,y,z\rangle$. The degree-two kernel $K=I_2\subset S^2V$ has dimension three, and the cubic quotient is one-dimensional. We first treat the leading planes and a lower bound valid for every $e$, then the upper bound in the two cases $e\ge4$ and $e=3$.
+
+\subsection{Leading planes and the lower bound}\label{subsec:ternary-b1-planes}
+
+For $e\ge4$, Lemma~\ref{lem:scalar-chain} gives a direction $x$
+and a plane $E=\ker\varphi$ with $\varphi(x)=1$. The leading cubic
+functional $T$ in the basis $x^3$ is $\varphi^3$. We use the lifts
+given there, with $x^2E=0$ and $xE^2+E^3\subseteq\C x^e$.
+All mixed quartic products vanish.
+
+Since $xq\in I_3$ for $q\in K$ and $x^3\notin I_3$, the degree-two kernel $K$ lies in $xE+S^2E$. Let $G:S^3V\to\C$ be the coefficient of $x^e$: for $uvw\in\mathfrak m^3$ write $uvw=T(uvw)x^3+\dots+G(uvw)x^e$. Then
+\[
+ G(x^2E)=0,\qquad G(xq)=B(q)\quad(q\in S^2E),\qquad G|_{S^3E}=C
+\]
+define $B\in(S^2E)^*$ and $C\in(S^3E)^*$, and $G(EK)=0$. Writing a row $q\in K$ as $q=xv+q_0$ with $v\in E$ and $q_0\in S^2E$, the relation reads
+\[
+ q=xv+q_0=B(q_0)x^{e-1}+\theta(q)x^e
+\]
+with a functional $\theta\in K^*$. These data determine the algebra, since the displayed reductions together with the pure truncation span all relations by triangular elimination.
+
+This description of the possible leading three-planes also applies
+when $e=3$ and the cubic functional is a pure cube. Indeed the same
+condition $xK\subset I_3$ gives $K\subset xE+S^2E$, and all mixed
+cubics vanish by the cutoff and purity. There are finitely
+many types of $K$ under $x\mapsto ax+\tau$, $E\mapsto PE$ with
+$a\ne0$, $\tau\in E$ and $P\in\GL(E)$. Indeed, put $K_0=K\cap S^2E$.
+Modulo $K_0$ the rows are $xv+f(v)$ for $v$ in a subspace $D\subset E$
+of dimension $d$, with $f:D\to S^2E/K_0$ linear.
+
+If $d=0$ then $K=S^2E$. For $d=1$ write $K_0=\ker q$ for
+$q\in(S^2E)^*$. The binary quadratic $q(v^2)$ has two roots on
+$\mathbb P(E)$ counted with multiplicity. Together with $D$ these give at most three marked
+points, and scaling $x$ normalizes the single entry of $f$.
+For $d=2$ take $K_0=\langle yz\rangle$ or $\langle y^2\rangle$.
+Translating $x$ kills the $y^2,z^2$ terms of $f(y),f(z)$ respectively
+in the first case, and both $yz$ terms in the second.
+The two remaining coefficients have independent diagonal weights,
+so each reduces to zero or one.
+
+For the lower bound at every $e\ge3$, take
+\[
+ K=\langle yz,\ y^2-z^2,\ xy\rangle,\qquad q=\theta(q)x^e\quad(q\in K).
+\]
+All cubics involving $E$ vanish and the pure chain lasts to $e$. The corrections are to socle terms, giving the desired Hilbert function. The leading cubic functional singles out $E$ and $K$ singles out $D=\langle y\rangle$. On $E$ the linear map preserves the conformal class of the form with matrix the identity, dual to the annihilator of $K_0$. Preserving $D$ therefore leaves only a finite projective group. In the images of the two generators of $E$, any pure $x$ terms of order at most $e-2$ are excluded by $x^2E=0$, since all mixed triples vanish. Hence products of these higher terms cannot contribute to $\theta|_{K_0}$. Its projective class is invariant up to the finite group. Take $\theta(xy)=0$, $\theta(yz)=1$ and vary
+$\lambda=\theta(y^2-z^2)$ freely. In fact two parameters in this
+chart are equivalent precisely when $\lambda'=\pm\lambda$. The linear
+change on $E$ has matrix $\operatorname{diag}(p,\varepsilon p)$ with
+$\varepsilon=\pm1$. Writing $a$ for the linear coefficient of $x$ in
+its image, the two rows give $\varepsilon p^2=a^e$ and
+$p^2\lambda'=a^e\lambda$. Conversely the change
+$(x,y,z)\mapsto(ax,y,\varepsilon z)$ with $a^e=\varepsilon$ realizes
+either sign. The parameter fibres are finite, proving $\mu(H)\ge1$
+for every $e\ge3$.
+
+\subsection{The tail of length at least two}\label{subsec:ternary-b1-tail}
+
+Let $e\ge4$. By Subsection~\ref{subsec:ternary-b1-planes} we have data $x,E,\varphi,B,C,G,\theta$ and a three-plane $K\subset xE+S^2E$ with rows $q=xv+q_0$ satisfying $q=B(q_0)x^{e-1}+\theta(q)x^e$. Put
+\[
+ R=\{v\in E: B(v,E)=C(v,S^2E)=0\}.
+\]
+Shifts in the lifts of $E$ leave at most
+\[
+ \eta=\theta|_{K\cap S^2R}
+\]
+to be classified. In detail, adding multiples of $x^{e-1}$ to $E$ clears any functional on $K$ vanishing on $K_0$. Adding representatives in $xE+S^2E$ to the two lifts changes the restriction on $K_0$ by the symmetrizations of bilinear forms having one slot in the annihilator of $R$. This follows because the pairing of $E$ with $(xE+S^2E)/K$ via $G$ has left kernel exactly $R$. These symmetrizations are all forms vanishing on $S^2R$, by choosing a complement and dividing the diagonal block by two. Restriction to $K_0$ gives every functional there vanishing on $K_0\cap S^2R$ by linear extension. These shifts preserve $x^2E=0$ and $B,C$, using the vanishing of mixed quartics.
+
+The leading changes of Subsection~\ref{subsec:ternary-b1-planes} act on $B,C$ by substitution with
+\[
+ B\longmapsto a^{-e}\bigl(aB(P,P)+C(\tau,P,P)\bigr),\qquad
+ C\longmapsto a^{-e}C(P,P,P).
+\]
+They are available in the normalized presentation. For $X=ax+\tau$ one replaces $Pv$ by $Pv-\bigl(2aB(\tau,Pv)+C(\tau,\tau,Pv)\bigr)x^{e-2}/a^2$ to restore $X^2E=0$; these terms do not affect the two displayed tensors. In particular the simultaneous scalar change by $t$ acts on $B$ and $C$ with weight $3-e$ and on $\eta$ with weight $2-e$.
+
+We now distinguish the three possible dimensions of $R$.
+
+If $R=0$, then $K$ is forced as the kernel of the rank-two pairing against $E$ on $xE+S^2E$, and $\eta=0$. For a binary cubic $C$ with two independent contractions there are finitely many types up to $\GL(E)$, and $\tau$ clears two of the three entries of $B$. If $C$ is a nonzero cube, normalize it and clear one entry of $B$. The scaling $a=t^3$, $P=t^eI$ preserves $C$ and scales the two remaining entries with weight $3-e\ne0$. If $C=0$, then $B$ is classified by rank.
+
+If $\dim R=1$, write $B=b_0\ell^2$ and $C=c_0\ell^3$ in symmetric tensor notation, with $\ker\ell=R$. Fix one of the finitely many representatives $K$. Since
+$G(u(xv+q_0))=\ell(u)(b_0\ell(v)+c_0\ell^2(q_0))$ for $u\in E$,
+the incidence $G(EK)=0$ is equivalent to
+\[
+ b_0\ell(v)+c_0\ell^2(q_0)=0\qquad(xv+q_0\in K).
+\]
+When $c_0\ne0$, the common roots of $K_0\ne0$ constrain $[\ell]$ to a finite set by $G(EK)=0$. When $c_0=0$, the same incidence gives $\ell(D)=0$, so again there are finitely many choices unless $D=0$, in which case $\GL(E)$ is available. At fixed $\ell$ the incidence is linear in $b_0,c_0$. If its solution space has dimension one, the simultaneous scalar normalizes the pair and $\dim(K\cap S^2R)\le1$ suffices. If it has dimension two, then $K=xR+RE$ by the two independent vanishing conditions and dimensions. In coordinates $R=\langle y\rangle$, independent rescalings $x\mapsto ax$, $z\mapsto vz$ preserve $K$ and act on $b_0,c_0$ by $a^{1-e}v^2$ and $a^{-e}v^3$. These are independent since $e>3$. Again at most the one entry of $\eta$ remains.
+
+If $R=E$, then $B=C=0$. For $d\ge1$ the space $K_0$ has dimension at most two, and the simultaneous scalar projectivizes any nonzero $\eta$. For $d=0$ the full binary change classifies $\eta$ by rank.
+
+In each case the displayed changes leave at most one free entry or one projective ratio on finitely many charts. Hence $\mu(H)\le1$ for $e\ge4$, and with the lower bound we obtain $\mu(H)=1$.
+
+\subsection{The cubic truncation}\label{subsec:ternary-b1-e3}
+
+Let $e=3$. Write $T\in(S^3V)^*$ for the nonzero cubic functional, defined up to scale. The leading quadratic kernel $K$ is a three-plane in the kernel of the contraction $S^2V\to V^*$ against $T$. The other data are corrections on $K$ with values in the cubic output. With $R$ the radical of $T$, quadratic changes of generators leave at most $\eta$ on $K\cap S^2R$, by the same symmetrization argument using the pairing of $V$ with $S^2V/K$. A simultaneous scalar projectivizes nonzero $\eta$.
+
+If $R=0$, then $K$ is forced and $\eta=0$. The projective
+ternary cubic determines the class. Thus at most one parameter
+remains by Lemma~\ref{lem:ternary-cubic}, whose proof uses only
+the geometry of plane cubics. Indeed taking the leading cubic is
+regular on quotient charts, and distinct algebra classes here
+give distinct projective cubic orbits.
+
+If $\dim R=1$, use $R=\langle z\rangle$. The binary cubic on the quotient has finitely many types. Its contraction kernel in binary quadrics is one line $\langle q\rangle$, so $K$ is a hyperplane in $\langle z^2,zx,zy,q\rangle$. Write its defining functional as $(u,\lambda_1,\lambda_2,w)$. If $u\ne0$, normalize $u=1$ and add multiples of $z$ to $x,y$ to clear both middle entries; at most $w$ remains and $\eta=0$. If $u=0$, scaling $z$ normalizes the relative amplitude of the middle pair and $w$ when both are nonzero. This leaves at most the direction of that pair. The correction space has dimension at most one before the simultaneous scalar, which fixes the hyperplane.
+
+Finally, for $\dim R=2$ the cubic is a pure cube, and the leading planes and residual corrections are exactly those handled in Subsection~\ref{subsec:ternary-b1-planes} and in the last case of Subsection~\ref{subsec:ternary-b1-tail}. This completes the upper bound $\mu(H)\le1$, and hence the proof of Theorem~\ref{thm:ternary-b1}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ternary-b2}]
+Set $k=t+2\ge3$, $e=k+s$, $P_j=\C[x,y]_j$, $R=x^{k-1}y$
+and $T=x^e$. All positive-tail examples have $x^ky=0$.
+For Lemma~\ref{lem:differential-test} we allow every infinitesimal
+generator change reducing to the identity. Dots denote the
+resulting parameter velocities.
+
+\subsection{\texorpdfstring{The case $k=3$, $s=0$}{The case k=3, s=0}}\label{subsec:ternary-b2-k3}
+
+Let $k=3$, $s=0$, so $H=(1,3,3,2)$ and $e=3$. Choose the leading quadratic kernel $z\langle x,y,z\rangle$ and an arbitrary binary cubic plane $K\subset P_3$ of relations. Set $xz=yz=0$ and $z^2=W$ for any nonzero class in $P_3/K$. The projective class $[W]$ is carried by the linear binary change, since $z\mathfrak m^2=0$ and the leading kernel determines the $z$-line. The same change transports $K$. Thus $\dim\operatorname{Gr}(2,4)+1-3=2$ is a lower bound.
+
+\subsection{No scalar tail: a terminal block of twos}\label{subsec:ternary-b2-plateau}
+
+For $s=0$, $k\ge4$ put $X=x^k$. On the direct sum of cyclic
+$\C[x]$-modules generated by $1,y,z$ of lengths $k+1,k,2$,
+define multiplication by $y,z$ using the four-parameter tables
+\[
+\begin{array}{c|ccc}
+ & y^2 & yz & z^2 \\ \hline
+ k\ge5 & xz+\delta x^4 & \nu x^{k-2}y+dX & lR\\
+ k=4   & \delta X & dX & \lambda x^2y+mX\quad(\lambda\ne0).
+\end{array}
+\]
+The operators are well defined since the images of $1,y,z$ are
+killed by $x^{k+1},x^k,x^2$, respectively. They commute on $1$
+by symmetry. On $y,z$ both composites vanish. For $k\ge5$,
+\[
+ y(yz)=\nu x^{k-2}y^2=0,\quad z(y^2)=xz^2=0,\quad
+ z(yz)=\nu x^{k-2}yz=0,\quad y(z^2)=l x^{k-1}y^2=0
+\]
+using $2k-4\ge k$. For $k=4$ use $yX=zX=x^2y^2=0$.
+The cyclic vector $1$ thus gives a quotient of $\C[x,y,z]$.
+The module basis consists of actual words and the rules never
+lower degree, so counting by degree gives the required $H$.
+
+In both families the common tangent annihilator of cubic multiplication is precisely $\langle z\rangle$ and the cubic kernel modulo $z$ is $y^2\langle x,y\rangle$. In particular the repeated factor $y$ is intrinsic. An isomorphism must therefore have the shape
+\[
+ x'=ax+uy+vz+U,\qquad y'=by+hz+V,\qquad z'=fz+W
+\]
+with $abf\ne0$ and $U,V,W\in\mathfrak m^2$. On the pure powers it satisfies
+\[
+ X'=a^kX+ka^{k-1}uR,\qquad R'=a^{k-1}bR.
+\]
+
+Assume first $k\ge5$. Then $z\mathfrak m^3=0$, $(xz)\mathfrak m^2=0$, $y(xz)=\nu R$ and $z(xz)=0$. The relation $(y')^2=x'z'+\delta'(x')^4$ gives $af=b^2$ from its degree-two part; in particular $f\ne0$. Since $(x')^2z'=0$ and $(x')^2fz=2auf\nu R$, we have $(x')^2W\in\C R$. On the binary part of each degree $j$, $2\le j\le k-2$, the leading multiplication by $(x')^2$ is triangular with both diagonal entries $a^2$ in the pure and mixed bases; the extra word $xz$ is killed (indeed $(x')^2xz=0$). Comparing degrees $4,\dots,k-1$ in $(x')^2W\in\C R$ gives $W_2\in\langle xz\rangle$ and $W_3=\dots=W_{k-3}=0$, where $W=\sum_{j\ge2}W_j$ is the homogeneous decomposition; the coefficient of $X$ in degree $k$ then gives $W_{k-2}\in\langle x^{k-3}y\rangle$. Hence $W\in\langle xz,x^{k-3}y\rangle+\mathfrak m^{k-1}$.
+
+The degree-three part of $x'W$ vanishes. In particular the product
+of $uy$ with the $xz$ term in $W_2$ contributes only in degree $k$.
+Thus the $x^2y$ coefficient in $(y')^2-x'z'=\delta'(x')^4$ gives
+$2b[x^2]V=0$. We also have $W^2=zW=0$.
+The pure degree-four coefficient of $(y')^2-x'z'$ is $b^2\delta$,
+including at $k=5$, since $[x^2]V=0$ and
+$y(x^{k-3}y)=x^{k-2}z+\delta x^{k+1}=0$.
+The coefficients of $x^{k-2}y$ and $X$ in $y'z'$ are $bf\nu$ and $bfd$.
+On the other side, $(x')^{k-2}y'$ has no $X$ term. Indeed its degree-$k$
+terms from one quadratic replacement can have a pure component only
+from $[x^2]V$, and products of the linear terms involving $y^2,yz,z^2$
+cannot contribute $X$ in this degree.
+Finally the coefficient of $R$ in $(z')^2$ is $f^2l$.
+Hence the new parameters satisfy
+\[
+ \delta'a^4=b^2\delta,\qquad \nu'a^{k-2}b=bf\nu,\qquad d'a^k=bfd,\qquad l'a^{k-1}b=f^2l,\qquad af=b^2.
+\]
+All four multipliers depend only on $a$ and $b$; hence the fibres have dimension at most two and $\mu(H)\ge4-2=2$.
+
+Now let $k=4$. Then $z\mathfrak m^3=0$, $y(xz)=0$ and $z(xz)=\lambda R$. The relation $(x')^2z'=0$ and its pure coefficient give $[x^2]W=0$. The coefficient of $x^2y$ in $y'z'=d'X'$ gives $hf\lambda=0$, hence $h=0$ since $\lambda\ne0$. The relation $(y')^2=\delta'X'$ forces $[x^2]V=0$. Comparing coefficients as above gives
+\[
+ \delta'a^4=b^2\delta,\qquad d'a^4=bfd,\qquad \lambda'a^2b=f^2\lambda,\qquad m'a^4=f^2m.
+\]
+The four multipliers depend only on $b/a^2$ and $f/a^2$; hence the fibres have dimension at most two and again $\mu(H)\ge4-2=2$.
+
+\subsection{\texorpdfstring{Large $k$ with a positive scalar tail}{Large k with a positive scalar tail}}\label{subsec:ternary-b2-large}
+
+Let $k\ge5$ and $s\ge1$. The table needed here is
+\[
+ \begin{gathered}
+ x^{e+1}=x^ky=xw=0,\quad w=y^2-c(x)y-d(x),\quad yw=AR+BT,\\
+ xz=yz=0,\quad z^2=R+\lambda T.
+ \end{gathered}
+\]
+Take
+\[
+ \begin{array}{c|cc}
+ &c&d\\ \hline
+ s=1&0&x^{k-1}\\
+ s\ge2&x^2&\delta x^{s+3}.
+ \end{array}
+\]
+In both cases $d$ has order at least $s+3$ or is zero, so $R$ and $T$ are in the socle. The binary module basis consists of $1,\dots,x^e$ in pure powers, $y,\dots,x^{k-1}y$ and $w$. Indeed multiplication by $y$ on the three $\C[x]$-generators $1,y,w$ is given by $y$, $w+cy+d$ and $AR+BT$, and respects the lengths $e+1,k,1$. This commuting operator model is cyclic, and the relations reduce to the same basis. Adjoining $z$ with the new square in the socle adds one tangent generator and leaves every other layer unchanged. Every triple containing $z$ vanishes.
+
+The initial quadratic kernel recovers the $z$-line. The binary cubic kernel $y^2\langle x,y\rangle$ recovers the $y$-line on the binary quotient. Thus the binary parts of the velocities of $x,y$ are
+\[
+ \dot x=xF+yG+fw,\qquad \dot y=P+yL+hw,\qquad P\in(x^2),
+\]
+where $F,G,L,P\in\C[x]$ and $f,h\in\C$. Arbitrary multiples of $z$ added to either generator have no effect on the binary relations, all of which start in degree three. The velocity of $z$ is a scalar multiple $\gamma z$ plus a binary term in $\mathfrak m^2$, so the square changes by $2\gamma z^2$ only.
+
+From $x^ky=0$ we have $P\in(x^{s+1})$. The variations of $R,T$ are
+\[
+ \dot R=((k-1)F_0+L_0)R+P_{s+1}T,\qquad \dot T=eF_0T.
+\]
+The coefficient of $z^2$ gives
+\[
+ 2\gamma=(k-1)F_0+L_0,\qquad \dot\lambda=(2\gamma-eF_0)\lambda-P_{s+1}.
+\]
+For the endpoint relations, write $V=\dot w$. We have $w^2=0$
+because $xw=0$ and $yw$ lies in the socle. Hence
+$xV=-\dot x\,w=-G_0(AR+BT)$. In the binary module the kernel of
+multiplication by $x$ is $\langle w,R,T\rangle$. Expanding
+$w=y^2-cy-d$ shows that the coefficient of $w$ in $V$ is $2L_0$,
+since $c,d$ have no linear terms. Therefore
+\[
+ V\equiv 2L_0w-G_0(Ax^{k-2}y+Bx^{e-1})
+ \pmod{\langle R,T\rangle}.
+\]
+Both $x^{k-2}y^2$ and $x^{e-1}y$ vanish. Thus
+$\dot y\,w+yV=3L_0(AR+BT)$, giving
+\[
+ \dot A=(2L_0-(k-1)F_0)A,\qquad \dot B=(3L_0-eF_0)B-AP_{s+1}.
+\]
+If $s=1$, the coefficient of $x^2$ in the equation for $c$ gives $P_2=0$ (since $k-2\ge3$), and the coefficient of $x^{k-1}$ in the equation for $d$ forces $2L_0=(k-1)F_0$. The two equations for $\gamma$ and $L_0$ then give $\gamma=3(k-1)F_0/4$, and
+\[
+ \dot A=0,\qquad \dot B=\frac{k-5}{2}F_0\,B,\qquad \dot\lambda=\frac{k-5}{2}F_0\,\lambda.
+\]
+Thus the three parameters $A,B,\lambda$ are subject to at most one velocity. If $s\ge2$, the coefficient of $x^2$ in $c$ forces $L_0=2F_0$, and the coefficient of $x^{s+3}$ in $d$ gives
+\[
+ \dot\delta=(2L_0-(s+3)F_0)\delta-P_{s+1}=(1-s)F_0\,\delta-P_{s+1},
+\]
+where $s+3<e-1$. With $L_0=2F_0$ and $2\gamma=(k+1)F_0$, the remaining velocities are
+\[
+ \dot A=(5-k)F_0\,A,\qquad \dot B=(6-k-s)F_0\,B-AP_{s+1},\qquad \dot\lambda=(1-s)F_0\,\lambda-P_{s+1},
+\]
+so the four parameters $\delta,A,B,\lambda$ are subject to at most two velocities. The correction terms $AG_0x^{k-2}$ and $BG_0x^{e-1}$ of \eqref{eq:B-vel} occur in $\dot c$ and $\dot d$, with $d_0=d_1=0$ here; they are later than the coefficients tested and do not occur in $\dot R,\dot T$. In both cases this gives at least two parameters: $3-1=2$ when $s=1$ and $4-2=2$ when $s\ge2$.
+
+\subsection{\texorpdfstring{Long scalar tails, including $k=3,4$}{Long scalar tails, including k=3,4}}\label{subsec:ternary-b2-long}
+
+Let $s\ge k-1$. Put $E=x^{e-1}$, choose an arbitrary symmetric $2\times2$ matrix $A$, and write $v_1=y$, $v_2=z$. Consider the presentation
+\[
+ x^{e+1}=x^ky=x^2z=0,\qquad v_iv_j=\delta_{ij}E+A_{ij}R.
+\]
+Use the basis of pure powers $1,\dots,x^e$, the words $y,\dots,x^{k-1}y$, and $z,xz$. Both $y,z$ kill $E,R$, $xE=T$ and $xR=0$. Hence triples of $y,z$ vanish, and the pair products are killed by $x^2$ as required. More explicitly, the operators of $y,z$ on the three $\C[x]$-generators $1,y,z$ send $1$ to the corresponding variable and $v_i$ to the displayed products. They commute, respect the lengths and generate the displayed basis from $1$. All reductions preserve or increase order.
+
+The leading quadratic kernel $S^2\langle y,z\rangle$ forces preservation of the plane. The line of $z$ is marked by the leading cubic kernel, since within that plane it is the kernel of multiplication by $x^2$ in the associated graded. Write the linear part on $x$ as $(1+\epsilon a)x$ plus an infinitesimal vector of the plane, and use $I+\epsilon U$ on the plane with $U$ lower triangular in the column convention. In $\dot y,\dot z$ the pure $x$ parts start respectively at orders $s+1$ and $e-2$. Indeed $x^{k-1}\dot x\,y$ has no pure contribution since $k\ge3$ and $x^2$ kills the pair products, so $x^k\dot y$ has to have zero pure part. Similarly $x\dot x\,z$ has pure part only at $T$, so the pure terms of $x^2\dot z$ below $T$ vanish.
+
+These two starting orders are at least $k$. In the pair products no higher changes of generators contribute at $E$ or $R$. In fact multiplication of a higher term containing $y,z$ by $y$ or $z$ gives at most $T$, and pure terms of order at least $k$ give zero. In $\dot E$ the only contribution at $E,R$ is $(e-1)aE$, since $e-2\ge k$. In $\dot R$ it is $((k-1)a+U_{11})R$, with a possible extra term only at $T$. Thus
+\[
+ U^t+U=(e-1)aI,\qquad \dot A=U^tA+AU-((k-1)a+U_{11})A.
+\]
+Triangularity forces $U=\frac{e-1}{2}aI$. In particular
+$\dot A=\frac{s-k+1}{2}aA$. The three parameters in $A$ have at
+most one independent velocity, giving $\mu(H)\ge3-1=2$.
+
+\subsection{\texorpdfstring{The pairs $(3,1)$ and $(4,2)$}{The pairs (3,1) and (4,2)}}\label{subsec:ternary-b2-short}
+
+For $k=3$, $s=1$ take
+\[
+ x^5=x^3y=xz=0,\qquad yz=AR+BT,\qquad y^2+z^2=CR+DT.
+\]
+Impose $y^2\fm=z\fm^2=0$. Before the socle corrections we have
+$z^2=-y^2$, and all triples involving $z$ or two copies of $y$
+vanish. The basis $1,x,\ldots,x^4,y,xy,x^2y,z,y^2$ persists by
+Lemma~\ref{lem:row-change}.
+
+The quadratic kernel $\langle xz,yz,y^2+z^2\rangle$ has a unique
+projective zero, marking the plane $\langle y,z\rangle$. Modulo
+its square the kernel marks the line $\C z$. In degree two the
+variation of $yz$ therefore kills the $z$ coefficient of $\dot y$,
+since $z^2=-y^2\ne0$ there. Varying $y^2+z^2$ gives equal diagonal
+coefficients on the plane, and $xz$ excludes $z$ from $\dot x$.
+Thus
+\[
+ \dot x=ax+gy+\text{higher terms},\quad \dot y=by+\text{higher terms},\quad \dot z=bz+\text{higher terms}.
+\]
+The $xz$ relation forces the pure terms of $\dot z$ to start in degree three. Put $p=[x^2]\dot y$ using the basis above. Then $\dot R=(2a+b)R+pT$ and $\dot T=4aT$. In the mixed comparison the only changes in $yz$ are $2b\,yz$, since $y$ kills the permitted higher terms in $\dot z$. In $y^2+z^2$ one gains $2pR$ as well as the scaling by $2b$. Consequently
+\[
+ (\dot A,\dot B,\dot C,\dot D)=\big((b-2a)A,\ 2(b-2a)B-pA,\ (b-2a)C+2p,\ 2(b-2a)D-pC\big).
+\]
+This has rank at most two on the four parameters, so $\mu(H)\ge4-2=2$.
+
+For $k=4$, $s=2$ put $R=x^3y$, $T=x^6$ and use
+\[
+ x^7=x^4y=x^2z=0,\qquad y^2=x^2y,\qquad yz=x^5+\alpha R,\qquad z^2=\beta T.
+\]
+Use the module basis of Subsection~\ref{subsec:ternary-b2-long} of lengths $7,4,2$. Products of $y,z$ are killed by $x^2$, and $y,z$ kill all three pair products, so the same commuting-operator verification applies. The leading tangent restrictions are again those of Subsection~\ref{subsec:ternary-b2-long}. Write the diagonal velocities of $x,y,z$ as $a,b,c$. The $x^4y$ relation gives pure order at least three in $\dot y$. The $x^2z$ relation gives pure order at least four in $\dot z$, and the $xy$ coefficient of $\dot z$ vanishes as well, since $x\dot x\,z$ contributes at most a multiple of $T$.
+
+The $x^2y$ coefficient in $y^2=x^2y$ gives $2b=2a+b$. The $x^5$ coefficient in $yz$ gives $b+c=5a$: higher terms in $\dot y$ multiplied by $z$ give at most $T$, and those in $\dot z$ multiplied by $y$ cannot contribute at $x^5$ or $R$ by the restrictions just obtained. The infinitesimal linear addition of $z$ to $y$ also produces at most $T$. The variation $5x^4\dot x$ of $x^5$ has no $R$ coefficient: the linear part contributes $5a x^5$, and $x^4$ times every higher term of $\dot x$ lies in $\C T$. Since $\dot R$ at $R$ is $(3a+b)R$, comparing the $R$ coefficient in $yz=x^5+\alpha R$ gives $\dot\alpha=(c-3a)\alpha=0$. The product $z\dot z$ equals $c z^2$, and $\dot T=6aT$, so $\dot\beta=0$ as well. This proves the two-parameter lower bound.
+
+\subsection{\texorpdfstring{The pair $(4,1)$}{The pair (4,1)}}\label{subsec:ternary-b2-41}
+
+For $k=4$, $s=1$ the two useful slots are $L=x^2y$ and $E=x^4$. Use the basis of Subsection~\ref{subsec:ternary-b2-long} of lengths $6,4,2$ and two arbitrary symmetric $2\times2$ matrices $A,B$. Put
+\[
+ x^6=x^4y=x^2z=0,\qquad v_iv_j=A_{ij}L+B_{ij}E,\quad (v_1,v_2)=(y,z).
+\]
+Again $x^2$ kills the pair products, $y,z$ kill $L,E$, and the commuting operators give the claimed basis and actual powers.
+
+Write $a$ for the linear coefficient of $x$ in $\dot x$, and $U$ for the lower triangular change of $y,z$ as in Subsection~\ref{subsec:ternary-b2-long}. In $\dot y$ allow the pure coefficient $p$ of $x^2$. In $\dot z$ this coefficient must vanish by $x^2z=0$, since $x\dot x\,z$ has no term at $E$. Higher terms containing $y,z$ in either velocity contribute to the pair products only at $R,T$, and the pure terms of order at least three do the same. At the slots $L,E$ the variations of $L,E$ are $(2a+U_{11})L+pE$ and $4aE$ respectively; indeed the term $x^3\dot x$ may contribute $R$ but this is a different basis vector from $E$. Hence
+\[
+ \dot A=U^tA+AU-(2a+U_{11})A+2p\,e_{11},\qquad
+ \dot B=U^tB+BU-4aB-pA,
+\]
+where $e_{11}$ denotes the matrix with a single unit entry at $(1,1)$. These expressions depend on five scalars and vanish identically for $a=1$, $U=2I$, $p=0$. The rank is at most four, giving at least $6-4=2$ parameters.
+
+\subsection{Completion of the proof}\label{subsec:ternary-b2-completion}
+
+For $s=0$ the first two subsections apply. For $s>0$ we treated
+$k\ge5$ and $s\ge k-1$. This leaves just $(3,1),(4,2)$ and $(4,1)$,
+handled in Subsections~\ref{subsec:ternary-b2-short}
+and~\ref{subsec:ternary-b2-41}.
+\end{proof}
+
+\begin{remark}
+For $k=t+2$, the preceding families give $\mu(H)\ge3$ when
+$(k,s)=(5,0),(5,1)$ or $s=k-1$. At $(5,0)$ put $u=b/a^2$ in
+Subsection~\ref{subsec:ternary-b2-plateau}. Since $af=b^2$, the
+multipliers on $(\delta,\nu,d,l)$ are $(u^2,u^2,u^3,u^3)$.
+Each isomorphism class therefore has a fibre of dimension at most
+one in the four-parameter family. At $(5,1)$ the factor $k-5$
+in Subsection~\ref{subsec:ternary-b2-large} vanishes, so
+$\dot A=\dot B=\dot\lambda=0$. Finally, for $s=k-1$ the formula
+$\dot A=\frac{s-k+1}{2}aA$ in Subsection~\ref{subsec:ternary-b2-long}
+gives zero for all three entries of the symmetric matrix.
+In each of the last two cases restrict the parameter space to a
+dense open subset $S$ of constant orbit dimension. Then
+Lemma~\ref{lem:differential-test}(iii) applies with $\dim S=3$
+and $L_p=0$.
+\end{remark}

@@ -1,0 +1,592 @@
+\section{Three generators with three, four or five quadratic outputs}
+\label{sec:ternary-large}
+
+We first treat $h_2=4,5$ and the range $h_3\ge3$ for $h_2=3$.
+Section~\ref{sec:ternary-tail} treats the two smaller cubic ranks.
+
+\begin{theorem}\label{thm:ternary-core}
+Let $H=(1,3,h_2,h_3,\dots,h_e)$ be admissible with $e\ge3$ and $h_2\in\{3,4,5\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $h_2=4$, then $\mu(H)=1$ if and only if $H=(1,3,4,5)$, and
+$\mu(H)\ge2$ otherwise.
+\item If $h_2=5$, then $\mu(H)=1$ if and only if $H=(1,3,5,7,9)$, and
+$\mu(H)=0$ if and only if $H=(1,3,5,7)$; in all other cases $\mu(H)\ge2$.
+\item If $h_2=3$ and $h_3\ge3$, then $\mu(H)\ge2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $I=\operatorname{in}J$ for $J\in Y_H$, as in
+Proposition~\ref{prop:presentation}. Put $V=\langle x,y,z\rangle$,
+$T_j=S_j=\Sym^jV$, $P_j=\C[x,y]_j$, and
+$b=h_3$, $c=h_4$, $r=h_5$, with zeros beyond the cutoff.
+All counts use Lemma~\ref{lem:counting}. For a family of dimension
+$N$ we allow arbitrary substitutions and bound the dimension $D$
+of the inverse image of each orbit to obtain $\mu(H)\ge N-D$.
+
+\subsection{Conventions and socle corrections}\label{subsec:ternary-socle}
+
+An evaluation tail uses nested sets of distinct points of the
+prescribed sizes, with surjective evaluation in each degree.
+For each ray $p_i$ let $S_i$ be its selector in its last degree
+$\ell_i$, as in Section~\ref{sec:presentations}.
+
+\begin{lemma}\label{lem:ternary-socle}
+Fix $j<\ell_i$ for all $i$. For $\theta_i\in(I_j/VI_{j-1})^*$
+replace $f\in I_j$ by $f-\sum_i\theta_i(f)S_i$ and keep all other rows.
+The resulting ideal has leading ideal $I$. Every element $h$ in it
+with degree-$j$ component $h_j$ satisfies
+\[
+ h(up_i)\equiv-\theta_i(h_j)u^{\ell_i}\pmod{u^{\ell_i+1}}.
+\]
+\end{lemma}
+
+\begin{proof}
+The selector classes lie in the socle by nesting, so use the
+direct sum of Lemma~\ref{lem:row-change}. Each $I_a$ with
+$a\le\ell_i$ vanishes at $p_i$, as is seen by multiplying up to
+degree $\ell_i$ by a power of a linear form nonzero there.
+For $k\ne i$ the term with $S_k$ either has higher degree or
+vanishes at $p_i$, which gives the congruence.
+\end{proof}
+
+\subsection{\texorpdfstring{A common reduction and the case $h_2=5$}{A common reduction and the case h2=5}}\label{subsec:ternary-reduction}
+
+For all three values $h_2=3,4,5$ the first defect is $d=2$.
+We first dispose of $h_5\ge5$ uniformly. Put $L=\max\{i:h_i\ge i+1\}$.
+If $h_5\ge6$, then $L\ge5$ and $d<L$, so Lemma~\ref{lem:higher-growth}(2)
+gives $\mu(H)\ge2$. If $h_5=5$, Macaulay growth
+(Proposition~\ref{prop:admissibility}) forces $h_4\ge5$, since
+$h_4\le4$ would imply $h_5\le h_4$. Also $h_i\le5$ for every $i\ge5$,
+by induction using $h_i^{\langle i\rangle}=h_i$ for $h_i\le i$.
+Thus $L=4$ and $h_{L+1}=5$, so Lemma~\ref{lem:higher-growth}(1)
+again gives $\mu(H)\ge2$. Both parts of that lemma use only the
+lex ideal and the presentation and counting results of
+Sections~\ref{sec:modality} and~\ref{sec:presentations}.
+
+For the rest of the proof, in all three cases we may therefore assume
+\begin{equation}\label{eq:ternary-h5}
+ r=h_5\le4.
+\end{equation}
+It follows that $h_4\ge h_5$ and the tail from degree four onward is
+nonincreasing, by the same growth inequality.
+
+\paragraph{Five quadratic outputs.}
+Suppose $h_2=5$. Macaulay growth gives $b\le7$, with $c\le b+1$
+for $b<7$ and $c\le9$ for $b=7$.
+We now list the possibilities for $h_3,h_4,h_5$. If $b<7$ and $c\le b$,
+the conic bound of Subsection~\ref{subsec:ternary-conic} applies in
+degree $j=3$ with $q=b$ and $d=c$. If $b<7$ and $c=b+1$, then
+$4\le b\le6$ and Subsection~\ref{subsec:ternary-growth-one} applies. If
+$b=7$ and $1\le c<9$, the conic bound applies in degree $j=4$ with $q=c$
+and $d=r$; here $r\le c$, since $r\le4$ for $c\ge4$ and
+$r\le c^{\langle4\rangle}=c$ for $c\le3$. If $b=7$, $c=9$ and $r>0$, it
+applies in degree $j=5$ with $q=r$ and $d=h_6\le r$. The two remaining
+functions are $H=(1,3,5,7)$ (when $b=7$, $c=0$) and $H=(1,3,5,7,9)$
+(when $b=7$, $c=9$, $r=0$); they are treated in
+Subsection~\ref{subsec:ternary-nodrop}.
+
+\subsection{The smooth conic}\label{subsec:ternary-conic}
+
+\begin{lemma}\label{lem:ternary-conic}
+Let $j\ge3$, and let $H=(1,3,h_2,\dots,h_e)$ satisfy $h_2=5$,
+$h_a=2a+1$ for $2\le a<j$, $q:=h_j<2j+1$ and $d:=h_{j+1}\le q$, with
+$q\ge1$. Assume that $h_{j+1},h_{j+2},\dots,h_e$ is nonincreasing. Then
+$\mu(H)\ge2$.
+\end{lemma}
+
+\begin{proof}
+Use the exact relation $Q=xz-y^2$. Substitution
+$(x,y,z)=(u^2,uv,v^2)$ identifies $S_a/(Q)_a$ with the binary
+forms of degree $2a$, by surjectivity and dimensions.
+Put $k=2j+1-q$. Mark $d$ distinct points on this conic.
+Modulo $Q$ take in degree $j$ any $k$-plane of forms vanishing
+there. Keep the full quotient below $j$ and use evaluation at the
+marked points from degree $j+1$ on, passing to nested subsets of
+the required sizes. These kernels are closed under multiplication
+and have the prescribed codimensions.
+
+The conic is recovered from $I_2$, and for $d>0$ the marked set
+is the base locus of $I_{j+1}$ on it. Projective transformations
+preserving the conic act through $\PGL_2$ with trivial kernel,
+since four points on it form a projective frame. For $d<q$ the
+points and plane therefore give
+\[
+ \mu(H)\ge d+k(q-d)-3
+ =2j-3+(k-1)(q-d-1)\ge3.
+\]
+
+If $d=q$, the plane is determined. Choose a marked point $p$
+retained through $e$ and correct the degree-$j$ rows by its
+selector as in Lemma~\ref{lem:ternary-socle}. There are $k$
+coefficients since $VI_{j-1}=QS_{j-2}$. At $p$ the differentials
+of these multiples span the conormal line to the smooth conic.
+A binary form with the $q$ simple point factors times a complementary
+form nonvanishing at $p$ lifts to an element of $I_j$ with nonzero
+tangential derivative. Thus $\partial_p I_j$ has dimension two.
+After fixing the linear part and the finitely many labels,
+Lemma~\ref{lem:graph-comparison} leaves at most one dimension
+in the coefficients. Allowing the projective action and one scalar
+gives $\mu(H)\ge q+k-4-1=2j-4\ge2$.
+\end{proof}
+
+\subsection{Growth by one in degree four}\label{subsec:ternary-growth-one}
+
+Suppose now that $h_2=5$, $b=h_3<7$ and $c=h_4=b+1$. Then $4\le b\le6$:
+for $b\le3$ Macaulay growth gives $c\le b$. Put $d=b-4\in\{0,1,2\}$ and
+$k=3-d$; then $\dim P_2=3=k+d$.
+
+We construct a family of presentations. Choose disjoint reduced sets of
+$d$ points $p_1,\dots,p_d$ and $r$ points $q_1,\dots,q_r$ on the binary
+projective line, where $r=h_5\le4$ by \eqref{eq:ternary-h5}. Let
+$K\subset P_2$ be the $k$-dimensional space of binary quadratics
+vanishing at $p_1,\dots,p_d$. The quotient has the following pieces:
+\[
+\begin{array}{c|c}
+ \text{degree} & \text{quotient}\\ \hline
+ 2 & P_2\oplus zP_1,\\
+ 3 & P_3\oplus z(P_2/K),\\
+ 4 & P_4\oplus z(P_3/P_1K),\\
+ a\ge5 & \text{evaluation of binary forms of degree }a
+   \text{ at nested subsets of }\{q_1,\dots,q_r\};
+\end{array}
+\]
+here $zP_j=0$ for $j\ge4$, and the nested subset in degree $a$ has
+cardinality $h_a$ (in degree $5$ it is the whole second set). The
+dimensions are $5$, $4+d=b$, $5+d=c$ and $h_a$ for $a\ge5$.
+The kernel in degree two is $\langle z^2\rangle$, and in degree
+three it is $z^2V+zK$. These determine $\langle z\rangle$ and
+$K$ on the binary quotient. The degree-five kernel recovers the
+second set when $r>0$.
+
+Let $V_4\subset P_4$ be the $(5-r)$-space of quartics vanishing
+on the second set. Replace the rows $z^2,zq$ by
+\[
+ z^2=W,\qquad zq=\Phi(q)\quad(q\in K),
+ \qquad W\in V_4,\quad\Phi:K\to V_4 .
+\]
+These simultaneous changes give an ideal of the same length.
+Indeed the new rows are independent modulo lower multiples, and
+multiplying their tails by any variable gives unchanged zero rows
+by evaluation and $zP_4=0$. The direct sum argument of
+Lemma~\ref{lem:row-change} applies.
+
+We have $d+r+(k+1)(5-r)$ parameters. Fix the binary change $M$
+modulo $\langle z\rangle$ and the $z$-scale $\alpha$, at a cost of
+five dimensions. The two target point sets are now fixed up to
+labelling. Denote the target data by $K',\Phi',W'$.
+
+Let $D$ be the pure binary quadratic part of the image of $z$.
+In degree three the square relation forces $D\in K'$. Linear
+shifts of $x,y$ by multiples of $z$ contribute no pure binary quartic.
+Their contributions are mixed or contain $z^2$ multiplied by a
+positive-degree form. Comparing pure binary quartics gives
+\[
+\begin{aligned}
+ \Phi(q)\circ M&=\alpha\Phi'(q\circ M)+D(q\circ M),\\
+ W\circ M&=\alpha^2W'+2\alpha\Phi'(D)+D^2.
+\end{aligned}
+\]
+Since $K'$ has no base point on the second set, the first equation
+forces $D$ to vanish there. The $d+r$ points are distinct, so the
+space of such binary quadratics has dimension
+$\max(0,3-d-r)=\max(0,k-r)$. At fixed $M,\alpha,D$ the first equation
+determines $\Phi'$ and the second then determines $W'$.
+Therefore the fibre has dimension at most $5+\max(0,k-r)$, and
+\[
+ \mu(H)\ge (k+1)(5-r)+d+r-5-\max(0,k-r)\ge2
+\]
+for $1\le k\le3$, $d=3-k$ and $0\le r\le4$.
+
+\subsection{No drop before truncation}\label{subsec:ternary-nodrop}
+
+Suppose $h_a=2a+1$ for $2\le a\le e$. Then $e=3,4$
+by~\eqref{eq:ternary-h5}. The multiples of the unique quadratic
+relation $Q$ fill the leading ideal by dimension. Hence any lift
+of $Q$ in $J$ generates $J$ by comparison of lengths.
+
+We record the reduction for a single quadratic relation in any
+number of variables through degree three or four. Diagonalize
+$Q=x_1^2+\cdots+x_l^2$ and call the other variables $w$.
+In each degree $j=3,\ldots,e$ write all terms involving an $x_i$
+as $\sum_i x_i A_i$ and substitute $x_i-A_i/2$ for $x_i$.
+This changes no lower degree. The resulting equation is
+\[
+ Q+F(w)=0,\qquad \operatorname{ord}F\ge3 .
+\]
+Any substitution in $w$ and multiplication of $F$ by a unit are
+allowed, since the latter can be absorbed by rescaling all $x_i$
+by a square root of a unit.
+
+For $Q=z^2$ and $F$ homogeneous of degree $e$ the class determines
+$F$ up to linear change and scale. Indeed the linear part preserves
+$\C z$. At $e=4$, comparison of cubic terms with one factor $z$
+forces the pure quadratic part in $w$ of
+the image of $z$ to vanish. Hence for both cutoffs its square gives
+no pure $w$-term through degree $e$. Projection to $z=0$ in the
+transformed relation gives the assertion.
+
+In three variables, if $l\ge2$ then $F$ is zero or a monomial up
+to a unit, so the list is finite. For $l=1$ a residual binary series
+with nonzero cubic part has finitely many types by the no-drop
+case of Theorem~\ref{thm:row-C} at $m=e-1$. Indeed an isomorphism
+of the binary quotients takes their defining rows to unit multiples
+by Proposition~\ref{prop:presentation} and comparison in degree three.
+This settles $e=3$, including the zero correction. For $e=4$
+it remains to take a binary quartic or zero. The root count in
+Lemma~\ref{lem:scalar-tail} and the preceding projection give
+exactly one parameter, attained on squarefree quartics.
+Thus $\mu(1,3,5,7)=0$ and $\mu(1,3,5,7,9)=1$.
+
+\subsection{Mixed-product constructions}\label{subsec:ternary-mixed}
+
+Two kinds of degree-two initial kernels recur below. In type A the
+kernel is $\langle xz,yz\rangle$; its common factor recovers the line
+$\langle z\rangle$ and the other factors the binary plane. In type B the
+kernel is $z\langle x,y,z\rangle$, which recovers the line. For an
+isomorphism from a source presentation to a target write
+\[
+ (X,Y)^t=M(x,y)^t+vz+\text{higher terms},\qquad
+ Z=\alpha z+\text{higher terms},
+\]
+with $M$ invertible and $\alpha\ne0$; in type A one has $v=0$. In the
+mixed constructions below binary products are full through degree three;
+the three-ray construction of Subsection~\ref{subsec:ternary-three} has a
+one-dimensional binary cubic kernel and is excluded from this assertion.
+For relations $xz=f$, $yz=g$ with binary cubics put $F=yf-xg$. If the target mixed
+products are $f',g'$ and there are no other binary cubic contributions
+to the mixed equations, the degree-three comparison gives
+\begin{equation}\label{eq:ternary-det}
+ F(M(x,y)^t)=\alpha\det(M)\,F'(x,y).
+\end{equation}
+Indeed the binary quadratic $D$ in $Z$ adds the column $DM(x,y)^t$ and
+cancels.
+
+\paragraph{Four full binary degrees.} Keep all binary forms through
+degree four, then evaluation on $r\le4$ points from degree five. In type
+A adjoin a separate chain $z,\dots,z^a$ with $a=2,3,4$; in type B take
+$a=1$. Put
+\[
+ xz=f_4,\qquad yz=g_4,\qquad z^{a+1}=0,
+\]
+where $f_4,g_4$ are binary quartics vanishing on the $r$ points; all
+higher mixed products are zero. This is a socle correction. The
+Hilbert functions obtained are
+\[
+\begin{array}{c|c}
+ \text{type} & H\\ \hline
+ A,\ a=2 & (1,3,4,4,5,r,\dots)\\
+ A,\ a=3 & (1,3,4,5,5,r,\dots)\\
+ A,\ a=4 & (1,3,4,5,6,r,\dots)\\
+ B,\ a=1 & (1,3,3,4,5,r,\dots)
+\end{array}
+\]
+Degree three in the mixed equations forces $D=0$, since $xD$ and $yD$
+have to vanish in the full binary cubic space after the invertible
+linear change. In the binary degree-four comparison the remaining
+freedom is a cubic times the column of the two linear forms. Pure powers
+of $z$ contribute no binary terms here. Consequently $yf_4-xg_4$
+transforms by \eqref{eq:ternary-det} in degree five. This polynomial is
+an invariant of the corrections, even if it vanishes as a product in the
+quotient. It ranges over all quintics with the $r$ prescribed linear
+factors, by factoring them out and using $xP_{4-r}+yP_{4-r}=P_{5-r}$.
+Choose a linear section for the pair. The $r$ marked points are
+recovered in the associated graded by degree five when $r>0$. The lower
+bound is $r+(6-r)-4=2$, using the projective binary action and one
+scalar on the quintic.
+
+\paragraph{Two to four rays starting in degree four.} Take
+$2\le c\le4$ distinct binary points starting in degree four, with
+nested tails ending at $\ell_i\ge4$. Use full binary cubics. In type A
+retain $z,z^2,z^3$ and set $p=4$, or, only when $c=4$, retain $z,z^2$
+and set $p=3$. In type B retain $z$ and set $p=2$. Put
+\[
+ z^p=W=\sum_iw_iS_i,\qquad xz=f,\qquad yz=g,
+\]
+where $f,g$ are cubics vanishing on all $c$ points (for $c=4$ they are
+zero). Otherwise choose the pair to give a quartic $F=yf-xg$ with the
+$c$ point factors and $4-c$ further distinct factors. These are
+consistent products, since $W,f,g$ are in the socle; all higher mixed
+products vanish.
+
+Here is a direct check of the powers. Let $B$ be the binary
+evaluation algebra, full through degree three, and take the vector space
+\[
+ B\oplus\langle z,\ldots,z^{p-1}\rangle.
+\]
+Multiply pure $z$-powers up to $z^p=W$, with higher powers zero.
+The only nonzero mixed products allowed are $xz=f$, $yz=g$.
+Since $f,g,W$ are killed by every generator, mixed triples vanish
+and the pure products associate. For $j\ge1$ we have
+\[
+ \fm^j=\fm_B^j\oplus\langle z^i:j\le i<p\rangle
+\]
+because all corrections have order at least that of the product
+they replace, and each basis word is an actual product.
+In particular $h_4=c$. When $p=4$ the leading relation is
+$z^4=\sum_{\ell_i=4}w_iS_i$ in degree four.
+
+Let $W_c=I_4\cap P_4$. The power formula identifies this with
+the quartics vanishing on the $c$ points, recovering the points
+as its base locus. In type A the binary plane is intrinsic.
+In type B the degree-four product factors through the quotient by
+$\langle z\rangle$, so again $M$ transports the marked set.
+
+Let $T$ be the pair of binary parts of $X,Y$ and $D_+$ the binary part of $Z$,
+of order at least two. Binary forms of degree at least three act on
+$X,Y$ by substitution of $T$ alone. The binary quartic kernel $W_c$
+contains a form cutting each marked point simply. Along a target ray $up_i$,
+substitution of $T$ into this form vanishes through order $\ell_i$, so
+$T(up_i)/u$ is projectively constant modulo $u^{\ell_i-3}$. It follows
+that selectors of other rays in degree at least four evaluate to zero
+through order $\ell_i$, that $f(T),g(T)$ have order at least $\ell_i$
+there, and that the surviving degrees on a ray are transported by $M$.
+In the two mixed equations the source cubics thus have order at least
+$\ell_i$ upon evaluation, and products involving one $z$ and a target
+linear form have the target cubics. Pure $z$ products have no binary
+parts except multiples of $W$ at order $\ell_i$ on this ray. The
+remaining binary terms are $TD_+$, so $D_+(up_i)$ has order at least
+$\ell_i-1$. Hence $D_+^p=0$ and $Z^p=\alpha^pW'$ in the target, because
+$z$ kills binary forms of degree at least two. The vector of endpoint
+coefficients is therefore determined under transport by $M,\alpha$ and
+the finite permutation of points.
+
+For $c=2,3$ the four marked roots, with a finite choice of subset, leave
+one cross-ratio. At fixed projective roots and normalized quartic the
+determinant equation \eqref{eq:ternary-det} fixes $\alpha$ in terms of
+the scalar in $M$, leaving at most one scaling on the $c$ endpoint
+coefficients. This gives at least $1+c-1=c\ge2$ parameters. For $c=4$
+the four roots and the four coefficients cost at most three projective
+dimensions and two scales, giving at least $4+4-3-2=3$ parameters.
+
+\subsection{Four quadratic outputs}\label{subsec:ternary-four}
+
+Suppose now that $h_2=4$. Macaulay growth gives $b=h_3\le5$ and
+$c=h_4\le6$; if $b=4$ then $c\le5$.
+
+\paragraph{A drop after a plateau of fours.} Suppose that
+$h_2=\dots=h_{j-1}=4$, $1\le q=h_j<4$ and $d=h_{j+1}\le q$ for some
+$j\ge3$ (with the convention $d=0$ when $j=e$). Take the exact quadrics $x(y-z)$ and $y(z-x)$. Their common
+zeros are the three coordinate points and $(1:1:1)$, and their gradients
+are independent transversely at each of them by substitution. The
+quotient through each unrestricted degree $a\ge2$ is evaluation at the
+four points: all mixed monomials of that degree agree by the two
+relations, and the three pure powers together with one mixed monomial
+have independent evaluations. Only a finite projective group preserves
+this frame.
+
+Fix $d$ surviving points in degree $j+1$, then take nested subsets.
+Modulo the two quadrics choose any $(4-q)$-plane in the
+$(4-d)$-space vanishing at those points in degree $j$. Correct its
+rows to all $d$ endpoints. The two quadrics, multiplied to degree
+$j$, already span both transverse differentials at each point.
+Thus Lemma~\ref{lem:graph-comparison} leaves no freedom in the
+coefficients for fixed linear part and labels. The plane and the
+corrections contribute
+\[
+ \mu(H)\ge (4-q)(q-d)+d(4-q)-1=q(4-q)-1\ge2 ,
+\]
+since the frame leaves just the scalar. This includes $d=0$ with
+no corrections and $d=q$ with a fixed plane.
+
+\paragraph{The remaining cases with $b=4$.} If $c=4$ and there is no
+positive drop, take Subsection~\ref{subsec:ternary-mixed}, type A, with
+$p=3$ (so $c=4$ points). If $c=5$, take the same subsection, type A,
+with $a=2$. It remains to treat $e=3$. Use type A, full binary cubics,
+and set
+\[
+ z^3=h=xy(x-y),\qquad xz=f,\qquad yz=g
+\]
+for arbitrary binary cubics, with all mixed triples zero. The tangent
+satisfies $h(M)=\alpha^3h$. This leaves one dimension since the
+projective stabilizer of the three roots is finite. Adding $z^2$ to
+either binary variable modifies its mixed equation by a multiple of $h$.
+The determinant argument consequently gives the invariant $F$ modulo
+$hP_1$, of dimension three. Every value occurs. Even allowing the one
+dimension of linear action gives at least two parameters.
+
+\paragraph{Positive $c$ when $b=5$.} For $c=5,6$ take
+Subsection~\ref{subsec:ternary-mixed}, type A, with $a=c-2$. For
+$2\le c\le4$ take the same subsection, type A, with $p=4$. For $c=1$
+use a pure $z$ chain through $e\ge4$ and full binary forms through
+degree three. Choose nonzero $F=yf-xg$ and a nonzero linear functional
+$\beta$ on $P_4$ with $\beta(F)=0$. Vary the incident pair
+$([F],[\beta])$ on a nonempty open chart, normalizing one nonzero
+coordinate of each to one. Choose $f,g$ by a fixed linear section of
+$(f,g)\mapsto yf-xg$, which is onto $P_4$. Set
+\[
+ xz=f,\qquad yz=g,\qquad h=\beta(h)z^e\quad(h\in P_4).
+\]
+All binary products of degree at least five, all $zP_j$ with $j\ge3$
+and all $z^2P_j$ with $j\ge1$ vanish. The products $zx^2,zxy,zy^2$ are
+given by $xf,yf=xg,yg$ respectively. These rules give a basis of binary
+terms through degree three and the indicated $z$ chain. Indeed the only
+ambiguous mixed triple with one $z$ is $zxy$, settled by $\beta(F)=0$;
+with two $z$'s the products vanish since $z$ kills binary cubics; higher
+mixed ambiguities give zero by the same rules. All reductions preserve
+or increase order.
+
+The projective $F$ is transported by \eqref{eq:ternary-det}. The pure
+$z$ terms in $X,Y$ start at order at least $e-1$: otherwise the least
+such order $i\ge2$ gives a nonzero pure contribution of order $i+1<e$
+in one of $XZ,YZ$, while a cubic on the right contributes pure powers
+only from order $3i$ or from binary or mixed products ending at $e$.
+Thus quartic comparison transports $[\beta]$ by the same projective
+binary change. In $Z^e$ only $\alpha^ez^e$ survives. This yields at
+least $4+3-3=4$ parameters from the projective incidence of $F$ and
+$\beta$.
+
+\paragraph{The case $(1,3,4,5)$.} Let $e=3$, $h_2=4$, $h_3=5$. The two
+initial quadrics must have a linear syzygy, since their six linear
+multiples span at most five dimensions. Thus they have a common linear
+factor and their multiples fill the cubic kernel. The factor either
+lies outside the plane of the two other factors or belongs to it.
+
+Outside, this is type A. The terms $z^3$ in the corrections of $xz,yz$
+are removable by adding multiples of $z^2$ to $x,y$. Binary quadratic
+shifts in $z$ reduce the pair of cubics exactly to its quartic $F$ by
+the syzygy of $x,y$. The determinant formula shows that the remaining
+equivalence is the binary projective action with arbitrary amplitude.
+Quartics give at most one parameter and the cross-ratio gives at least
+one.
+
+Inside, use $x^2,xy$ as initial quadrics. The cubic quotient is the
+binary cubics in $y,z$ together with $xz^2$. A quadratic shift of $x$
+removes the terms divisible by $y$ in the binary part of the $xy$
+relation, and a shift of $y$ by a multiple of $z^2$ removes its $xz^2$
+term. Thus
+\[
+ x^2=F(y,z)+\lambda xz^2,\qquad xy=g\,z^3.
+\]
+Write $h=F(0,1)$ and $s=F_y(0,1)$. Make the changes $y'=y+ux$,
+$z'=z+vx$ and $x'=x-u(F-hz^3)/y$. Before the final shift,
+$x'y'=(g+uh)z^3+(u\lambda-u^2s)xz^2$ and $z'^3=z^3+3vxz^2$.
+Adding $(3v(g+uh)-u\lambda+u^2s)z^2$ to $y'$ clears the $x'z'^2$
+term relative to $z'^3$. The new coefficients are
+\[
+ g'=g+uh,\qquad \lambda'=\lambda-3us-3vh.
+\]
+In fact $x'^2$ gains $-2us\,xz^2$ and the use of $F(y',z')$ subtracts
+$us+3vh$ more. When $h\ne0$ this clears both coefficients. The residual
+binary cubic up to amplitude and projectivities preserving the point
+$y=0$ gives at most one parameter, by configurations of at most four
+points. These transformations preserve the cleared form, since $y$ is
+scaled and $z$ may be replaced by a combination of $z,y$. When $h=0$
+the marked point is already a root or $F=0$; the cubic has finitely many
+types under the same projectivities and scaling of $x$. Under them the
+$xy$ correction stays a multiple of $z^3$ after the same quadratic
+normalization, which does not change the binary part of $x^2$. The
+scaling $(x,y,z)\mapsto(a^3x,a^2y,a^2z)$ fixes $F$ in this presentation
+and multiplies both $\lambda$ and $g$ by $a^{-1}$. This gives at most
+one parameter.
+
+Together with the lower bound from the quartic family, this gives
+$\mu(1,3,4,5)=1$.
+
+\subsection{Three quadratic outputs with at least three cubic outputs}
+\label{subsec:ternary-three}
+
+Let $h_2=3$ and $b=h_3\ge3$. Use type B throughout. Macaulay growth
+gives $b\le4$; for $b=4$ one has $c=h_4\le5$. The case $b=3$ is treated
+first. For $b=4$: if $c=0$ or $c=1$, use the constructions at the end of
+this subsection; if $2\le c\le4$, use Subsection~\ref{subsec:ternary-mixed}
+in type B with $p=2$; if $c=5$, use the same subsection in type B with
+$a=1$.
+
+\paragraph{Three rays for $b=3$.} Use binary evaluation on three fixed
+points starting in degree three, with arbitrary permitted nested tails
+ending at $\ell_i\ge3$. Adjoin $z$ with
+\[
+ xz=\sum_ia_iS_i,\qquad yz=\sum_ib_iS_i,\qquad z^2=\sum_iw_iS_i,
+\]
+all arbitrary linear combinations of the three endpoint selectors.
+These are socle corrections to the relations $xz=yz=z^2=0$, so
+$z\fm^2=0$. Here binary cubics are not full: evaluation at the three
+points has a one-dimensional kernel, the cubics vanishing at the three
+points. At each ray with representative $p_i$ retain the coefficient
+$w_i$ of $W$ and the determinant of $p_i$ with the column $(a_i,b_i)^t$
+of the coefficients of $f,g$ at that ray. The six scalars are
+independent, choosing a fixed section.
+
+Write $T$ for the binary parts of $X,Y$ and $D_+$ for that of $Z$. The
+binary cubic kernel has simple roots at the three points. Therefore $M$
+transports the triple and $T(up_i)/u$ is projectively constant modulo
+$u^{\ell_i-2}$. Endpoint selectors are transported by their leading
+values, up to permutation and scaling by $M$. The two mixed equations
+force $D_+(up_i)=O(u^{\ell_i-1})$, since all their other contributions
+have order at least $\ell_i$ there. Hence $D_+^2=0$ and the square
+transforms by $\alpha^2$. In the mixed equations $TD_+$ contributes at
+the endpoint only along $Mp_i$, disappearing from the determinant. The
+term $\alpha vW'$ is accounted for by the two shear parameters $v$. The
+projective stabilizer of the triple is finite, so the total loss is at
+most two scales and the two shears. The lower bound is $6-4=2$.
+
+\paragraph{Full binary cubics and zero or one quartic output.} If $c=0$
+take $xz=f$, $yz=g$, $z^2=W$ with arbitrary binary cubics $f,g,W$. The
+twelve coefficients cost at most seven dimensions of linear action and
+three binary quadratic terms in $Z$, giving at least two. Indeed
+$z\fm^2=0$ and the binary shifts of $X,Y$ have no effect in degree
+three.
+
+If $c=1$ and $e=4$, choose a generic projective functional $\beta$ on
+$P_4$ for the binary product in degree four. Put $xz=yz=0$ and
+$z^2=W$, where $W$ is a nonzero cubic killed by both $x$ and $y$ under
+$\beta$. This kernel has dimension two, since the contractions are
+independent for general $\beta$. Both $[\beta]$ and $[W]$ are
+transported by the projective binary action. The first statement
+follows from degree four, the second from the binary cubic comparison
+in $Z^2$, using $z\fm^2=0$. This gives $4+1-3=2$.
+
+If $c=1$ and $e\ge5$, take full binary forms through degree three,
+followed by $x^4,\dots,x^e$. Put $L=x^e$ and
+\[
+ x^3y=0,\qquad x^{4-i}y^i=t_iL\quad(2\le i\le4),
+\]
+with higher mixed monomials and higher powers of $y$ zero. This is a
+socle correction. For $U\in yP_2$ write $xU=A(U)L$ and $yU=B(U)L$.
+Choose $H,f,g\in yP_2$ with $B(H)=0$ and set
+\[
+ z^2=H-A(H)x^{e-1},\qquad xz=f,\qquad
+ yz=g+(B(f)-A(g))x^{e-1}.
+\]
+Multiplication of $z$ by $x^2,xy,y^2$ gives $A(f)L,B(f)L,B(g)L$
+respectively, and we set $z\fm^3=0$. To verify the basis, the two
+computations of $zxy$ agree by the correction in $yz$, both $z^2x$ and
+$z^2y$ vanish by the correction in $z^2$ and $B(H)=0$, and $z^3=0$.
+Further mixed products vanish, so the specified reductions are
+consistent; their orders are nondecreasing.
+
+The $t_i$ give three parameters, $H$ gives two on the open set where
+$B\ne0$, and $F=yf-xg$ ranges over $yP_3$ of dimension four. Choose a
+fixed section for the pair. The leading binary map $M$ is triangular,
+since the point $(1:0)$ of the tail is intrinsic. Together with $v$ and
+$\alpha$ this costs six dimensions. To see that it suffices, the cubic
+part of the square gives $H(M)=\alpha^2H'$. In the mixed equations the
+determinant formula now includes the term
+\[
+ \alpha\bigl(v_1(M(x,y)^t)_2-v_2(M(x,y)^t)_1\bigr)H'
+\]
+on its right-hand side, still determined by the linear data. For the
+quartics, products of length at least four containing $z$ vanish. Write
+$X_0,Y_0$ for the pure $x$ terms in $X,Y$. The relation $X^3Y=0$ forces
+$Y_0$ to have order at least $e-3$, since terms containing $y$ in a
+product of length four contribute only at $e$ or vanish. Thus
+$X_0^{4-i}Y_0^i$ has order at least $2+2(e-3)>e$ for $i\ge2$. The other
+contributions to the three tested quartics come solely from the linear
+binary parts. The three tested quartics $x^{4-i}y^i$ ($2\le i\le4$)
+span $y^2P_2$. Since the point $(1:0)$ of the tail is intrinsic, the
+triangular map $M$ sends $y$ to a multiple of $y$; hence it preserves
+$y^2P_2$ and acts invertibly on it. As $X^e$ is a nonzero scalar times
+$L$, the target $t_i$ are determined by the same linear data. This gives
+at least $9-6=3$ parameters.
+
+\subsection{Completion of the proof}\label{subsec:ternary-completion}
+
+For $h_2=5$ the alternatives in
+Subsection~\ref{subsec:ternary-reduction} are exhausted by the
+conic, growth-by-one and no-drop cases. For $h_2=4$ the plateau
+argument includes $b\le3$ by taking $j=3$, since then $c\le b$.
+The rest of Subsection~\ref{subsec:ternary-four} covers $b=4,5$.
+For $h_2=3$ the only cubic ranks here are $3,4$, treated in
+Subsection~\ref{subsec:ternary-three}. This proves all three parts.
+\end{proof}

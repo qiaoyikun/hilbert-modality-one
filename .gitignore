@@ -1,0 +1,36 @@
+# Local editors and operating systems
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*~
+
+# Lean and Python
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+.venv/
+
+# TeX build products, keeping the two reading copies
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+*.pdf
+!/manuscript/main.pdf
+!/formalisation-paper/main.pdf
+
+# Local archives and work in progress
+*.zip
+*.tar.*
+/archive/
+/private/
+/reports/

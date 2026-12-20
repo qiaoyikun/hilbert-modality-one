@@ -1,0 +1,393 @@
+\section{Higher ranks and the first higher relation}\label{sec:higher}
+
+We finish the classification beyond the binary and ternary
+ranges treated above. Full truncations belong to (F1).
+
+\begin{theorem}\label{thm:higher}
+Let $H=(1,h_1,\dots,h_e)$ be an admissible Hilbert function with $e\ge3$, $n=h_1\ge3$, $h_2\ge3$ and either $n\ge4$ or $h_2\ge6$. Assume that $H$ is not a full truncation, equivalently that its first defect
+$$
+ d=\min\{i\le e:h_i<N_i(n)\}
+$$
+exists. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\mu(H)=1$ exactly for $H=(1,3,6,1)$, $(1,3,6,9)$ and $(1,4,9,16)$;
+\item $\mu(H)=0$ exactly for $H=(1,3,6,1^{[s]})$ with $s\ge2$, which are the functions (F12);
+\item $\mu(H)\ge2$ otherwise.
+\end{enumerate}
+\end{theorem}
+
+Use the notation of Section~\ref{sec:presentations}, with
+$b=h_3$, $c=h_4$, $N_i=N_i(n)$ and $M_i=I_i^\perp$. We transport
+the leading ideal by the linear part before applying~\eqref{eq:M}
+or Lemma~\ref{lem:graph-comparison}. Evaluation at $q$ distinct
+projective points is surjective from degree $q-1$ and recovers
+the unordered set from degree $q$. Indeed products of linear forms
+can separate one of the points from the others, or an outside point
+from all $q$. We use nested subsets for the later layers. Bases,
+complements and representatives are chosen on charts by nonzero
+minors.
+
+We will often project a row correction $\theta:I_a\to\soc(B)_j$,
+$j>a\ge2$. For subspaces $U\subseteq W$ of $V$ determined by the
+graded quotient, the map
+\[
+ I_a\cap\Sym^a U \xrightarrow{\ \theta\ } B_j
+ \longrightarrow B_j/WB_{j-1}
+\]
+is preserved by the linear part of every equivalence. Indeed after
+linear transport each term of $D(f)$ in~\eqref{eq:M} still has a
+factor in $U$. We extend corrections by zero on chosen complements,
+always killing $VI_{a-1}$ as required by Lemma~\ref{lem:row-change}.
+
+Put
+$$
+ L=\max\{i\le e:h_i\ge i+1\},\qquad r=h_{L+1}.
+$$
+Then $L\ge2$, $0\le r\le L+1$ and $h_{i+1}\le h_i$ for $i>L$, since $h_i\le i$ implies $h_i^{\langle i\rangle}=h_i$. For $1\le i\le e$ let $\rho_i$ be the largest integer with $N_i(\rho_i)\le h_i$, and let $W_i=\{v\in V:v^i=0\text{ in }B_i\}$. For the lex realization of $H$ one has
+$$
+ W_i=\langle x_{\rho_i+1},\dots,x_n\rangle.
+$$
+Indeed the initial segment of standard words contains every degree-$i$ word on the first $\rho_i$ variables. If $\rho_i<n$, the first word involving only later variables is $x_{\rho_i+1}^i$, the last word on the first $\rho_i+1$ variables. This word is already outside the segment. A vector with a nonzero component among the first $\rho_i$ variables has a nonzero pure power there. Moreover $\rho_i$ is nonincreasing since the divisors of standard monomials are standard. We use these descriptions only in degrees where the leading ideal agrees with the lex ideal.
+
+\begin{lemma}\label{lem:higher-growth}
+Let $H=(1,h_1,\dots,h_e)$ be admissible with $e\ge3$, $n=h_1\ge3$ and $h_2\ge3$, and let $d$ be its first defect (so $H$ is not a full truncation). With $L,r$ as above and $b=h_3$, $c=h_4$, one has $\mu(H)\ge2$ in each of the following cases:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $r\ge5$;
+\item $d<L$ and either $L\ge5$, or $L=4$ and $c\ge15$, or $L=3$ and $b\ge20$;
+\item $L=4$, $b\ge10$ and $5\le c\le14$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with the lex realization and change the indicated layers.
+
+(1) Since $h_L\ge L+1$, all binary words in the first two
+variables survive through degree $L$. Keep these lex layers and
+use $r$ distinct points of the corresponding projective line from
+degree $L+1$ on, followed by nested subsets. This works because
+$I_L$ vanishes on the line. The next kernel recovers the points
+since $L+1\ge r$, and they span the line. Hence
+$\mu(H)\ge r-\dim\PGL_2=r-3\ge2$.
+
+(2) We may now take $r\le4$. Choose $w=2,3,4$ for $L\ge5$,
+$L=4$, $L=3$, respectively. The hypotheses give $N_L(w)\le h_L$,
+so all words on $U=\langle x_1,\ldots,x_w\rangle$ survive through
+degree $L$. Take a general $[F]\in\mathbb P(\Sym^L U)$ with one
+coefficient normalized, and mark $r$ distinct zeros in $\mathbb P(U^*)$.
+This gives $N_L(w)-1+r(w-2)$ parameters. For $w=2$ there are $L\ge5$
+distinct roots. Use the marked points, with remaining coordinates zero,
+for evaluation from degree $L+1$ on. Then $I_L$ vanishes there and
+$F$ represents a socle element.
+
+As $d<L$ is the first defect, $0\ne\Sym^d W_d\subseteq I_d$
+and $I_{d-1}=0$. Correct the rows of $I_d$ by $\lambda F$ for
+a fixed functional $\lambda$ nonzero on $\Sym^d W_d$.
+Since $W_d\subseteq W_L$ and $B_L/W_L B_{L-1}=\Sym^L(V/W_L)$,
+the projected correction recovers the line of $F$ there.
+Its smallest support is the image of $U$ for general $F$.
+Thus a fibre costs at most $\dim\PGL(U)$ for the form and
+$r(w-2)$ for the markings. We obtain
+\[
+ \mu(H)\ge N_L(w)-w^2=
+ \begin{cases}
+ L-3 & (w=2),\\
+ 6 & (w=3),\\
+ 4 & (w=4).
+ \end{cases}
+\]
+
+(3) Since $b\ge10$, $M_3$ contains all ternary cubics on the
+first three dual variables. Fix $r\le4$ distinct collinear points
+in their projective plane. Take for $M_4$ a general $c$-plane of
+ternary quartics containing their independent fourth powers,
+and evaluate there from degree five on. This is closed under
+contraction. As $c>r$, a general additional quartic has full
+ternary support, so equivalences induce projectivities of this
+plane. The Grassmannian count gives
+\[
+ \mu(H)\ge(c-r)(15-c)-8\ge(c-4)(15-c)-8\ge2
+\]
+by concavity and the endpoints $c=5,14$.
+\end{proof}
+
+\begin{lemma}\label{lem:ternary-cubic}
+The projective ternary cubic forms under $\PGL_3$ have modality one: the smooth forms have orbit dimension $8$ and the singular forms have finitely many orbits. The projective stabilizer of a smooth cubic is finite. The affine ternary cubics under $\GL_3$, with the zero cubic included as a separate point, also have modality one.
+\end{lemma}
+
+\begin{proof}
+For a smooth cubic $f$ the partials have no common projective
+zero, hence form a regular sequence in $\C[x,y,z]$. Their Koszul
+syzygies generate and have quadratic coefficients. Thus a projective
+infinitesimal stabilizer $(AX)\cdot\nabla f=\lambda f$ satisfies
+$((A-\lambda I/3)X)\cdot\nabla f=0$ by Euler's identity, forcing
+$A$ scalar. The projective stabilizer is finite. The smooth open
+subset of $\mathbb P^9$ contributes $9-8=1$.
+
+A cubic singular at $(0:0:1)$ has form $zq_2(x,y)+f_3(x,y)$.
+For $q_2=0$ there are just the three binary root patterns.
+Otherwise take $q_2=xy$ or $x^2$. Translating $z$ by a linear form
+reduces $f_3$ modulo multiples of $q_2$ to $ax^3+by^3$ or
+$axy^2+by^3$, respectively. In the second case with $b\ne0$
+a shear in $y$ kills $a$ modulo $x^2$. Diagonal scalings normalize
+all remaining nonzero coefficients. This gives finitely many
+singular orbits. Affine nonzero orbits gain one dimension by
+scalar multiplication, and zero adds a single orbit.
+\end{proof}
+
+\begin{lemma}\label{lem:higher-defect}
+Let $H=(1,h_1,\dots,h_e)$ be admissible with $e\ge3$, $n\ge3$, $h_2\ge3$, and let $d$ be its first defect. Suppose $d\ge3$ and $L\le d$. Put $u=h_d$ and $v=h_{d+1}$. Then $\mu(H)\ge2$ unless one of the following holds:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $n=d=3$ and either $(u,v)=(1,0)$, $H=(1,3,6,1)$, or $(u,v)=(9,0)$, $H=(1,3,6,9)$; in both cases $\mu(H)=1$;
+\item $n=d=3$, $u=v=1$ and $H=(1,3,6,1^{[s]})$ with $s\ge2$; in this case $\mu(H)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:higher-growth}(1) we may take $r\le4$,
+hence $0\le v\le\min(u,4)$ since $L\le d$.
+Write $D=N_d(n)$ and choose $v$ moving points in $\mathbb P(V^*)$
+with no three collinear. From degree $d+1$ on use evaluation at
+these points and then nested subsets. The kernels recover the
+points and their endpoints up to finite labelling since $d+1\ge v$.
+We use
+\[
+ D-n^2\ge N_3(n)-n^2=\binom n3,
+\]
+so $D-n^2\ge4$ except at $n=d=3$, where it is one.
+
+\emph{A strict drop.}
+For $u>v$ choose $I_d$ as any $(D-u)$-plane of forms
+vanishing at the $v$ points. The $v$ evaluations are independent
+since $d\ge v-1$. The marked points and this Grassmannian give
+\[
+ \mu(H)\ge v(n-1)+(u-v)(D-u)-(n^2-1)
+ \ge D-n^2+v(n-2).
+\]
+Indeed $(u-v)(D-u)\ge D-v-1$, and linear transport of the graded
+data costs at most $\dim\PGL_n$. Only $n=d=3$, $v=0$ needs
+further inspection. Here the first bound is $u(10-u)-8$, at
+least two for $2\le u\le8$. At $u=1,9$ respectively the sole
+datum is a dual cubic line $M_3$ or a cubic relation line $I_3$.
+Lemma~\ref{lem:ternary-cubic} gives modality one.
+
+\emph{Equal ranks.}
+For $u=v>0$ let $I_d$ be the entire vanishing space. At each
+$p_i$ a quadric separates it from the other points. Indeed at most
+three others can be covered by two hyperplanes avoiding $p_i$,
+using noncollinearity and $n\ge3$. Multiply this quadric by a
+form of degree $d-3$ nonzero at $p_i$ and by any linear form
+vanishing there. The resulting differentials span the transverse
+cotangent space.
+
+Correct all $D-v$ rows to all $v$ endpoints. Since $I_{d-1}=0$,
+Lemma~\ref{lem:graph-comparison} allows every such map and bounds
+the ambiguity for a fixed linear part by $v(n-1)$. Thus
+\[
+ \mu(H)\ge v(n-1)+v(D-v)-n^2-v(n-1)=v(D-v)-n^2.
+\]
+For $2\le v\le4$ this is at least $2(D-2)-n^2\ge7$.
+For $v=1$ it is at least three unless $n=d=3$, which gives
+(F12) and is finite by Lemma~\ref{lem:f12-finite}.
+\end{proof}
+
+\begin{lemma}\label{lem:higher-cubic}
+Let $H=(1,h_1,\dots,h_e)$ be admissible with $e\ge3$, $n\ge3$, $h_2\ge3$. Suppose that its first defect is $d=3$, that $L=4$, and that $4\le b\le9$, $5\le c\le12$. Then $\mu(H)\ge2$.
+\end{lemma}
+
+\begin{proof}
+We may assume $r=h_5\le4$ by Lemma~\ref{lem:higher-growth}(1).
+It suffices to take $n=3$. The sequence $(1,3,6,b,c,h_5,\ldots)$
+is admissible by Macaulay growth. For $n>3$ apply
+Lemma~\ref{lem:enlargement} with $w=d=3$, retaining all linear
+and quadratic words involving a new variable. Write $P_i=\C[x,y]_i$
+and use $r$ moving points on the line $z=0$ from degree five,
+then nested subsets. Degree five recovers the points when $r>0$.
+
+In both constructions below $\C z$ is intrinsic, so linear
+transport costs at most seven dimensions. For fixed points let
+$p$ count the parameters of $(I_3,I_4)$. Correct a subspace
+$W\subset I_3$ into the kernel of evaluation $B_4\to\C^r$,
+extending by zero on a complement. This kernel lies in the socle
+and has dimension $c-r$. Since $I_2=0$, all corrections are allowed.
+For a fixed linear transport the target leading ideal is determined.
+If $D'$ bounds the ambiguity on $W$ from~\eqref{eq:M}, then
+Lemma~\ref{lem:counting} gives
+\[
+ \mu(H)\ge r+p+(c-r)\dim W-7-D'.
+\]
+
+\emph{Case $c=5$, $4\le b\le8$.}
+Take $I_4=zS_3$, so $B_4=P_4$ and $\C z$ is the set of linear
+forms with fourth power zero. Set $W=I_3=zK$ for a $(10-b)$-plane
+$K\subset S_2$ containing a quadric nonzero at all $r$ points.
+Thus $VI_3\subset I_4$ and $p=(10-b)(b-4)$. Modulo $I_4$,
+$D(zq)=D(z)q$ for $q\in K$. As differences of corrections vanish
+at the points, so must $D(z)|_{z=0}$. Hence $D'=\max(0,3-r)$
+suffices. The bound
+\[
+ (10-b)(b+1-r)+r-7-\max(0,3-r)
+\]
+is nonincreasing in $r$ and concave in $b$. At $r=4$ the two
+endpoint values are $3,7$.
+
+\emph{Case $c\ge6$ or $(b,c)=(9,5)$.}
+Take $I_3$ lex, so $W_3=\C z$, and put
+$M=\dim S_4/VI_3=b^{\langle3\rangle}$, $W=I_3\cap z^2V$.
+Choose the dual quartic space as a $c$-plane in $(S_4/VI_3)^*$
+containing the $r$ evaluations, giving $p=(c-r)(M-c)$. Bound
+$D'$ before taking this last quotient. The table gives the data
+and the minimum of $(c-r)(M-c+\dim W)+r-7-D'$ for $6\le c\le M$,
+$0\le r\le4$.
+\[
+\begin{array}{c|c|c|c|c}
+b & M & W & D' & \text{minimum}\\ \hline
+5 & 6 & z^2V & 1 & 2\\
+6 & 7 & z^2V & 2 & 3\\
+7 & 9 & z^2V & 3 & 6\\
+8 & 10 & \langle z^2y,z^3\rangle & 4 & 5\\
+9 & 12 & \langle z^3\rangle & 3 & 2
+\end{array}
+\]
+For $5\le b\le7$ the maximal quartic layer is $P_4$ plus the
+first $M-5$ monomials of $zP_3$. On $z^2q$, $q\in V$, only
+$2zqD(z)|_{z=0}$ contributes, giving $D'=1,2,3$.
+For $b=8$ the maximal quartic quotient is
+$P_4\oplus zP_3\oplus\C z^2x^2$. Put $D(z)|_{z=0}=a x^2+u xy+v y^2$
+and $w=[x^2]D(y)$. Modulo $VI_3$ we have
+\[
+\begin{aligned}
+ D(z^2y)&=2zy(a x^2+u xy+v y^2)+w z^2x^2,\\
+ D(z^3)&=3a z^2x^2.
+\end{aligned}
+\]
+The first output recovers the four independent coefficients and
+determines the second, giving $D'=4$. At $b=9$ only
+$3z^2D(z)|_{z=0}$ survives, so $D'=3$. The standard monomials
+give $M,W$. Concavity in $c$ and linearity in $r$ reduce each
+minimum to the four corners. For $(b,c)=(9,5)$ the bound
+is $2$ at its minimum $r=4$.
+\end{proof}
+
+\begin{lemma}\label{lem:higher-quadric}
+Let $H=(1,h_1,\dots,h_e)$ be admissible with $e\ge3$, $n\ge4$ and $3\le h_2<N_2(n)$. Then $\mu(H)=1$ for $H=(1,4,9,16)$, and $\mu(H)\ge2$ for every other such $H$.
+\end{lemma}
+
+\begin{proof}
+Here $d=2$. Write $m=h_2$, $N=N_2(n)$, $b=h_3$ and $c=h_4$.
+Lemma~\ref{lem:higher-growth} leaves $L\le4$. If $L=4$ we may
+take $b\le9$ and $5\le c\le9^{\langle3\rangle}=12$.
+For $L\le3$ we have $c\le4$ and need only treat $b\le19$.
+
+\emph{Single cubic output, $b=1$.} For $3\le m\le N-2$, fix a point, require $M_2$ to contain its square, and use the point for evaluation from degree three on. Varying the remainder of $M_2$ gives a parameter space of dimension $(m-1)(N-m)$; subtracting the $n^2-n$ parameters of the projective stabilizer of the point gives
+$$
+ (m-1)(N-m)-(n^2-n)\ge 2(N-3)-(n^2-n)=2n-6\ge2.
+$$
+The cubic layer recovers the point. For $m=N-1$ and $e=3$, fix a nonsingular quadratic relation $Q$. The one-dimensional dual cubic layer is a point of the projective space of cubics annihilating $VQ$, of dimension $N_3(n)-n-1$ because multiplication by $Q$ is injective. The projective stabilizer of $Q$ has dimension $n(n-1)/2$, so the lower bound is $N_3(n)-n-1-n(n-1)/2\ge9$ for $n\ge4$.
+
+For $m=N-1$ and $e\ge4$ evaluate from degree three at the
+point dual to $x$, with kernel $E$. Set $I_2=\langle xz\rangle$
+for $0\ne z\in E$. Correct $I_3$ into $B_e$ arbitrarily on
+$\Sym^3 E$, which meets $VI_2$ trivially. Since $EB_{e-1}=0$,
+projection recovers this cubic functional up to a linear map
+of $E$ preserving $\langle z\rangle$ (the unique factor line
+in $E$), including overall scaling. For $w=n-1\ge3$ this gives
+\[
+ \mu(H)\ge N_3(w)-[w^2-(w-1)]\ge3.
+\]
+
+\emph{At most five quadratic outputs, $3\le m\le5$.}
+The same ranks after degree one are admissible in three variables.
+Theorem~\ref{thm:ternary-core} and Lemma~\ref{lem:enlargement}
+with $d=2$ transfer the lower bound two except for the following
+cases ($b=1$ is settled). We work in four variables, adjoining
+annihilating generators afterwards if needed.
+
+For $m=3,b=2$, fix two coordinate points, vary $M_2$ among the three-planes containing the two squares, and use both points from degree three followed by nested subsets. On a nonempty open the differentials of $I_2$ span the transverse cotangent space at both points; for instance a third coordinate square gives such a point. The parameter space of $M_2$ has dimension $7$, and each of the two double-zero subspaces $J_i$ in $I_2$ has dimension $7-3=4$. Correcting the rows simultaneously into the two endpoint selectors and applying Lemma~\ref{lem:selector-comparison} gives at least
+$$
+ 7+2\cdot4-(16-6)=5
+$$
+parameters.
+
+For $(m,b)=(4,5)$ ending in degree three impose $z^2=zy=0$
+in $x,y,z$. For $(m,b)=(5,7)$ ending there or with one further
+layer $c=9$, impose only $z^2=0$. In both cases add an annihilating
+generator $w$. Counting binary words and those involving $z$
+once gives the stated ranks. We have $W_2=W_e=\langle z,w\rangle$.
+Correct $\Sym^2 W_2$ arbitrarily into the binary words of degree
+$e$. Projection recovers this map up to $\GL(W_2)$ and
+$\GL(V/W_2)$, giving $\mu(H)\ge3(e+1)-8\ge4$.
+
+\emph{At least six quadratic outputs and at most nine cubics,
+$6\le m<N$, $2\le b\le9$.}
+Start with $(1,3,6,b,c,\dots)$, admissible since
+$6^{\langle2\rangle}=10$. Its first defect is three.
+Lemmas~\ref{lem:higher-defect} and~\ref{lem:higher-cubic}
+settle $L\le3$ and $L=4$, respectively, except $b=9$, $e=3$.
+Apply Lemma~\ref{lem:enlargement} with $d=3$, retaining all new
+generators and any $m-6$ quadrics involving them.
+
+For the exception fix a smooth ternary cubic $F$ and put
+$Z=\langle x_4,\ldots,x_n\rangle$. Keep the six ternary quadrics
+and $m-6$ monomials involving $Z$, omitting $x_4^2$ since $m<N$.
+Take $I_3=ZS_2+\C F\supset VI_2$. Then $\dim B_3=9$ and
+$Z=\{v:vB_2=0\}$, since a nonzero ternary linear form times
+the ternary quadrics spans six dimensions before reduction by $F$.
+On $K=I_2\cap\Sym^2 Z\ni x_4^2$ use a fixed nonzero functional
+times a normalized representative of a variable line in $B_3$.
+Projection recovers this line up to the projective stabilizer
+of $[F]$ on $V/Z$, finite by Lemma~\ref{lem:ternary-cubic}.
+Hence $\mu(H)\ge8$.
+
+\emph{Ten to nineteen cubic outputs.}
+Here $c\le4$ and $m\ge6$. For $m\ge10$, use the admissible
+model $(1,4,10,b,c,\ldots)$ with $L=d=3$.
+Lemma~\ref{lem:higher-defect} applies and we enlarge as above
+with $m-10$ extra quadrics. For $6\le m\le9$ work in four
+variables and use Lemma~\ref{lem:enlargement} with $d=2$ to
+transfer lower bounds. Put $k=m-6$, let $T_0=\langle x_1,x_2,x_3\rangle$, and set
+$$
+ V=T_0\oplus\mathbb C z,\qquad I_2=zK,\qquad K=\mathbb C z\oplus\langle x_{k+1},\dots,x_3\rangle.
+$$
+The maximal cubic quotient for these quadrics is
+$$
+ S_3/VI_2=\Sym^3T_0\oplus z\,\Sym^2\langle x_1,\dots,x_k\rangle,\qquad B_{\max}=10+\binom{k+1}{2}.
+$$
+These dimensions $10,11,13,16$ are also the Macaulay bounds. Use $c$ moving points in the projective plane $z=0$ from degree four, then nested subsets. The quadratic kernel preserves the line of $z$ (the common factor, or the square root when $k=3$) and $K$; hence the projective linear cost is at most $12-k(3-k)$.
+
+For $k=2,3$ and $10\le b<B_{\max}$ vary the cubic quotient retaining the $c$ evaluations. This gives
+$$
+ (b-c)(B_{\max}-b)+2c-[12-k(3-k)]\ge2,
+$$
+since the left-hand side is concave in $b$ and its values at the endpoints are at least $2$. For $k=1$, $b=10$ use the ternary cubic quotient, killing the $z$-term.
+
+For $b=B_{\max}$ and also for this last case $k=1$, $b=10$, the projection of the cubic quotient onto $\Sym^3(V/\langle z\rangle)$ is intrinsic. Correct the row $z^2$ to a ternary cubic vanishing at the $c$ points, extending by zero on a complement. Choose a chart in this projective linear system and normalize one coefficient to one. The $c$ evaluations are independent in degree three since $c\le4$. The projected derivative on that row vanishes. The data recovered are the cubic up to scale and the points in the same plane, under projectivities preserving $K/\langle z\rangle$. This gives
+$$
+ (10-c)-1+2c-[8-k(3-k)]=1+c+k(3-k).
+$$
+Only $c=0$ with $k=0$ or $k=3$ remains. For $k=0$ allow corrections on all of $zV$ into all ternary cubics: there are $40$ parameters, at most six derivative directions (the pure ternary part of $D(z)$) and at most thirteen linear parameters, which is sufficient.
+
+\emph{The case $(1,4,9,16)$.}
+Here $k=3$, $b=16$ and $c=0$. The multiples of the sole quadratic
+relation $Q$ fill the cubic kernel. Apply the reduction of
+Subsection~\ref{subsec:ternary-nodrop} in four variables.
+The residual cubic has at most three variables, giving at most
+one parameter by Lemma~\ref{lem:ternary-cubic}. For $Q=z^2$
+the projection there recovers a ternary cubic up to linear
+change and scale, so smooth cubics attain the bound.
+
+For $(1,n,9,16)$ with $n>4$ start instead with $z^2=0$ in four
+variables and adjoin an annihilating generator $w$. In this
+five-variable quotient $W_2=W_3=\langle z,w\rangle$.
+Correct $\Sym^2 W_2$ arbitrarily into the ternary cubics.
+Projection gives $\mu\ge3\cdot10-4-9=17$, which persists under
+further enlargement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher}]
+For $d=2$ the hypotheses force $n\ge4$, so use
+Lemma~\ref{lem:higher-quadric}. For $d\ge3$ and $L\le d$ use
+Lemma~\ref{lem:higher-defect}. If $L>d\ge3$, then
+Lemma~\ref{lem:higher-growth} leaves only $d=3$, $L=4$ and
+$b\le9$. Now $5\le c\le b^{\langle3\rangle}$ forces $b\ge4$
+and $c\le12$, so Lemma~\ref{lem:higher-cubic} finishes.
+\end{proof}

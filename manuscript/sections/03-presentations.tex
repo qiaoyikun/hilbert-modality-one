@@ -1,0 +1,347 @@
+\section{Filtered presentations and admissible row changes}\label{sec:presentations}
+
+We use the presentation space of Theorem~\ref{thm:modality} to
+vary higher terms in relations while fixing the associated graded
+algebra. The main points are to preserve the actual powers and to
+control substitutions between the resulting ideals.
+
+\subsection{The presentation model}
+
+Here $V=T_+/T_+^2=\C^n$ identifies with $\fm/\fm^2$ in every quotient
+under consideration. We identify $S_i=T_+^i/T_+^{i+1}=\Sym^iV$ with
+the degree-$i$ forms in $T$. They are evaluated at points of $V^*$.
+For an ideal $J\subseteq T_+^2$ define its leading ideal by
+\[
+ \operatorname{in}(J)=\bigoplus_{i=0}^e I_i(J),\qquad
+ I_i(J)=\big((J\cap T_+^i)+T_+^{i+1}\big)/T_+^{i+1}\subset S_i .
+\]
+A lift from $S_i$ is determined modulo $T_+^{i+1}$, and a homogeneous
+lift from $S_i/I_i$ modulo $I_i$.
+
+\begin{proposition}[Filtered presentations]\label{prop:presentation}
+Let $H$ be admissible with $e\ge1$.
+\begin{enumerate}[label=(\roman*)]
+\item Every algebra of type $H$ is $T/J$ for some $J\in Y_H$, and
+$\gr_\fm(T/J)=T/\operatorname{in}(J)$. Thus $I_1(J)=0$ and
+$\dim S_i/I_i(J)=h_i$.
+\item Every homogeneous ideal $I$ with $I_1=0$ and
+$\dim S_i/I_i=h_i$ belongs to $Y_H$ and is its own leading ideal.
+Every ideal $J\subseteq T_+^2$ with leading ideal $I$ also belongs
+to $Y_H$. Its quotient has dimension $1+D$, with the image filtration
+equal to the $\fm$-adic filtration. Any homogeneous basis of $T/I$
+lifts to a basis of $T/J$.
+\item $T/J\cong T/J'$ precisely when $\sigma(J)=J'$ for a substitution
+$\sigma\in\Aut(T)$. If $L$ is its linear part, then
+$I_i(J')=\Sym^i(L)I_i(J)$.
+\item The spaces $M_i=I_i^\perp\subset S_i^*$ of (ii) are characterized
+by $M_0=S_0^*$, $M_1=V^*$, $\dim M_i=h_i$ and
+$\iota_v M_{i+1}\subseteq M_i$ for $v\in V$, $1\le i<e$, where
+$\iota_v$ is dual to multiplication by $v$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Existence and the isomorphism test follow from the incidence construction
+in Theorem~\ref{thm:modality}. Since $T_+$ maps onto $\fm$,
+\[
+ \fm^i/\fm^{i+1}=(T_+^i+J)/(T_+^{i+1}+J)\cong S_i/I_i(J).
+\]
+These identifications respect products, giving the graded quotient.
+Summing the dimensions and lifting bases successively from the last
+layer proves (i) and (ii). On $S_i$ a substitution induces $\Sym^i(L)$,
+giving (iii). Finally the contraction conditions are dual to
+$vI_i\subset I_{i+1}$, exactly the ideal conditions, proving (iv).
+\end{proof}
+
+For $\mathcal F\subset S_i$ its smallest supporting subspace
+$U\subset V$ is the span of all contractions down to degree one.
+Indeed $p\in V^*$ annihilates this span precisely when the directional
+derivative along $p$ kills every form in $\mathcal F$. In coordinates
+adapted to $U$, this says that only the variables in $U$ occur.
+Equivalences therefore restrict to the smallest supports, and extending
+the ambient space gives no new equivalences.
+
+\subsection{Changing one row at a common output degree}
+
+\begin{lemma}[Row change]\label{lem:row-change}
+Let $B=T/I$ be graded of type $H$. For $2\le a\le e$ take a
+linear map
+\[
+ \theta:I_a\longrightarrow\bigoplus_{j>a}\soc(B)_j,\qquad
+ \theta(VI_{a-1})=0 .
+\]
+Choose homogeneous lifts of its components using complements to
+$I_j$ in $S_j$, and denote their sum by $\tilde\theta$. Set
+\[
+ J_\theta=\bigoplus_{i\ne a} I_i\ \oplus\
+     \{f-\tilde\theta(f):f\in I_a\}.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item This is an ideal in $Y_H$ with leading ideal $I$. Thus the
+basis and actual power dimensions are as in
+Proposition~\ref{prop:presentation}(ii).
+\item $J_\theta$ is independent of the complements and lifts.
+\item Suppose $\theta,\theta'$ both take values in one degree $b>a$
+and $\sigma\in\Aut(T)$ with identity linear part carries $J_\theta$
+to $J_{\theta'}$. Put $c=b-a$ and use a superscript $(m)$ for the
+component raising degree by $m$. Then $D=-(\log\sigma)^{(c)}$ is
+a derivation determined by $V\to S_{c+1}$, and
+\begin{equation}\label{eq:M}
+ \theta'(f)-\theta(f)\equiv D(f)\pmod{I_b}\qquad(f\in I_a).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The displayed sum is direct by projection to degree $a$. It is
+stable under $V$. Indeed $VI_{a-1}$ is unchanged since $\theta$
+kills it, and multiplying a lifted tail by $V$ gives elements of
+$I$ in degrees above $a$ by the socle condition. The remaining
+inclusions follow from $VI_i\subset I_{i+1}$. The leading ideal
+contains $I$ and has the same dimension, proving (i). Different
+lifts differ in the unchanged summands, giving (ii).
+
+For (iii) put $R=\sigma-\id$, which raises degree. We claim that
+\begin{equation}\label{eq:preservation}
+ R^{(m)}(I_i)\subset I_{i+m}\qquad(0<m<c).
+\end{equation}
+For $i\le a$, apply $\sigma$ to the row starting at $f\in I_i$,
+subtracting the lifted tail when $i=a$. In degrees below $b$
+the result has every component in $I$, and the tail contributes
+nothing there. This suffices since $i+m<b$. For $i>a$ the result
+has zero component in degree $a$, hence belongs entirely to the
+unchanged summands of $J_{\theta'}$. Finally
+$\sigma(f-\tilde\theta(f))$ for $f\in I_a$ still has component
+$f$ in degree $a$. Reading its component in degree $b$ gives
+\begin{equation}\label{eq:raw-comparison}
+ R^{(c)}(f)\equiv\theta(f)-\theta'(f)\pmod{I_b}.
+\end{equation}
+
+The finite polynomial $\sum_{u\ge0}\binom{t}{u}R^u$ is multiplicative
+at every nonnegative integer $t$, hence identically. Differentiating
+at zero gives the derivation $\log\sigma=\sum_{u\ge1}(-1)^{u+1}R^u/u$.
+Each homogeneous component is a derivation. For $u\ge2$, every
+summand of $(R^u)^{(c)}$ is a composition of terms of strictly
+smaller positive increases. It sends $I_a$ into $I_b$ by
+\eqref{eq:preservation}. Now \eqref{eq:raw-comparison} gives
+\eqref{eq:M} with the indicated minus sign.
+\end{proof}
+
+After fixing the linear transport, \eqref{eq:M} bounds the ambiguity
+of the parameters by the image of $D\mapsto D|_{I_a}\bmod I_b$.
+This necessary condition gives lower bounds on modality. Upper bounds
+will use actual changes of generators or
+Lemma~\ref{lem:differential-test}(ii).
+
+\subsection{Selectors at different endpoints}
+
+For tails in different degrees we compare the substitutions on
+individual rays. The forms $w_i$ below select the coordinates that
+survive at the prescribed endpoints.
+
+\begin{lemma}[Comparison at different endpoints]\label{lem:selector-comparison}
+Let $I$ be a homogeneous ideal with $I_1=0$ and $\dim(S_i/I_i)=h_i$, let $a\ge2$, and let $p_1,\dots,p_q\in V^*\setminus\{0\}$ be points in distinct rays. Let integers $a+1\le\ell_i\le e$ and forms $w_i\in S_{\ell_i}$ satisfy
+\begin{enumerate}[label=(\alph*)]
+\item for each $i$, $f(p_i)=0$ for all $f\in I_j$ with $a\le j\le\ell_i$;
+\item $w_i(p_i)=1$ and $w_j(p_i)=0$ for all $j\ne i$ with $\ell_j\le\ell_i$;
+\item the differentials $\dd f(p_i)$, $f\in I_a$, span the cotangent space of $\mathbb P(V^*)$ at $[p_i]$; equivalently their images in $(V^*/\C p_i)^*$ span that space.
+\item the class of $w_i$ in $B_{\ell_i}=S_{\ell_i}/I_{\ell_i}$ lies in $\soc(B)$ for each $i$.
+\end{enumerate}
+For $\theta_i,\theta'_i:I_a\to\C$ killing $VI_{a-1}$ use
+$\tilde\theta(f)=\sum_i\theta_i(f)w_i$ and likewise for
+$\theta'$ in Lemma~\ref{lem:row-change}. Conditions (a),(b) give
+independence modulo $I_j$ of selectors with $\ell_i=j$ by evaluation.
+\begin{enumerate}[label=(\roman*)]
+\item For every $f\in I_a$ the spanning relation $h=f-\tilde\theta(f)\in J_\theta$ satisfies
+\begin{equation}\label{eq:endpoint}
+ h(tp_i)=-\theta_i(f)\,t^{\ell_i}\pmod{t^{\ell_i+1}}.
+\end{equation}
+\item If $\sigma\in\Aut(T)$ has identity linear part and $\sigma(J_\theta)=J_{\theta'}$, then
+\[
+ \theta_i'=\theta_i\quad\text{on}\quad J_i=\{f\in I_a:\dd f(p_i)=0\}\qquad(1\le i\le q).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (i) follows by homogeneity and (a),(b). For (ii) fix $i$
+and abbreviate $p=p_i$, $\ell=\ell_i$. For every $g\in I_a$ the
+difference
+\[
+ \Delta_g=\sigma(g-\tilde\theta(g))-(g-\tilde\theta'(g))
+\]
+belongs to $J_{\theta'}$ and has order greater than $a$. Hence it
+lies in $\bigoplus_{j>a}I_j$ by the direct sum in
+Lemma~\ref{lem:row-change}. By (a),
+\begin{equation}\label{eq:vanishing-claim}
+ \Delta_g(tp)=O(t^{\ell+1}).
+\end{equation}
+
+On the ray $tp$ the substituted variables have the form
+$t\rho(t)(p+W(t))$ modulo $t^{e+1}$, with $\rho(0)=1$, $W(0)=0$
+and $W$ in a fixed complement of $\C p$. We claim
+$W=O(t^{\ell-a})$. Otherwise write $W=t^\nu w+O(t^{\nu+1})$
+with $0<\nu<\ell-a$ and $w\ne0$. By (c) take $g$ with
+$\dd g(p)w\ne0$. The substituted $g$ has first term
+$t^{a+\nu}\dd g(p)w$. Each selector of degree $\ell_j<\ell$
+vanishes at $p$, so after substitution it has order at least
+$\ell_j+\nu>a+\nu$. All remaining terms have order at least
+$\ell$ by (i) and their degrees, contradicting
+\eqref{eq:vanishing-claim}.
+
+For $f\in J_i$ the substituted $f$ now has order at least
+$a+2(\ell-a)>\ell$ by Taylor expansion. All selectors except $w_i$
+also have order above $\ell$, by (b) and $\ell_j>a$. The $i$th
+selector has leading term $t^\ell$. Thus \eqref{eq:vanishing-claim}
+at degree $\ell$ gives $\theta'_i(f)=\theta_i(f)$.
+\end{proof}
+
+For nested evaluation sets take a selector vanishing at the other
+points retained in its degree. If its own point disappears next, each
+linear multiple vanishes on the next set, as required by (d). For
+$q$ rays, selectors exist in each degree at least $q-1$ by multiplying
+linear forms separating the chosen point from the others, then
+padding and normalizing. One still checks (c) and the action of any
+nontrivial linear part.
+
+\begin{lemma}[Graph comparison]\label{lem:graph-comparison}
+Suppose the homogeneous kernels $I_j$ for $a<j\le e$ are defined
+by surjective evaluation at nested finite sets of projective points.
+Label the first set by $[p_i]$, let $\ell_i$ be the last degree of
+$[p_i]$ and choose selectors $w_i$ as above. For any
+$\theta_i\in(I_a/VI_{a-1})^*$ the rows
+\[
+ g-\sum_i\theta_i(g)w_i,\qquad g\in I_a,
+\]
+together with the unchanged rows give the same leading ideal.
+Write $\partial_i g=\dd g(p_i)$. If $\partial_i I_a$ has
+dimension $n-1$, then for a fixed source the possible values of
+$\theta'_i$ under identity-tangent changes lie in an affine space
+of dimension at most
+\[
+ n-1-\dim \partial_i(VI_{a-1}).
+\]
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:row-change}. Every $g\in I_a$ vanishes at $p_i$
+since $Vg\subset I_{a+1}$. The rank assumption gives the spanning
+condition at this ray. The proof of Lemma~\ref{lem:selector-comparison}(ii)
+at $p_i$ therefore shows that $\theta'_i-\theta_i$ kills
+$\ker\partial_i$ in $I_a$. It also kills $VI_{a-1}$, giving the bound.
+\end{proof}
+
+Fix the linear part $L$, which determines the target leading ideal.
+In each application we recover the target labelling up to finitely
+many choices. For each choice, two substitutions $\sigma_1,\sigma_2$
+from the same source give targets related by $\sigma_2\sigma_1^{-1}$,
+whose linear part is the identity. The bound therefore applies.
+If $[p]\mapsto[p\circ L^{-1}]$ carries the marked sets to the target
+sets in every degree, the identity
+$(\Sym^j(L)w)(p\circ L^{-1})=w(p)$ for $w\in S_j$ identifies the
+corresponding selector lines modulo the kernels.
+
+\subsection{Adjoining tangent generators}
+
+Let $e\ge d\ge2$ and split $V=V_w\oplus Z$ into the first $w<n$
+variables and the remaining ones. Write $T_w\subset T$ for the
+truncation on $V_w$, with maximal ideal $T_{w,+}$.
+
+\begin{lemma}[Enlargement]\label{lem:enlargement}
+For $a=1,2$ let $J^a\subset T_{w,+}^d$ be an ideal and let $\mathcal M_a$ be a set of monomials in the $n$ variables such that
+\begin{enumerate}[label=(\alph*)]
+\item every $m\in\mathcal M_a$ involves a variable outside $V_w$ and has degree $<d$;
+\item $\mathcal M_a$ contains every variable outside $V_w$;
+\item if $m\in\mathcal M_a$ and $m'$ is a divisor of $m$ that involves a variable outside $V_w$, then $m'\in\mathcal M_a$.
+\end{enumerate}
+Put
+\[
+ I_a=J^aT+\bigl\langle m:\ m\ \text{a monomial involving a variable outside }V_w,\ m\notin\mathcal M_a\bigr\rangle\subset T,
+\]
+and put $A_a=T/I_a$.
+Then the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item $I_a\subseteq T_+^2$. As a filtered vector space, $T/I_a$ is the direct sum of $T_w/J^a$ (with the $T_{w,+}$-adic filtration) and the span of $\mathcal M_a$; in particular the subalgebra of $A_a$ generated by $V_w$ is isomorphic to $T_w/J^a$, and
+\[
+ h_i(A_a)=h_i(T_w/J^a)+|\{m\in\mathcal M_a:\deg m=i\}|\qquad(i\ge0),
+\]
+where $h_i$ denotes the Hilbert function with respect to ordinary powers of the maximal ideal.
+\item If $T/I_1\cong T/I_2$ as unmarked $\C$-algebras, with the same $w,n,d,e$, then $T_w/J^1\cong T_w/J^2$.
+\end{enumerate}
+In particular, for $d=2$ and $\mathcal M_a=\{z_1,\dots,z_{n-w}\}$ the construction adjoins $n-w$ annihilating tangent generators: the quotient is $T_w/J^a\oplus\C z_1\oplus\cdots\oplus\C z_{n-w}$, with all products of an added generator with $\fm_{T_w}$ equal to zero.
+\end{lemma}
+
+\begin{proof}
+By (c) the span $K_a$ of the discarded monomials is an ideal.
+Every product of $J^a$ with a monomial involving $Z$ lies in $K_a$
+by (a), since its order is at least $d$. Thus as vector spaces
+\[
+ T=T_w\oplus\langle\mathcal M_a\rangle\oplus K_a,\qquad
+ I_a=J^a\oplus K_a .
+\]
+This splitting respects total degree before quotienting, so the
+quotient filtration is the asserted direct sum. Condition (b)
+preserves degree one. This proves (i).
+
+Given an isomorphism $\psi:A_1\to A_2$, project $A_2$ onto $T_w/J^2$
+by setting $Z$ to zero. The composite has surjective linear part
+$[A\ B]:V_w\oplus Z\to V_w$. For any $L:V_w\to Z$, the substitution
+$v\mapsto v+Lv$ gives a map $T_w/J^1\to A_1$, since the new terms
+in relations of order at least $d$ lie in $K_1$. Precomposing gives
+a map $T_w/J^1\to T_w/J^2$ with linear part $A+BL$.
+
+Put $U=\im B$ and $K=A^{-1}(U)$. Since $A$ induces an isomorphism
+$V_w/K\to V_w/U$, we have $\dim K=\dim U$. Choose an isomorphism
+$F:K\to U$, lift $F-A|_K$ through $B$ to define $L|_K$, and set
+$L=0$ on a complement. Then $A+BL$ is invertible. The resulting
+algebra map is surjective because the graded algebras are generated
+in degree one and the filtrations are finite. Applying the same
+argument to $\psi^{-1}$ gives a surjection in the other direction.
+Equal dimensions prove (ii).
+\end{proof}
+
+For fixed retained monomials, this construction is algebraic in
+$J^a$ by the direct sum above. Part (ii) thus preserves finite inverse
+images of isomorphism classes. We will use $d=2$ to add annihilating
+generators and $d=3$ to allow any $h_2$ between $N_2(w)$ and $N_2(n)$.
+
+\subsection{One-dimensional tails}
+
+\begin{lemma}\label{lem:scalar-chain}
+Suppose $h_d=\cdots=h_e=1$ with $2\le d\le e$.
+For any $x\in\fm$ with $x^d\notin\fm^{d+1}$,
+\[
+ \fm^i=(x^i)=\langle x^i,\ldots,x^e\rangle\qquad(d\le i\le e).
+\]
+If $e>d$, multiplication in degree $d$ is a pure power $\ell^d$
+in the basis $x^d$, with $\ell(\bar x)=1$.
+Whenever this pure power condition holds, including at $e=d$, one
+can lift $\ker\ell$ to a space $E\subset\fm$ with $x^{d-1}E=0$.
+For $d=3$ these lifts satisfy $xE^2+E^3\subseteq\C x^e$.
+\end{lemma}
+
+\begin{proof}
+Such an $x$ exists by polarization. Nakayama gives $\fm^d=(x^d)$.
+If $J\subset I$ are ideals with $J^i=I^i$ for $i>0$, then
+\[
+ I^{i+1}=J^i I\subseteq J I^i=J^{i+1}\subseteq I^{i+1}.
+\]
+Apply this to $(x)\subseteq\fm$ and lift the successive bases.
+In particular $x$ kills exactly $\C x^e$ on $\fm^d$.
+
+If $e>d$, multiplication by $v\in V$ sends the class of $x^d$
+to $\ell(v)x^{d+1}$ in the next layer. Writing $P$ for the symmetric
+$d$-linear product in the basis $x^d$, the form $P\otimes\ell$ is
+symmetric. Inserting an element of $\ker\ell$ in any slot gives zero.
+Since $\ell(\bar x)=P(\bar x,\ldots,\bar x)=1$, this gives $P=\ell^d$.
+
+For such a power, each lift $u$ of a vector in $\ker\ell$ satisfies
+$x^{d-1}u\in\fm^{d+1}=x^{d-1}\fm^2$. Adjust a basis of lifts by
+elements of $\fm^2$ to obtain $E$. When $d=3$, first $xE^2$ and
+then $E^3$ lie in the kernel on $\fm^3$, since $x^2E=0$ and
+$xE^3=(xE^2)E=0$.
+\end{proof}
+
+\begin{remark}\label{rem:scope}
+All statements of this section concern the dimensions of constructible loci of ideals and laws and the existence of finite presentations. No coarse moduli space is constructed, no families over nonreduced bases are considered, and no stack dimension is used.
+\end{remark}

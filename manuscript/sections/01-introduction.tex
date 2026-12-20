@@ -1,0 +1,156 @@
+\section{Introduction}\label{sec:introduction}
+
+How many parameters are needed to describe the isomorphism classes of
+local Artinian $\C$-algebras with a prescribed Hilbert function?
+Even appending a single entry can change the answer in either direction.
+For example,
+\[
+\begin{array}{c|ccc}
+ H &(1,3,2,2)&(1,3,2,2,1)&(1,3,2,2,1,1)\\ \hline
+ \text{number of parameters}&0&2&1
+\end{array}.
+\]
+We classify the functions for which the answer is zero or one, without
+a bound on length or embedding dimension.
+
+Our algebras are commutative, unital and finite dimensional, with maximal
+ideal $\fm$ and residue field $\C$. Write
+\[
+ H=(1,h_1,\ldots,h_e),\qquad h_i=\dim_\C\fm^i/\fm^{i+1},\qquad
+ n=h_1,\qquad D=\sum_{i>0}h_i ,
+\]
+ending at the last nonzero term and putting $h_i=0$ beyond it.
+Macaulay's inequalities characterize the admissible functions, those
+realized by such algebras (Proposition~\ref{prop:admissibility}).
+
+\paragraph{Counting parameters.}
+On a fixed $D$-dimensional space consider the radical multiplication
+laws with Hilbert function $H$. Let $X_j$ be the locus where the
+$\GL_D$-orbit has dimension $j$. Following \cite[Section~2.1]{Popov2017},
+we take the modality to be
+\begin{equation}\label{eq:intro-mu}
+ \mu(H)=\max_{X_j\ne\varnothing}(\dim X_j-j).
+\end{equation}
+Equivalently, this is the largest dimension of an algebraic family in
+which each isomorphism class occurs only finitely often
+(Proposition~\ref{prop:family-interpretation}). Every stratum matters.
+For $(1,4,9,16)$ a nonsingular quadratic relation gives just one class,
+whereas a rank-one relation leaves a ternary cubic with one parameter
+(Section~\ref{sec:higher}). The action attached to a single algebra
+in \cite{ArzhantsevSharoyko2012} is a different moduli problem.
+
+\begin{theorem}[Threshold theorem]\label{thm:intro-main}
+For admissible $H$, the field $(1)$ and the twelve families in
+Table~\ref{tab:finite-sources} have modality zero. The seven rows in
+Table~\ref{tab:main-rows} have modality one. All remaining functions
+have modality at least two, with equality for every remaining
+$(1,3,2^{[k-1]},1^{[s]})$ with $k\ge3$.
+\end{theorem}
+
+Here $N_i(n)=\binom{n+i-1}{i}$, and $a^{[t]}$ denotes $t$ consecutive
+copies of $a$. Indices are nonnegative integers and empty blocks disappear.
+In A, B, E and F, $k$ is the degree of the last two. In C, $m$ includes
+$h_2=3$. In D, $u$ counts the fours after $h_3=4$.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clll@{}}
+\toprule
+ & Hilbert function & Range & Finiteness proof \\
+\midrule
+(F1) & $(1,N_1(n),\ldots,N_e(n))$ & $n,e\ge1$ & Lemma~\ref{lem:full-truncation-finite}\\
+(F2) & $(1,n,1^{[s]})$ & $n\ge2,\ s\ge1$ & Lemma~\ref{lem:f2-finite}\\
+(F3) & $(1,n,N_2(n)-1)$ & $n\ge3$ & Proposition~\ref{prop:e-two}\\
+(F4) & $(1,2,2^{[t]},1^{[s]})$ & $t\ge1,\ s\in\{0,1\}\cup[2t,\infty)$ & Theorem~\ref{thm:quadratic}\\
+(F5) & $(1,2,3,1^{[s]})$ & $s\ge1$ & Lemma~\ref{lem:scalar-tail}\\
+(F6) & $(1,2,3,4,1^{[s]})$ & $s\ge2$ & Lemma~\ref{lem:scalar-tail}\\
+(F7) & $(1,2,3,2,1^{[s]})$ & $s=2$ or $s\ge4$ & Theorem~\ref{thm:row-B}\\
+(F8) & $(1,2,3,3^{[u]})$ & $1\le u\le3$ & Theorem~\ref{thm:row-C}\\
+(F9) & $(1,3,2,1^{[s]})$ & $s\ge0$ & Theorem~\ref{thm:three-two-finite}\\
+(F10) & $(1,3,2^{[t]})$ & $t\ge2$, $t\not\equiv1\pmod3$ & Theorem~\ref{thm:three-two-finite}\\
+(F11) & $(1,3,4)$ and $(1,3,5,7)$ & & Proposition~\ref{prop:e-two}, Theorem~\ref{thm:ternary-core}\\
+(F12) & $(1,3,6,1^{[s]})$ & $s\ge2$ & Lemma~\ref{lem:f12-finite}\\
+\bottomrule
+\end{tabular*}
+\caption{The finite cases of positive last degree.}\label{tab:finite-sources}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{0.41\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\toprule
+Row & Hilbert function & Parameters \\
+\midrule
+A & $(1,2^{[k]},1^{[s]})$ & $k\ge3$, $2\le s\le2k-3$ \\
+B & $(1,2,3,2^{[k-2]},1^{[s]})$ & $k\ge3$, with $s$ as in Table~\ref{tab:row-B} \\
+C & $(1,2,3^{[m]},2^{[b]},1^{[s]})$ & $m\ge2$, with $(m,b,s)$ as in Table~\ref{tab:row-C} \\
+D & $(1,2,3,4,1)$, $(1,2,3,4,5,1^{[s]})$, $(1,2,3,4,4^{[u]})$ & $s\ge2$, $1\le u\le4$ \\
+E & $(1,3,2^{[k-1]},1^{[s]})$ & $k\ge3$. For $s=0$ require $k\equiv2\pmod3$. For $s>0$ exclude $(3,1),(4,2)$ and $3\le s\le2k-7$ \\
+F & $(1,4,2^{[k-1]},1^{[s]})$ & $k\ge2$, $s\ge0$, and ($k=2$ or $s=0$) \\
+G & $(1,3,3,1^{[s]})$ and six isolated functions & $s\ge0$, with the six isolated functions given in \eqref{eq:G-isolated} \\
+\bottomrule
+\end{tabular}
+\caption{The rows of modality one.}\label{tab:main-rows}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}c l@{}}
+\toprule
+$k$ & allowed $s$ in row B \\
+\midrule
+$3$ & $0,1,3$ \\
+$4$ & $0,1$ or $s\ge3$ \\
+$5$ & $0$ or $s\ge5$ \\
+$k\ge6$ & $0,1,2$ except $(k,s)=(7,2)$, or $s=2k-7$, or $s\ge2k-5$ \\
+\bottomrule
+\end{tabular}
+\caption{Allowed values of $s$ for row B.}\label{tab:row-B}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+blocks after the threes & condition in row C \\
+\midrule
+$b=s=0$ & $m\ge5$ \\
+$b=0$, $s\ge2$ & $m=2$, or $m=3$ with $s\ne3$ \\
+$b=1$, $s\ge2$ & $m=2$ \\
+$b\ge2$, $s=0$ & $m=2$ and $b\ne3$ \\
+\bottomrule
+\end{tabular}
+\caption{Allowed $(m,b,s)$ for row C.}\label{tab:row-C}
+\end{table}
+
+The six isolated functions in row G are
+\begin{equation}\label{eq:G-isolated}
+ (1,3,4,5),\quad (1,3,5,7,9),\quad (1,3,6,1),\quad (1,3,6,9),\quad
+ (1,4,8),\quad (1,4,9,16).
+\end{equation}
+
+\paragraph{Proof and context.}
+The finite list agrees with \cite{hilbertFunctions2026}. We prove both
+directions here. For the graded problem see \cite{Loginov2017}, and for
+small lengths and pencils see \cite{Poonen2008}.
+Sections~\ref{sec:modality} and~\ref{sec:presentations} compare laws
+and filtered presentations. The first degree $d$ with $h_d<N_d(n)$,
+when it exists, organizes the case analysis. The local arguments
+construct families for the lower bounds, and use normal forms or
+tangent calculations for the upper bounds.
+Theorem~\ref{thm:main} assembles the cases. In Lean the independent
+finite classification supplies the lower bound one throughout A--G
+(Appendix~\ref{app:lean}).
+
+\paragraph{Counting Hilbert functions.}
+At length $\ell=1+D$, the number of functions of modality one grows
+as $3\ell/4+O(1)$, with an eventual correction of exact period twelve.
+The number of modality at most one is $2\ell+O(\log\ell)$, so the
+proportion of modality one among them tends to $3/8$. Replacing
+$O(\log\ell)$ by $O(1)$ is equivalent to Singmaster's conjecture
+on binomial multiplicities (Corollary~\ref{cor:counts}).

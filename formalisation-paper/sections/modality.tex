@@ -1,0 +1,251 @@
+\section{Orbit strata and constructible families}\label{sec:modality}
+
+\subsection{Laws and thresholds}
+
+A \lean{Law D} is a bilinear product $\beta$ on $V=\C^D$, with
+all $D^3$ structure constants retained. Set $V^1=V$,
+$V^{t+1}=\linspan\beta(V,V^t)$. Entry $t$ of \lean{powerFromOne}
+means $V^{t+1}$. For well-formed $H$ the locus $X_H$ consists of
+symmetric associative laws with
+\[
+ V^{e+1}=0,\qquad
+ \dim V^{t+1}=\sum_{i=t+1}^e h_i\qquad(0\le t\le e).
+\]
+These are polynomial equations and rank conditions on iterated products.
+For ill-formed $H$ take $X_H=\varnothing$. Adjoining a unit to a law
+gives a local algebra with radical $V$. Conversely, split off the
+scalars and frame the radical using \eqref{eq:tails}. Thus isomorphism
+corresponds to the $\GL(V)$-orbit $\Orb_\beta$. Write $X_j$ for the
+stratum of laws with orbit dimension $j$.
+
+For $S\subseteq\C^I$, $I$ finite, \lean{affineDim} takes the Krull
+dimension of $\C[X_i\mid i\in I]/I(S)$, where $I(S)$ is the vanishing
+ideal. This measures closure dimension even for arbitrary subsets,
+with $\dim\varnothing=\bot$. Polynomial images do not increase it
+and finite unions take the maximum. The basic threshold is
+\begin{equation}\label{eq:threshold}
+ \lean{ModalityAtLeast}\ H\ r\quad\Longleftrightarrow\quad
+ \exists j\in\N,\qquad X_j\ne\varnothing,\quad \dim X_j\ge j+r .
+\end{equation}
+We abbreviate it to $\mu(H)\ge r$. Exactness at $r$ includes failure
+at $r+1$. The upper bound $\mu(H)\le r$ means failure at $r+1$
+alone. When $X_H$ is empty every upper bound holds and no equality
+holds. The field gives one law in dimension zero.
+
+\subsection{A decomposition with invariant pieces}
+
+Constructible sets are finite unions of differences of algebraic
+sets. For projections, \file{Chevalley.lean} applies Mathlib's
+\lean{PrimeSpectrum.isConstructible_comap_image}, then finds a closed
+point in a locally closed part of the fibre over a complex point.
+The Nullstellensatz returns a complex lift
+\cite[cf.\ Tags 054K and 05F6]{stacks}.
+
+Let $R$ have constructible graph in $\C^I\times\C^J$ with both index
+sets finite. For a subrelation $P$ write $P_x=\{y:(x,y)\in P\}$,
+$B_P=\{x:P_x\ne\varnothing\}$ and $P|_S=\{(x,y)\in P:x\in S\}$.
+
+\begin{theorem}[Invariant pieces]\label{thm:pieces}
+There is a finite cover of $R$ by constructible subrelations $P$.
+Each has a list of $k$ output coordinates, defining a projection
+$\pi_P:\C^J\to\C^k$, such that
+\begin{enumerate}
+\item if $R_x=R_{x'}$, then $P_x=P_{x'}$,
+\item every fibre of $\pi_P$ on each $P_x$ is finite,
+\item for every $S\subseteq\C^I$,
+\begin{equation}\label{eq:piece}
+ \dim(P|_S)=\dim(S\cap B_P)+k .
+\end{equation}
+\end{enumerate}
+The last assertion allows arbitrary restrictions $S$. Pieces may overlap.
+\end{theorem}
+
+\begin{proof}
+We follow \lean{Fibers.decomposition}. With no output coordinates use
+$R$ itself and the empty list. Otherwise write $y=(z,t)$ with $t\in\C$.
+For each $(x,z)$ examine the set of possible $t$. There are two
+constructible relations in $(x,z)$ according as this set is finite
+nonempty or infinite. Indeed a finite Boolean combination of polynomial
+tests on the line is constant away from the roots of the nonzero
+specialisations. Its generic truth value is determined by which
+specialisations vanish identically. Projection detects nonemptiness.
+
+Apply induction to the two relations. Lift each resulting piece by
+admitting all original last coordinates over it. On the finite part
+retain the chosen coordinates of $z$. On the infinite part append $t$.
+These rules imply finiteness of every selected-coordinate fibre. If
+$R_x=R_{x'}$, the tests on $t$ give identical relations in $z$ for $x$
+and $x'$, and the lifted pieces still agree.
+
+For the dimension calculation let $U$ be the restricted set of pairs
+$(x,z)$ under a lifted piece. Over the finite part every permitted
+$t$ is a root of a nonzero specialised polynomial from a fixed finite
+list. Cover by the choices of polynomial and specialised degree.
+On each such set adjoin the inverse of the leading coefficient to the
+coordinate algebra of the projected points. This localisation cannot
+increase its dimension, and the root now satisfies a monic equation.
+Integrality gives the upper bound $\dim U$. Projection gives the
+reverse inequality. This is \lean{affineDim_lineFinite}.
+
+Over the infinite part a polynomial vanishing on the lifted set
+vanishes on the whole line over every point of $U$. The vanishing
+ideal therefore agrees with that of $U\times\A^1$, whose dimension
+is $\dim U+1$ by the product calculation in \file{ProductDimension.lean}.
+This gives \lean{affineDim_lineInfinite}. Neither argument requires
+constructibility of $U$. The dimension increments are exactly the
+numbers of coordinates appended.
+\end{proof}
+
+Applying \eqref{eq:piece} to singletons shows that the fibre dimension
+at $x$ is the largest $k$ among pieces present at $x$. Thus the fibre
+strata are constructible. If all fibres over $S$ have dimension $j$,
+the pieces with $k=j$ cover the base $S$ by their supports. One of
+them has $\dim(S\cap B_P)=\dim S$ for $S$ nonempty. Consequently
+$\dim(R|_S)=\dim S+j$. The graph of the orbit relation is constructible
+by adjoining matrices for a change of basis and its inverse and
+projecting them out. This proves constructibility of all $X_j$.
+
+\subsection{Slicing and counting parameters}
+
+\begin{proposition}[Finite intersections with classes]\label[proposition]{prop:slice}
+Suppose $I=J$, $y\in R_x$ implies both $R_y=R_x$ and $x\in R_y$,
+and $S$ is constructible with $R_x\subseteq S$ and $\dim R_x=j$
+for $x\in S$. If $\dim S\ge j+r$, there exists a constructible subset
+$U\subseteq S$ of dimension at least $r$ meeting every $R_x$ in
+finitely many points.
+\end{proposition}
+
+\begin{proof}
+Take a piece $P$ with $k=j$ and $\dim(S\cap B_P)=\dim S$.
+Let $T$ be the projection of $P|_S$ to its second coordinate.
+Over $y\in T$ the reverse fibre lies in $R_y$ by symmetry, and $y\in S$.
+Applying \cref{thm:pieces} with reversed coordinates gives
+\[
+       \dim S+j=\dim(P|_S)\le\dim T+j .
+\]
+Thus $\dim T=\dim S$. Some fibre $U$ of $\pi_P$ on $T$ has dimension
+at least $r$, since the image has dimension at most $j$. If
+$y\in U\cap R_x$, choose $z\in S$ with $y\in P_z$. Then
+$R_z=R_y=R_x$, so $P_z=P_x$. Thus $U\cap R_x$ lies in a single
+finite fibre on $P_x$. This last inference is the reason for the first
+clause of \cref{thm:pieces}.
+\end{proof}
+
+The slice in \lean{Fibers.transversal} can miss classes. For the
+generic quotient theorem see~\cite[Theorem~1.1]{rosenlicht}.
+
+\begin{proposition}[Parameter count]\label[proposition]{prop:count}
+Let $S$ be constructible and $R$ have constructible graph. Assume
+$\dim S\ge r+k$, every $R_x$ for $x\in S$ has dimension $j$ and
+lies in $T$, and $\dim\{x\in S:y\in R_x\}\le k$ for every $y\in T$.
+Then $\dim T\ge j+r$.
+\end{proposition}
+
+\begin{proof}
+Measure the incidence set in both orders. We have
+$r+k+j\le\dim S+j=\dim(R|_S)\le\dim T+k$.
+The last inequality uses the decomposition of the reversed restricted
+graph. In particular $T$ need not itself be constructible.
+\end{proof}
+
+\begin{theorem}[Family interpretation]\label{thm:families}
+For every $H$ and $r$, \eqref{eq:threshold} holds if and only if
+there is a nonempty closed irreducible affine variety $P$ of dimension
+at least $r$ and a polynomial map $f:P\to X_H$ such that
+$f^{-1}(\Orb_\beta)$ is finite for every $\beta\in X_H$.
+\end{theorem}
+
+\begin{proof}
+Slice $X_j$ by \cref{prop:slice}. From the resulting $U$ select a
+locally closed piece of full dimension, refined to a principal open
+inside a closed set. Adjoin a variable $v$ and the equation $vp=1$
+for the polynomial $p$ defining the open. This gives a closed affine
+model with injective projection. An irreducible component of full
+dimension gives $P$. The projection still meets each orbit finitely.
+
+Conversely, stratify $P$ by the orbit dimension of $f(x)$. There are
+only finitely many possible dimensions, so one constructible piece
+has dimension $\dim P$. Apply \cref{prop:count} on this piece with
+$R_x=\Orb_{f(x)}$, $T=X_j$ and $k=0$.
+\end{proof}
+
+This proves \lean{familyThresholds}. Restricting to a nonempty affine
+open preserves dimension and shrinks inverse images of whole orbits.
+Finite fibres over individual laws would allow moving frames on a
+fixed algebra.
+
+\begin{corollary}[Avoiding exceptional parameters]\label[corollary]{cor:avoid}
+Let $(P,f)$ be a family as in \cref{thm:families} and let
+$B$ be constructible in the ambient parameter space with
+$\dim B<r\le\dim P$. There is such a family $(Q,f\circ\pi)$ of
+dimension at least $r$, where $\pi$ is an injective coordinate
+projection on $Q$ with image in $P\setminus B$. In particular, for
+$r>0$ one may exclude any prescribed finite set of isomorphism classes.
+\end{corollary}
+
+\begin{proof}
+Since $P\subseteq (P\setminus B)\cup B$, the dimension formula for
+a finite union gives $\dim(P\setminus B)\ge r$. Apply the affine
+model construction in \cref{thm:families} to this difference.
+Injectivity of $\pi$ preserves finite orbit fibres.
+For the last assertion take $B$ to be the union of the inverse
+images of the specified orbits. It is finite, hence constructible
+of dimension at most zero.
+\end{proof}
+
+This argument uses \lean{ConstructibleSet.affine_model} in
+\lean{ModalityPaper.restrict_family} and again for
+\lean{ModalityPaper.avoiding_orbits}. It allows one to exclude the
+finite set of standard graded classes in \cref{sec:binary}.
+
+\subsection{The zero threshold}
+
+For every $H$ the exact unconditional assertion in
+\lean{modality_zero_iff} is
+\[
+ \mu(H)=0\quad\Longleftrightarrow\quad
+ \lean{Realizable}\ H\ \land\ \lean{FinitelyManyClasses}\ H.
+\]
+If there are finitely many classes, a nonempty stratum is a finite
+union of orbits of its own dimension. Conversely, suppose there is
+no excess of one. In each nonempty $X_j$ the closure of an orbit of
+dimension $j$ contains a component of dimension $j$ of the stratum
+closure. Two such orbits containing the same component in their closures
+meet, since each contains a relatively open dense part there.
+Thus the finitely many components bound the number of orbits.
+The code uses minimal primes and the intersection lemma for polynomial
+images in \file{Finiteness.lean}. It does not depend on the family
+interpretation. Realisability is necessary because an empty set of
+classes is finite.
+
+\subsection{How many classes occur in an infinite case?}
+
+\lean{pairwise_nonisomorphic} gives a sequence of distinct classes.
+The supplement \file{checks/Continuum.lean} recovers the stronger
+cardinality statement of~\cite[\S2]{finite} by slicing.
+
+\begin{corollary}[Cardinality of the intrinsic quotient]\label[corollary]{cor:continuum}
+For any list $H$ the isomorphism classes of algebras realising $H$
+are either finite in number or in bijection with $\C$. The second
+case holds exactly when $\mu(H)\ge1$. For admissible $H$ it is
+equivalent to $H\notin\fin$.
+\end{corollary}
+
+\begin{proof}
+By \lean{finitelyManyClasses_iff_not_one}, infinitude is equivalent
+to $\mu(H)\ge1$ even without admissibility. Take a positive-dimensional
+family from \cref{thm:families}. Some coordinate projection of its
+parameter space is infinite, hence cofinite by constructibility in
+the line. Thus the parameter space has cardinality $|\C|$. Its map
+to classes has finite fibres, so the target has at least this cardinality
+by \lean{Cardinal.exists_infinite_fiber}. Choosing one table per class
+gives the reverse bound. For admissible $H$ apply finite classification.
+\end{proof}
+
+The quotient of models with carriers in \lean{Type} lives in
+\lean{Type 1}. In \lean{ModalityPaper.small_representatives} the
+choice of tables identifies it with a subset of a coordinate space,
+allowing cardinal comparison in one universe. That subset need
+not be constructible. The resulting bijection across universes gives
+\lean{ModalityPaper.continuum_iff_positive} and
+\lean{ModalityPaper.continuum_iff_off_list}.

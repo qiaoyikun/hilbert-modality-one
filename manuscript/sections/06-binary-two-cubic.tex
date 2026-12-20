@@ -1,0 +1,551 @@
+\section{Two generators with two cubic outputs (row~\rowB)}
+\label{sec:binary-two-cubic}
+
+Here $k$ is the last degree of value two, $s$ the length of
+the scalar tail and $e=k+s$. The leading cubic kernel is a pencil.
+
+\begin{theorem}\label{thm:row-B}
+Let $H=(1,2,3,2^{[k-2]},1^{[s]})$ with $k\ge3$ and $s\ge0$. Then
+$\mu(H)=1$ exactly for the following pairs $(k,s)$:
+\[
+\begin{array}{ll}
+k=3: & s\in\{0,1,3\},\\[1mm]
+k=4: & s\in\{0,1\}\ \text{or}\ s\ge3,\\[1mm]
+k=5: & s=0\ \text{or}\ s\ge5,\\[1mm]
+k\ge6: & s\in\{0,1,2\}\ \text{except}\ (k,s)=(7,2),\quad
+\text{or}\quad s=2k-7,\quad\text{or}\quad s\ge2k-5.
+\end{array}
+\]
+Moreover $\mu(H)=0$ exactly when $k=3$ and $s\in\{2\}\cup\{s\ge4\}$,
+and $\mu(H)\ge2$ in all other cases.
+\end{theorem}
+
+The pairs with $\mu(H)\ge2$ are exactly
+\begin{equation}\label{eq:B-exclusions}
+3\le s\le2k-8,\qquad\text{or}\qquad k\ge4,\ s=2k-6,\qquad\text{or}\qquad
+(k,s)\in\{(5,1),(5,2),(5,3),(7,2)\}.
+\end{equation}
+
+\begin{proof}
+Write $K_j\subset S_j$ for the leading kernels. We apply
+Lemma~\ref{lem:differential-test} and
+Remark~\ref{rem:differential-test}. For lower bounds we compute
+the generic rank modulo \emph{all} generator changes on an open
+set of constant orbit dimension. For upper bounds it suffices to
+exhibit enough absorbed velocities at every point, since the
+transverse rank can only decrease on smooth subpieces.
+
+For $k\ge4$ the equality case of Lemma~\ref{lem:binary-growth} gives
+$K_j=gS_{j-2}$ for one quadric $g$ and all $3\le j\le k$. After a linear
+change, either $g=xy$ (the split kernel) or $g=y^2$ (the double kernel).
+For $k=3$ the cubic layer alone allows any two-plane $K_3$ in $S_3$.
+We treat this case first, imposing compatibility with the higher
+layers as they occur.
+
+\subsection{\texorpdfstring{The single two-dimensional layer ($k=3$)}{The single two-dimensional layer (k=3)}}\label{subsec:B-k3}
+
+\emph{No tail.} The pencil $K_3$ determines the algebra.
+It contains a singular cubic since the discriminant is homogeneous
+of positive degree. Move this cubic to $x^3$ or $x^2y$ up to scale.
+The second generator modulo it varies in a projective plane on
+which the diagonal torus has three distinct monomial weights.
+On every support of size at least two normalize one ratio by a
+nontrivial character, leaving at most one parameter. The reverse
+bound is $\dim\operatorname{Gr}(2,S_3)-\dim\PGL_2=1$.
+
+\emph{One scalar layer.} Write $K_4=\ker L$ for a nonzero
+functional on $S_4$ up to scale. Then
+\[
+ K_3\subseteq\{g:L(xg)=L(yg)=0\}.
+\]
+A lift of $K_3$ is a functional $\theta\in K_3^*$, modulo
+$g\mapsto L(g_xA+g_yB)$ for $A,B\in S_2$ by direct substitution.
+For example
+\[
+ A_c=\C[x,y]/\big((x,y)^5,xy^2,y^3-cx^4,x^3y\big)
+\]
+has fixed leading kernels, with $L$ taking the $x^4$ coefficient.
+The surviving cubics are $x^3,x^2y$ and the fourth layer is
+$\C x^4$ by Lemma~\ref{lem:row-change}. An isomorphism to $A_{c'}$
+preserves the line $\C y$ in degree one since $y^4=0$ singles
+it out. Write $X,Y$ for the generator images with linear parts
+$ax+by,fy$, $af\ne0$. As $y^2\fm^2=0$ we get
+$Y^3=f^3c'x^4=cX^4=ca^4x^4$. Thus $A_0\not\cong A_1$.
+
+If the two contractions of $L$ are dependent then $L$ vanishes on
+$\ell S_3$ for some linear form $\ell$, so we may again take the
+$x^4$ coefficient. Now $K_3=yP$ for a plane $P\subset S_2$.
+There are four such types up to triangular changes, as shown below.
+Simultaneous scaling acts with nonzero weight on the two coefficients
+of $\theta$, leaving at most one parameter.
+
+Otherwise the contractions determine $K_3$. The space
+$U=\{q\in S_2:L(qS_2)=0\}$ has dimension at most one. Indeed
+a pencil in $U$ gives at least four products in degree four
+by binary growth, and equality forces a common linear factor by
+the proof of Lemma~\ref{lem:binary-growth}(ii), making $L$ pure.
+If some lift coefficient survives, the annihilator of the changes
+contains $0\ne g\in K_3$ with $g_x,g_y\in U$. Then $g$ is a
+pure cube, say $y^3$, and all such $g$ are proportional. Since
+$L(y^2S_2)=0$ and $L$ is nonpure, a shear and scaling reduce it to
+the $x^3y$ coefficient. This leaves at most one lift parameter.
+Elsewhere only the projective quartic matters. Its root positions
+give at most one parameter, attained by the four-dimensional open
+family of general $[L]$ with $\theta=0$ modulo $\PGL_2$.
+
+Now let $s\ge2$, so $e=3+s\ge5$. By
+Lemma~\ref{lem:binary-growth}(iii), after a linear change we have
+$K_j=yS_{j-1}$ for $4\le j\le e$. Since $xK_3\subseteq yS_3$,
+every member of $K_3$ is divisible by $y$. Write $K_3=yP$ with
+$P$ a two-plane of quadrics. Let $Q\in S_2^*$ span its annihilator,
+viewed as a symmetric bilinear form, and use dual coordinates $X,Y$.
+
+Triangular changes preserving $\C y$ give four types.
+If $Q(y,y)\ne0$, make $x$ orthogonal to $y$ and scale to
+$X^2-Y^2$ or $Y^2$. If $Q(y,y)=0\ne Q(x,y)$, add a multiple
+of $y$ to $x$ to get $XY$. Otherwise we have $X^2$.
+Exchanging the variable names in this last case, we obtain the pairs
+\[
+\mathrm{R}:\ (x^2y,y^3),\qquad
+\mathrm{O}:\ (x^2y+y^3,xy^2),\qquad
+\mathrm{C}:\ (x^2y,xy^2),\qquad
+\mathrm{D}:\ (x^3,x^2y),
+\]
+corresponding respectively to $Q$ proportional to $XY$, $X^2-Y^2$,
+$Y^2$, and $X^2$ before the exchange. In type D the pure chain is
+$y^3,\dots,y^e$. A filtered model
+with one of these leading kernels is reduced to the corresponding
+normal form
+\[
+\begin{array}{ll}
+\mathrm{R}: & x^2y=0,\quad y^3=b x^{e-1}+c x^e,\\
+\mathrm{O}: & x^2y+y^3=0,\quad xy^2=b x^{e-1}+c x^e,\\
+\mathrm{C}: & x^2y=0,\quad xy^2=B x^e,\quad y^4=C x^e,\\
+\mathrm{D}: & x^3=a y^e,\quad x^2y=b y^{e-1}+c y^e,\quad xy^3=0.
+\end{array}
+\]
+In R and C translate $y$ by a polynomial in $x$ of order at least two
+to kill the full value of $x^2y$. Then $x^2y^3=0$ in R leaves only the
+last two coefficients of $y^3$, namely $b$ and $c$. In C,
+$x(xy^2)=x^2y^2=0$ and $xy^4=0$ leave only the top coefficients:
+$xy^2=Bx^e$ and $y^4=Cx^e$. In D translate $x$ by a polynomial in $y$
+of order at least two to kill $xy^3$. Then $y^2(x^2y)=0$ and $yx^3=0$
+give $x^2y=by^{e-1}+cy^e$ and $x^3=ay^e$. In O eliminate each
+coefficient of $x^2y+y^3$ in degree $j=4,\dots,e$ by subtracting the
+corresponding multiple of $x^{j-2}$ from $y$. The other linear
+contribution is divisible by $y^2$ in degree $j$ and has zero leading
+value; higher contributions start later. Now $P_0=xy^2=x^4D(x)$ since its leading
+degree-three term vanishes. Thus $x^3y=-yP_0=-xD(x)x^3y$.
+The factor $1+xD(x)$ is a unit, so $x^3y=0$ and $x^2P_0=0$.
+This leaves exactly the indicated two coefficients of $P_0$.
+
+In each row keep all words below degree three, the pure chain (which is
+$x^3,\dots,x^e$ in R, O and C, and $y^3,\dots,y^e$ in D), and one
+further cubic ($xy^2$ in R and D, $y^3$ in O and C). The only possibly
+nonzero fourth words outside this basis are
+\[
+\mathrm{R}:\ xy^3=b x^e,\qquad
+\mathrm{O}:\ x^2y^2=-y^4=b x^e,\qquad
+\mathrm{C}:\ y^4=C x^e,\qquad
+\mathrm{D}:\ x^2y^2=b y^e .
+\]
+These values follow by multiplying the displayed relations. All
+excluded words of higher degree vanish. Conversely, the indicated
+cubic, fourth and higher rows span an ideal, since the two multiples
+of each cubic row reduce to zero by the fourth rules and the fourth
+corrections are terminal. Thus there are no further dependencies, and
+the listed words are a basis for all choices, including $e=5$.
+
+We count the parameters in the four normal forms by comparing diagonal
+weights. In R the weights of $b,c$ are $(1-e,3),(-e,3)$ and are
+independent; in C the weights of $B,C$ are $(1-e,2),(-e,4)$ and are
+independent. In O the simultaneous scaling weights are $4-e,3-e$, both
+nonzero, and when $b\ne0$ the change $X=x+kx^2$, $Y=y$ preserves the
+first equation and sends $c$ to $c-(e-2)kb$ while retaining $b$, so
+finitely many choices remain. In D with $b\ne0$, the change
+$X=x+vxy$, $Y=y$ shifts $c$ by $2vb$ and leaves $a,b$ unchanged; the
+diagonal weights of $a,b$ are $(3,-e),(2,2-e)$ with determinant $6-e$,
+and for $b=0$ the weights of $a,c$ have determinant $3-e$. Thus all
+four types are finite for $e\ne6$. At $e=6$ in type D, an arbitrary
+arrow has $X_1=\alpha x$, $Y_1=\gamma x+\beta y$ in the scalar
+direction. Mixed words of degree four have only degree-six outputs,
+and mixed words of degree five vanish. Thus
+$0=[y^5](XY^3)=\beta^3[y^2]X$, so $[y^2]X=0$. In particular
+no quadratic correction to $X$ contributes to $y^6$ in $X^3$.
+Comparing $y^6$ in $X^3$ and $y^5$ in $X^2Y$ gives
+\[
+a=\alpha^3\beta^{-6}a',\qquad b=\alpha^2\beta^{-4}b'.
+\]
+The ratio $a^2/b^3$ on $b\ne0$ therefore varies continuously, while
+$c$ can be removed when $b\ne0$ and the remaining weights of $a,b$ are
+proportional; type D at $e=6$ contributes exactly one parameter. Hence
+for $k=3$ the modality is one for $s=0,1,3$ and zero for $s=2$ and
+$s\ge4$. This proves those parts of the theorem.
+
+\subsection{\texorpdfstring{The split kernel $g=xy$}{The split kernel g=xy}}\label{subsec:B-split}
+
+Assume $k\ge4$ and $K_j=xyS_{j-2}$ for $3\le j\le k$. In degrees
+$3\le j\le k$ the surviving monomials are $x^j,y^j$. If $s>0$, choose
+the axis $x$ so that $x^{k+1}$ survives in the one-dimensional
+degree-$(k+1)$ quotient; when $s\ge2$ the repeated scalar layers then
+give $K_j=yS_{j-1}$ for $k+1\le j\le e$, so the pure chain
+$x^{k+1},\dots,x^e$ survives. At degree $j\ge4$ remove the pure $x^j$
+term of the lifted relation $x^2y$ by the shift $y\mapsto y+cx^{j-2}$;
+remove the pure $y^j$ term of $xy^2$ by the exchanged shift
+$x\mapsto x+cy^{j-2}$ for $j\le k$. The other linear contribution has
+zero leading value because it is mixed, and the retained terms of
+degree at least four are unchanged in degree $j$. Comparing
+$y(x^2y)=x(xy^2)$ successively through degree $k$ forces the opposite
+pure coefficients through degree $k-1$ to vanish, and gives
+\[
+x^2y=a y^k,\qquad xy^2=Q(x),\quad Q\in(x^k),\qquad xQ=aZ,
+\]
+where $Z=y^{k+1}$, equal to zero if $s=0$. Here the first identity
+defines $a$. Using $Q=xy^2$ and $Q\in(x^k)$ with $k\ge4$ we get
+\[
+xZ=y^{k-1}Q=y^{k-3}(Q/x^2)xQ=a y^{k-3}(Q/x^3)xZ,
+\]
+where all divisions by $x$ are coefficient shifts. The factor
+$a y^{k-3}Q/x^3$ lies in $\mathfrak m$, hence is nilpotent, so
+$xZ=0$. For $s>0$ the relation $xZ=0$ forces $Z=\lambda x^e$ and
+$Q=a\lambda x^{e-1}+bx^e$; for $s=0$ we take $\lambda=0$ and
+$Q=bx^k$. These relations determine the table by reduction and the
+known length. The diagonal weights on $a,b,\lambda$ are
+\[
+(2,1-k),\qquad (1-e,2),\qquad (-e,k+1).
+\]
+The first two are independent for $e\ge k\ge4$, and every single weight
+is nonzero. On full support the two-dimensional torus has orbit
+dimension two. On any support of size one or two, the orbit has
+dimension at least one. The origin gives a single parameter value.
+Thus the contribution of the split stratum to $\mu(H)$ is at most one.
+
+\subsection{The double kernel and the module table}\label{subsec:B-double}
+
+Assume $k\ge4$ and let $K_j=y^2S_{j-2}$ for $3\le j\le k$. In degrees $3,\dots,k$
+the surviving words are $x^j,x^{j-1}y$. If $s=1$ and $x^ky\ne0$, a
+shear in $x$ makes $x^{k+1}=0$, since the terms with two $y$ factors
+vanish in that degree. In this case write $xy^2=x(cy+d)$ with $c,d$ of
+orders at least two and three. A shift $y\mapsto y-c/2$ makes $c=0$
+without changing the top mixed word; put $w=y^2-d$, so that $xw=0$ and
+$yw=Ax^ky+Bx^k$ by the kernel of $x$ in the third power. Multiplying
+$y$ by a unit in $x$ makes $d$ zero or a monomial modulo $x^k$,
+carrying $w$ along by the square of the unit. At most three coefficients
+remain; the weights $(-k,2),(-k,3)$ of $A,B$ are independent and any
+single weight is nonzero.
+
+In every other case $x^{k+1},\dots,x^e$ span the final chain. For
+$s\ge2$ the repeated scalar layers force $x^ky$ into $\mathfrak m^{k+2}$,
+and shifting $y$ by a pure polynomial of order at least two gives
+$x^ky=0$; this already holds in the other cases. Put $R=x^{k-1}y$ and
+$Z=x^e$. The complete table is
+\begin{equation}\label{eq:B-table}
+x^{e+1}=x^ky=xw=0,\qquad w=y^2-cy-d,\qquad yw=AR+BZ,
+\end{equation}
+where
+\[
+c\in x^2\C[x]/(x^{k-1}),\qquad
+d\in x^{\max(3,s+1)}\C[x]/(x^e).
+\]
+Use representatives of degrees strictly below the indicated moduli:
+$xy^2\in\mathfrak m^4$ gives $c,d$, $x^kd=0$ gives the pure bound, and
+$\ker(x|\mathfrak m^3)=\langle R,Z\rangle$ gives the last relation.
+Conversely, take the $\C[x]$-module on $1,y,w$ of respective lengths
+$e+1,k,1$, and the $x$-linear operator $Y$ sending them to
+$y,w+cy+d,AR+BZ$. The divisibilities above ensure it is defined; the
+vector $1$ generates under $x,Y$, and the relations hold there. All
+words reduce to the displayed module using $y^2=w+cy+d$ and then
+$yw=AR+BZ$. With $w$ of degree two these reductions preserve or raise
+degree, so the cutoff and the actual powers follow. This proves the
+assertion for all coefficients, including the lower-bound families
+below. We have
+\[
+yR=d_0Z,\qquad yZ=0,\qquad w^2=Ad_0Z\quad(s\ge1),
+\]
+where $d_i=[x^{s+1+i}]d$.
+
+Shifts of $y$ by pure polynomials of order at least $\max(2,s+1)$
+remove all such terms of $c$ by completing the square to the needed
+precision. Multiplication of $y$ by a unit in $x$ permits
+\[
+c=0\qquad\text{or}\qquad c=x^r,\quad 2\le r\le\min(s,k-2).
+\]
+When using new generators in a given algebra, $c,d$ are always read
+from $xy^2$ in that basis. Changing a representative beyond its
+precision can change the $B$ term via $yR=d_0Z$.
+
+If $c=0$, multiplication of $y$ by a unit makes $d$ either zero or a
+monomial $\lambda x^p$. Diagonal changes on $\lambda,A,B$ have weights
+$(-p,2),(1-k,2),(-e,3)$. At most one parameter remains unless
+$p=k-1$ and $k=2s+3$. This case is covered in
+Subsection~\ref{subsec:B-lower}. In particular this settles the upper
+bound for $s=0$. We keep that case separate since $x\mapsto x+ty$
+can then mix the two degree-$k$ words $x^k$ and $x^{k-1}y$.
+
+\subsection{Velocities in the double table}\label{subsec:B-velocities}
+
+For $s\ge1$, write all possible infinitesimal generator changes in
+\eqref{eq:B-table} as
+\[
+X=x+\eps(xF+yG+fw),\qquad Y=y+\eps(P+yL+hw),\qquad \eps^2=0,
+\]
+where $F,G,P,L$ are polynomials in $x$, $f,h$ are constants and
+$P\in(x^2)$. The repeated factor enforces the tangent restriction on
+$P$. Subscripts on $F,G,L,P$ mean ordinary coefficients, while $d_i$
+keeps its shifted convention. The necessary and sufficient condition
+$X^kY=0$ is
+\[
+P\in(x^s),\qquad P_s=-k d_0G_0.
+\]
+Reading the data in these generators and denoting the velocities by
+dots gives
+\begin{equation}\label{eq:B-vel}
+\begin{aligned}
+\dot c&=2P+cL-xc'F-(c'c+d')G+AG_0x^{k-2} &&\pmod{x^{k-1}},\\
+\dot d&=2dL-cP-xd'F-c'dG+(BG_0+fAd_0)x^{e-1} &&\pmod{x^e},\\
+\dot A&=(2L_0-(k-1)F_0)A,\\
+\dot B&=(3L_0-eF_0)B-A(kd_1G_0+P_{s+1}) &&\text{if }d_0=0.
+\end{aligned}
+\end{equation}
+To verify \eqref{eq:B-vel}, put
+$w'=Y^2-(c+\eps\dot c)(X)Y-(d+\eps\dot d)(X)$ and
+$w'=w+\eps V$. Then
+\[
+V=(2y-c)(P+yL+hw)-(c'y+d')(xF+yG+fw)-\dot c\,y-\dot d.
+\]
+The condition $xV=-(xF+yG+fw)w$ gives the first two equations. Since
+$xw=0$, the $w$ coefficient of $V$ is $2L_0$. Apart from this term and
+possible multiples of $R,Z$, the only terms are
+$-AG_0x^{k-2}y-(BG_0+fAd_0)x^{e-1}$. Comparing $Yw'$ with
+$(A+\eps\dot A)X^{k-1}Y+(B+\eps\dot B)X^e$ gives $\dot A$. When
+$d_0=0$ the $Z$ terms in $yV$ beyond $2L_0yw$ equal $-AG_0d_1Z$, and
+the $Z$ coefficient in the variation of $X^{k-1}Y$ is
+$(k-1)d_1G_0+P_{s+1}$; this gives the last equation. If $d_0\ne0$ and
+$A\ne0$, $h$ alone shifts $B$ by $3hAd_0$ without changing the other
+data. These formulas are sufficient for the velocities they specify
+because the new generators have the same adapted module basis over the
+dual numbers and $Xw'=0$ forces $Yw'$ into its last two positions.
+
+For comparison with Proposition~\ref{prop:infinitesimal-lifting}, let a
+field derivation $\delta$ act on the coefficients of $c,d,A,B$ and put
+these derivatives in place of the dotted quantities. A solution of the
+generator equations preserving \emph{all} relations in \eqref{eq:B-table}
+then sends $x,y$ to $X,Y$ and $w$ to $w'$ over the twisted scalars
+$a\mapsto a+\eps\delta(a)$. Reduction gives the identity, hence this is
+a lift. In particular one must also check the last relation when
+$d_0\ne0$. Below we use the same velocities in the geometric
+differential test, with the orbit-dimension stratification of
+Remark~\ref{rem:differential-test}.
+
+\subsection{The two one-parameter families}\label{subsec:B-families}
+
+Use the families of~\eqref{eq:w-B}. In the notation
+of~\eqref{eq:B-table} these are
+\[
+\begin{array}{c|cccc}
+ & c&d&A&B\\ \hline
+ 0\le s\le k-2&0&x^{k-1}&h-1&0\\
+ s\ge k-1&x^{k-2}&x^{e-2}&0&h-[k=4].
+\end{array}
+\]
+Indeed the second row has $y^3=(B+[k=4])x^e$.
+Consider an infinitesimal equivalence from $h$ to $h+\eps\delta$.
+The repeated factor of $K_3$ forces the linear parts to be
+$x+\eps(xF_0+yG_0)$ and $y+\eps yL_0$.
+
+In the first row truncate at degree $k$. Now $xy^2=x^k$ and
+$y^3=h x^{k-1}y$ at the source. Comparing $\eps x^k$ in the first
+relation and $\eps x^{k-1}y$ in the second gives
+\[
+ 2L_0-(k-1)F_0=0,\qquad h(2L_0-(k-1)F_0)+\delta=0.
+\]
+Indeed words of length at least four with two $y$'s vanish,
+and a higher pure correction to $y$ in $xy^2$ contributes only to
+mixed words. Thus $\delta=0$, including when $s=0$.
+
+In the second row $d_0=0$ forces $P\in(x^{s+1})$.
+The leading terms of $\dot c=\dot d=0$ in~\eqref{eq:B-vel} give
+$L_0=(k-2)F_0$ and $2L_0=(e-2)F_0$, since $cP$ has order at
+least $e-1$. As $e\ge2k-1$ both constants vanish. Thus $\dot B=0$
+and $\delta=-\dot B=0$. Lemma~\ref{lem:differential-test}(iii)
+gives $\mu(H)\ge1$ in both ranges. For a finite identification see
+the example at $(k,s)=(5,5)$ in Appendix~\ref{app:finite-list}.
+
+\subsection{Families with modality at least two}\label{subsec:B-lower}
+
+All following slices are in \eqref{eq:B-table}. We show using
+\eqref{eq:B-vel} that at a generic point of each of them the
+transverse rank $\dim S-\dim L_p$ is at least two, so that
+$\mu(H)\ge2$ by Lemma~\ref{lem:differential-test}(iii). For
+convenience, $c=x^r$ implies $L_0=rF_0$ whenever the other terms in
+$\dot c$ have no contribution at $r$.
+
+\begin{enumerate}
+\item If $k=2s+3$, $s\ge1$, take $c=0$, $d=x^{k-1}$ with $A,B$ free.
+Then $d_0=d_1=0$ and $P_{s+1}=0$ by $\dot c=0$, since $s+1<k-2$. The
+leading comparison for $d$ gives $2L_0=(k-1)F_0$, whence
+$\dot A=\dot B=0$. This includes $(5,1),(7,2)$.
+
+\item If $s=2k-6$, take $r=k-2$, $c=x^r$, $d=\lambda x^{2r}$, $A=0$ and
+$B$ free. Here $P$ has order at least $s+1>r$. Thus $L_0=rF_0$,
+$\dot\lambda=0$ and $\dot B=0$ since $e=3r$.
+
+\item For $k=5$, $s=2,3$, take $c=x^2$, $d=\lambda x^4$ and $A$ free,
+$B=0$. Even for $s=3$ the pure shift starts at degree three. Thus
+$L_0=2F_0$, $\dot\lambda=\dot A=0$.
+
+\item For $s=3$, $k\ge7$, take $c=x^3$, $d=\lambda x^6$ and both $A,B$
+free, with $\lambda\ne-1/4$. We have $d_0=d_1=0$, $L_0=3F_0$,
+$\dot\lambda=0$. The next comparisons read
+\[
+2P_4+L_1-3F_1=0,\qquad 2\lambda(L_1-3F_1)-P_4=0.
+\]
+Hence $P_4=0$. The velocities of $A,B$ depend on $F_0$ alone. For
+$(k,s)=(6,3)$ instead take the same slice with $A=0$ fixed. The leading
+equations still give $L_0=3F_0$ and $\dot\lambda=0$; now $e=9$ gives
+$\dot B=0$ directly.
+
+\item For $4\le s\le2k-8$, choose $r=\lceil(s+2)/2\rceil$, so
+$3\le r\le s-1$ and $r\le k-3$. Take $c=x^r$,
+$d=x^{2r}(\lambda+\mu x)$, $A=0$, with $\lambda,\mu,B$ free. We have
+$d_0=0$ and $P$ starts at degree at least $r+2$. Comparing through
+degree $r+1$ in $c$ gives $L_i=rF_i$ for $i=0,1$. In $d$ both displayed
+coefficients occur below $e-1$, and all shear effects start later.
+Thus $\dot\lambda=0$, $\dot\mu=-F_0\mu$ and $\dot B=(3r-e)F_0B$.
+\end{enumerate}
+
+Together these cover exactly \eqref{eq:B-exclusions}.
+
+\subsection{\texorpdfstring{Upper bounds for nonzero $c$}{Upper bounds for nonzero c}}\label{subsec:B-upper}
+
+Assume from now on that \eqref{eq:B-exclusions} fails and $c=x^r$.
+We first record how truncating the new coefficients affects $B$.
+Let $X=xU$, $Y=Vy+q$ with $U,V$ units in $x$, $u=U(0)$, $v_0=V(0)$
+and $q\in(x^{s+1})$. Then $X^kY=0$. Use the representatives of
+\eqref{eq:B-table} for the starred coefficients in the new generators.
+Put $q_{s+1}=[x^{s+1}]q$ and
+$\alpha=[x^{k-1}](Vc+2q-c^*(X))$. Expanding $Y^2$ gives
+\[
+\begin{aligned}
+ c^*(X)&\equiv Vc+2q &&\pmod{x^{k-1}},\\
+ d^*(X)&\equiv V^2d+q^2-c^*(X)q &&\pmod{x^e}.
+\end{aligned}
+\]
+The remaining coefficient of $y$ in $w^*=Y^2-c^*(X)Y-d^*(X)$
+is $V(Vc+2q-c^*(X))$. Since $xw=x^ky=0$, we obtain
+\[
+ w^*\equiv v_0^2w+v_0\alpha R\pmod{\C Z},\qquad
+ X^{k-1}Y=u^{k-1}(v_0R+q_{s+1}Z).
+\]
+Using $yR=d_0Z$ and $X^e=u^eZ$ to compare $Yw^*$ now gives
+\[
+ A^*=v_0^2u^{1-k}A,\qquad
+ B^*=u^{-e}\bigl(v_0^3B+v_0^2(\alpha d_0-q_{s+1}A)\bigr).
+\]
+
+Put $T=s+1-r$ and $K=k-1-r$, both positive. Specialize to
+\[
+X=xU,\qquad Y=U^r\bigl((1+H)y-x^rH/2\bigr),\qquad U(0)=u\ne0,\quad H\in(x^T).
+\]
+Here $Vc+2q=X^r$ exactly, so $\alpha=0$ and $c^*(X)=X^r$.
+Substituting $v_0=u^r$ and $q_{s+1}=-u^r[x^T]H/2$ gives
+\begin{equation}\label{eq:B-star}
+\begin{aligned}
+d^*(xU)&=U^{2r}\bigl((1+H)^2(d+x^{2r}/4)-x^{2r}/4\bigr)\pmod{x^e},\\
+A^*&=u^{2r+1-k}A,\qquad
+B^*=u^{3r-e}\bigl(B+[x^T]H\cdot A/2\bigr).
+\end{aligned}
+\end{equation}
+Throughout, unit roots and inverses of one-variable series with
+invertible linear term are taken to finite precision.
+
+If $d$ starts at degree at least $s+r+1$, choose
+$1+H=(1+4d/x^{2r})^{-1/2}$ to kill it. The remaining weights of $A,B$
+cannot both be zero since $r\le s$. If the first term is $\lambda x^p$,
+$p<s+r+1$ and $p\ne2r$, then for any $H$ the bracket in \eqref{eq:B-star}
+retains order $p$ with the same leading coefficient. Choose $U^{p-2r}$
+equal to the bracket divided by $x^p$ to obtain $d^*=X^p$. When $A\ne0$
+choose $[x^T]H$ to kill $B^*$ as well. At most one parameter remains.
+
+It remains to treat $d=x^{2r}D(x)$ with $\lambda=D(0)\ne0$ and
+$r\le s\le2r-1$. Write $D$ modulo $x^{e-2r}$. The first equation of
+\eqref{eq:B-star} becomes
+\begin{equation}\label{eq:B-D}
+D^*(xU)+1/4=(1+H)^2(D+1/4).
+\end{equation}
+For $\lambda=-1/4$ the right side can always be made zero or a monomial
+in $X$ by choosing $U$, even after prescribing $[x^T]H$. Thus we may
+kill $B$ if $A\ne0$ and have at most one free parameter. In the sequel
+$\lambda\ne0,-1/4$. Whenever $A=0$ and a nonzero scaling weight on
+$B$ is used, we separate the stratum $B=0$ from $B\ne0$. On the
+latter stratum scaling normalizes $B$ to one.
+
+Three ranges suffice. If $r=k-2$, use (a) below. If $r\le k-3$ and
+$s\ge4$, failure of \eqref{eq:B-exclusions} forces $s\ge2k-7$ whence
+$r=k-3$, $s=2r-1$, covered by (b). If $s\le3$, only $s=r=2$, $k\ge6$
+remains, covered by (c).
+
+\textbf{(a) $r=k-2$.} Multiplying $y$ by an arbitrary unit $V$ of
+constant term one preserves $c$ modulo $x^{k-1}$ and replaces $d$ by
+$V^2d$. Normalize $D=\lambda$. If $A\ne0$, $d_0\ne0$, varying $h$ as in
+\S\ref{subsec:B-velocities} kills $B$ (the change $y\mapsto y+hw$ does so
+exactly since $w^2=Ad_0Z$). If $A\ne0$, $d_0=0$, then $s\le2r-2$. Take
+$Y=Vy+vx^{s+1}$, $X=x$. In
+$d^*=V^2d+v^2x^{2s+2}-vx^{s+1+r}$ choose $V(0)=1$ to retain $d$ by
+taking a unit square root; this is possible since $s+1+r>2r$. Now
+$w^*=w$ up to $R,Z$, both killed by $y$. Also $R^*=R+vZ$, so
+$B^*=B-vA$ may be set to zero. The weight of $A$ in \eqref{eq:B-star} is
+$r-1\ne0$, and the weight of $B$ if $A=0$ is nonzero by exclusion of
+$s=2k-6$. Thus only $\lambda$ need remain.
+
+\textbf{(b) $s=2r-1$ with $r\ge3$, $k=r+3$.} Here $d_0=\lambda$. Reduce
+$D$ to $\lambda+\mu x$. Here $K=2$, so multiplication of $y$ by
+$1+x^2V(x)$ already preserves $c$ modulo $x^{k-1}$ and permits arbitrary
+changes of $D$ in orders at least two. If $A=0$ and $\mu=0$, then $B$
+has weight $3r-e=1+r-k\ne0$, leaving only $\lambda$. If $A=0$ and
+$\mu\ne0$, take $Y=U^r(1+vx^K)y$, $X=xU$ with $U(0)=1$ chosen by
+\[
+\lambda+\mu xU=(1+vx^K)^2(\lambda+\mu x).
+\]
+This preserves $D$ and $c$. Since $r+K=k-1$, the discarded
+coefficient is $\alpha=v$. Thus $B$ shifts by $v\lambda$ and can
+be killed. Scaling
+$x$ as in \eqref{eq:B-star} normalizes $\mu$. If $A\ne0$, varying $h$
+gives an independent velocity of $B$. An independent velocity of $\mu$
+at fixed $A,\lambda$ follows from \eqref{eq:B-vel}: take $G=1$,
+$F=f=0$, $P=-k\lambda x^s$, $L_0=0$, choosing the higher terms of $L$
+so that $\dot c=0$ through degree $k-2$. The coefficient $L_1$ then
+equals $-A$ since $r\ge3$. Reading $x^{2r+1}$ in $\dot d$ gives
+$\dot\mu=-2\lambda A\ne0$. Higher terms of $\dot D$ can be canceled
+independently by the same unit changes used to remove terms of degree
+at least two in $D$. This leaves the two displayed velocities
+independent. The diagonal scaling in \eqref{eq:B-star} also varies $A$,
+since $2r+1-k=r-2\ne0$. These three independent orbit velocities
+exist at every point of the four-parameter family with $A\ne0$
+and $\lambda\ne0,-1/4$. The transverse rank is therefore at most one
+on each orbit-dimension stratum.
+
+\textbf{(c) $s=r=2$, $k\ge6$.} We have $d_0=0$ and $T=1$, so
+\eqref{eq:B-D} normalizes $D=\lambda$. If $A=0$, the weight of $B$
+is $3r-e=4-k\ne0$. For $A\ne0$ take in \eqref{eq:B-vel}
+\[
+ G=1,\qquad F=f=h=0,\qquad L=2x,\qquad
+ P=2\lambda x^3-\tfrac A2 x^{k-2}.
+\]
+The term of degree $k-2$ in $2P$ cancels the correction $AG_0x^{k-2}$.
+As $d_1=\lambda$ and $P_3=2\lambda$, substitution gives
+\[
+ \dot c=\dot A=0,\qquad \dot d=\tfrac A2 x^k+Bx^{k+1},\qquad
+ \dot B=-(k+2)A\lambda.
+\]
+To cancel $\dot D$ use \eqref{eq:B-D} with $U=1$ and
+\[
+ H=-\eps\frac{(A/2)x^{k-4}+Bx^{k-3}}{2(\lambda+1/4)}.
+\]
+Since $k-4\ge2>T$, this leaves $A,B$ unchanged by \eqref{eq:B-star}.
+We have obtained a pure nonzero $B$ velocity. Scaling moves $A$ with
+weight $5-k\ne0$, so the transverse rank on $(\lambda,A,B)$ is at
+most one throughout this branch. This proves the upper bound
+and together with the lower bounds in Subsections~\ref{subsec:B-k3}
+and~\ref{subsec:B-families} completes the proof of the theorem.
+\end{proof}

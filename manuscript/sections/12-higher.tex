@@ -110,29 +110,7 @@ plane. The Grassmannian count gives
 by concavity and the endpoints $c=5,14$.
 \end{proof}
 
-\begin{lemma}\label{lem:ternary-cubic}
-The projective ternary cubic forms under $\PGL_3$ have modality one: the smooth forms have orbit dimension $8$ and the singular forms have finitely many orbits. The projective stabilizer of a smooth cubic is finite. The affine ternary cubics under $\GL_3$, with the zero cubic included as a separate point, also have modality one.
-\end{lemma}
-
-\begin{proof}
-For a smooth cubic $f$ the partials have no common projective
-zero, hence form a regular sequence in $\C[x,y,z]$. Their Koszul
-syzygies generate and have quadratic coefficients. Thus a projective
-infinitesimal stabilizer $(AX)\cdot\nabla f=\lambda f$ satisfies
-$((A-\lambda I/3)X)\cdot\nabla f=0$ by Euler's identity, forcing
-$A$ scalar. The projective stabilizer is finite. The smooth open
-subset of $\mathbb P^9$ contributes $9-8=1$.
-
-A cubic singular at $(0:0:1)$ has form $zq_2(x,y)+f_3(x,y)$.
-For $q_2=0$ there are just the three binary root patterns.
-Otherwise take $q_2=xy$ or $x^2$. Translating $z$ by a linear form
-reduces $f_3$ modulo multiples of $q_2$ to $ax^3+by^3$ or
-$axy^2+by^3$, respectively. In the second case with $b\ne0$
-a shear in $y$ kills $a$ modulo $x^2$. Diagonal scalings normalize
-all remaining nonzero coefficients. This gives finitely many
-singular orbits. Affine nonzero orbits gain one dimension by
-scalar multiplication, and zero adds a single orbit.
-\end{proof}
+\input{sections/plane-cubics}
 
 \begin{lemma}\label{lem:higher-defect}
 Let $H=(1,h_1,\dots,h_e)$ be admissible with $e\ge3$, $n\ge3$, $h_2\ge3$, and let $d$ be its first defect. Suppose $d\ge3$ and $L\le d$. Put $u=h_d$ and $v=h_{d+1}$. Then $\mu(H)\ge2$ unless one of the following holds:
@@ -143,8 +121,10 @@ Let $H=(1,h_1,\dots,h_e)$ be admissible with $e\ge3$, $n\ge3$, $h_2\ge3$, and le
 \end{lemma}
 
 \begin{proof}
+If $v=0$, Theorem~\ref{thm:terminal-formula} leaves exactly
+the two cases in (a). Assume $v>0$.
 By Lemma~\ref{lem:higher-growth}(1) we may take $r\le4$,
-hence $0\le v\le\min(u,4)$ since $L\le d$.
+hence $1\le v\le\min(u,4)$ since $L\le d$.
 Write $D=N_d(n)$ and choose $v$ moving points in $\mathbb P(V^*)$
 with no three collinear. From degree $d+1$ on use evaluation at
 these points and then nested subsets. The kernels recover the
@@ -164,11 +144,7 @@ since $d\ge v-1$. The marked points and this Grassmannian give
  \ge D-n^2+v(n-2).
 \]
 Indeed $(u-v)(D-u)\ge D-v-1$, and linear transport of the graded
-data costs at most $\dim\PGL_n$. Only $n=d=3$, $v=0$ needs
-further inspection. Here the first bound is $u(10-u)-8$, at
-least two for $2\le u\le8$. At $u=1,9$ respectively the sole
-datum is a dual cubic line $M_3$ or a cubic relation line $I_3$.
-Lemma~\ref{lem:ternary-cubic} gives modality one.
+data costs at most $\dim\PGL_n$. Since $v>0$, this gives at least two.
 
 \emph{Equal ranks.}
 For $u=v>0$ let $I_d$ be the entire vanishing space. At each
@@ -370,10 +346,12 @@ Only $c=0$ with $k=0$ or $k=3$ remains. For $k=0$ allow corrections on all of $z
 Here $k=3$, $b=16$ and $c=0$. The multiples of the sole quadratic
 relation $Q$ fill the cubic kernel. Apply the reduction of
 Subsection~\ref{subsec:ternary-nodrop} in four variables.
-The residual cubic has at most three variables, giving at most
-one parameter by Lemma~\ref{lem:ternary-cubic}. For $Q=z^2$
-the projection there recovers a ternary cubic up to linear
-change and scale, so smooth cubics attain the bound.
+The residual cubic has at most $4-\rank Q$ variables. For
+$\rank Q\ge2$ there are only finitely many types. For $Q=z^2$
+the projection there recovers a ternary cubic up to linear change
+and scale. Lemma~\ref{lem:ternary-cubic} gives the upper bound one,
+attained by the smooth family $W_{t,t}(x_1,x_2,x_3)$ with
+$t\ne0,-27/4$.
 
 For $(1,n,9,16)$ with $n>4$ start instead with $z^2=0$ in four
 variables and adjoin an annihilating generator $w$. In this

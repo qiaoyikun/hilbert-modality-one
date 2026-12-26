@@ -7,16 +7,22 @@ python3 -B replay.py
 python3 -B modality.py 1 3 2 2 1
 python3 -B modality.py 1 3 2 2 1 1
 python3 -B modality.py 1 4 9 16
+python3 -B modality.py --terminal 1 3 6 5
 python3 -B lengths.py 35
 python3 -B lengths.py 15 --list
 python3 -B replay.py --full
 ~~~
 
-The three example decisions are respectively 2, 1 and 1. At length 35 the counts are 51 finite and 31 one-parameter functions, for a total of 82. A decision of `>=2` is a lower bound. The label `2` is used for the excluded three-generator cases proved sharp in [Theorem 11.4](../manuscript/sections/11-narrow-two.tex). The full tuple starts with the unit. Omit trailing zeros. The program rejects inadmissible inputs.
+The input starts with the unit. Omit trailing zeros. The program rejects inadmissible inputs. The first three decisions are respectively 2, 1 and 1. At length 35 the counts are 51 finite and 31 one-parameter functions, for a total of 82.
+
+The default command and `decision(H)` retain the threshold labels and references of the [table](through-15.tsv). The label `>=2` records a lower bound. The label `2` is reserved for the three-generator cases proved sharp in [Theorem 11.4](../manuscript/sections/11-narrow-two.tex).
+
+For a last degree $d\ge 2$ with all earlier layers full, `--terminal` gives the **exact modality** by [Theorem 3.8](../manuscript/sections/terminal.tex). With $n=H_1$, $q=H_d$ and $r=\binom{n+d-1}{d}-q$, the answer is $\max(0,qr+1-n^2)$. Thus the fourth command gives 17, since $q=r=5$ and $n=3$. The function `terminal_modality(H)` returns this integer, including zero for a full truncation. For an admissible input outside the theorem it returns `None` and the flag reports a scope error. Both Python functions raise `ValueError` for inadmissible inputs.
 
 ## What each check tests
 
 * [replay.py](replay.py) verifies the SHA-256 manifest, rebuilds [the table through length 15](through-15.tsv), tests boundary examples and checks the forty transcript rows and matrix sizes. The full option also runs the next three tests. Replay the manifest on the original extracted files before editing them.
+  The default replay also checks all 1,688 terminal inputs with $1\le n\le 6$ and $2\le d\le 6$. It compares the zero and at-most-one tests with [finite_type.py](finite_type.py) and [validate.py](validate.py), checks the eight profiles of modality one and tests symmetry under exchanging positive $q$ and $r$.
 * [check_threshold.py](check_threshold.py) streams **all 1,567,257 admissible functions through length 43**. It compares [modality.py](modality.py), the [short union test](validate.py), the earlier [finite classifier](finite_type.py) and separate finite and positive generators. [crosscheck.py](crosscheck.py) uses lexicographic monomials for admissibility. The output must equal [counts.txt](counts.txt). The 1,341 zero and 825 positive functions are disjoint. The complement has 1,565,091 functions, including 115 with the stronger label `2`. The script also exercises 6,512 boundary inputs through $k=120$ and checks the generating-function numerator and all coefficients through length 120.
 * [lengths.py](lengths.py) with `--check` compares [the formulas in Section 15](../manuscript/sections/14-counts.tex) with 68,005 listed functions through length 256 and checks the two arithmetic corrections by direct enumeration to 100,000 in their stated ranges.
 * [word_check.py](word_check.py) works over $\mathbb Q(u,v)$ with integer polynomial elimination. It regenerates the actual Hilbert functions and both ranks for all forty named families in [Witness.txt](Witness.txt). [Hand-checks.md](Hand-checks.md) explains the rank test and several delicate examples.

@@ -11,14 +11,16 @@ isomorphism classes or lower it. The Lean theorem
 \]
 Its proof decides three numerical tests and applies three general
 theorems. We describe the formalisation~\cite{project} behind these
-tests and its relation to the mathematical proofs~\cite{finite,modality}.
+tests and its relation to the companion proof~\cite{modality}.
+The finite list appeared earlier in~\cite{finite}. The library proves
+its two implications before assembling the modality-one rows.
 
 For a commutative Artinian local $\C$-algebra $A$ with residue field $\C$
 put $h_i=\dim_\C \fm^i/\fm^{i+1}$, using ordinary powers of the maximal
 ideal and $\fm^0=A$. Write $H=(h_0,\ldots,h_e)$ up to the last nonzero
 term, $\ell=\sum_{i=0}^e h_i$, and $\power ab$ for $b$ copies of $a$.
-Modality $\mu(H)$ measures the largest dimension of a family meeting
-each isomorphism class only finitely often. Lean derives this
+For a realisable $H$, modality $\mu(H)$ is the largest dimension of
+an algebraic family meeting each isomorphism class only finitely often. Lean derives this
 interpretation from orbit strata in \cref{sec:modality}.
 Let $\fin$ consist of the field and rows F1--F12, and $\one$ of
 rows A--G, with the parameter ranges in~\cite[Tables~1--4]{modality}.
@@ -44,10 +46,13 @@ The opening examples are $H_{3,s}$ for $s=0,1,2$, in F10, the
 exact-two range and E respectively. Off both lists the general
 conclusion is a lower bound.
 
-The first five propositions below are specified in \file{Statements.lean}
-and proved jointly by \lean{fiveStatements}. The others count distinct
-admissible functions by length. References are to~\cite{modality}.
-We omit the namespace \lean{HilbertModality}.
+The first five rows below give the five targets of \file{Statements.lean}.
+Each has a standalone proof. The theorem \lean{fiveStatements}
+proves their conjunction \lean{FiveStatements}.
+The next group records further results used in the companion, and
+the last counts distinct Hilbert functions by length.
+References are to~\cite{modality}. We omit the namespace
+\lean{HilbertModality}.
 
 \begin{center}
 \small
@@ -57,9 +62,15 @@ Subject & Companion & Lean declaration\\
 \midrule
 Numerical test and existence & Prop.\ 2.11 & \lean{admissibilityStatement}\\
 Finiteness equivalence & Prop.\ 2.7 & \lean{finitenessCriterion}\\
-Presentations and families & Thm.\ 2.3, Prop.\ 2.5 & \lean{presentationStatement}\\
+Presentations and families of laws & Thm.\ 2.3, Prop.\ 2.5 & \lean{presentationStatement}\\
 Classification at the threshold & Thm.\ 14.1 & \lean{classificationStatement}\\
-Exact modality on $H_{k,s}$ at two & Thm.\ 11.4 & \lean{exactTwoStatement}\\
+Exact modality two on $H_{k,s}$ & Thm.\ 11.4 & \lean{exactTwoStatement}\\
+\midrule
+Arbitrary invariant unions & Thm.\ 2.3 & \lean{transportShift}\\
+Powers of a chosen generator & Lem.\ 3.6 & \lean{ScalarTail.chain_of_power}\\
+Full growth before the last layer & Thm.\ 3.8 & \lean{MainResults.terminal_formula}\\
+Quadratic threshold & Prop.\ 4.2 & \lean{MainResults.quadratic_threshold}\\
+\midrule
 Counting modality one & Thm.\ 15.1 & \lean{Counts.count_one}\\
 Counting modality at most one & Thm.\ 15.2 & \lean{Counts.count_at_most_one}\\
 Asymptotics and equivalences & Cor.\ 15.3 & \lean{Counts.counts}\\
@@ -67,11 +78,15 @@ Asymptotics and equivalences & Cor.\ 15.3 & \lean{Counts.counts}\\
 \end{tabularx}
 \end{center}
 
-The seven supplements are separate from the library. Among other
-consequences they give continuum many classes outside $\fin$ and a
-binary curve with an obstruction to standard grading
-(\cref{cor:continuum,prop:curve}). See \cref{sec:verification} for
-the scope of these checks.
+\lean{MainResults.threshold} states the classification using the quotient
+by unmarked isomorphism and the freely indexed rows.
+\lean{MainResults.embedding_bound} gives $h_1\le4$ at modality one.
+
+The library also proves that an admissible list outside $\fin$
+has continuum many classes. The seven supplementary files include
+a second proof of this result and a binary curve with an obstruction
+to standard grading (\cref{cor:continuum,prop:curve}).
+\Cref{sec:verification} describes the separate checks.
 
 Loginov~\cite{loginov} attributes the finiteness question to Arzhantsev
 and solves the standard graded binary case. The abstract of

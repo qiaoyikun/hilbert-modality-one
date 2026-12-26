@@ -3,16 +3,17 @@
 \subsection{From the statement to the checked constants}
 
 We used Lean 4.21.0 (commit \file{6741444a63ee}) and the Mathlib pin
-of \cref{sec:reuse}. The 573 library files include the root and
-contain 73,177 physical lines with comments and blanks. The eight Lean files
-in \file{Checks/} and seven report proofs are separate.
+of \cref{sec:reuse}. The 629 library files include the root and
+contain 125,875 physical lines with comments and blanks. The eight Lean files
+in \file{Checks/} and the seven report supplements are separate.
 \file{evidence/sources.sha256} records the inputs.
 \Cref{tab:check} gives the scope of the companion checks.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Companion claims and the level at which they are checked.
-An initial capital in \file{Checks/} denotes the original project.}
+\file{Checks/} is relative to \file{HilbertModality/} and
+\file{checks/} to the report directory.}
 \label{tab:check}
 \medskip
 \begin{tabularx}{\linewidth}{@{}P{48mm}L@{}}
@@ -28,7 +29,8 @@ Proposition 2.7 of~\cite{modality} &
 \lean{finitenessCriterion} gives the equivalence.
 \file{Checks/Proofs.lean} gives a finite orbit union on each stratum
 at modality zero. \file{Checks/OrbitOpenness.lean} gives openness of
-a law orbit in its closure.\\
+a law orbit in its closure. \file{Terminal/Classes.lean} gives
+the cardinality at positive modality.\\
 \addlinespace
 Proposition 2.13 of~\cite{modality} &
 \lean{Infinitesimal.upper} excludes excess two.
@@ -36,9 +38,9 @@ Proposition 2.13 of~\cite{modality} &
 inequality for each nonempty stratum.\\
 \addlinespace
 Rows in~\cite[Tables~1--4]{modality} &
-\lean{ModalityPaper.shape_summary} in
-\file{checks/Correspondence.lean} assembles the finite, exact-zero,
-exact-one, upper-one and lower-two equivalences for admissible $H$.\\
+\lean{MainResults.threshold} uses the unmarked quotient.
+\lean{ModalityPaper.shape_summary} in \file{checks/Correspondence.lean}
+checks the version using finite sets of representatives.\\
 \addlinespace
 Counting and real cutoffs &
 \file{Checks/Counts.lean} includes the sharp finite formula.
@@ -48,10 +50,11 @@ real $X$ with the stated constants.\\
 \end{tabularx}
 \end{table}
 
-The intrinsic injection indexed by $\N$ is in the library.
-The continuum result of \cref{cor:continuum} and the computations for
-\cref{prop:curve} are supplements. Exact class counts in F9 remain
-outside both.
+The library proves \cref{cor:continuum}. A second proof in
+\file{checks/Continuum.lean} and the calculations for
+\cref{prop:curve} are separate. In F9 the library counts eight
+classes for $s=0$. For $s>0$ the certificate establishes finiteness
+without computing the exact number of classes.
 
 \subsection{Axiom audit and replay}
 
@@ -66,14 +69,25 @@ This check leaves the interpretation of definitions to the reader.
 zero, excludes project modules from that base and replays safe project
 constants in dependency order with the same Lean kernel. It rejects
 project axioms, excluded theorems and inconsistent duplicate names,
-and requires named targets. Mathlib itself is imported.
+and requires named targets, including the terminal formula, the stratum theorem,
+the order theorem, the scalar-tail calculation and the explicit
+pencil and cubic results. The check rejects imports of \lean{FiniteHilbert} and its
+submodules. Mathlib itself is imported.
 
-The replay succeeded on 15,778 distinct safe declarations. Among
-12,444 theorem entries it found 97 repeated copies, leaving 12,347
-distinct theorem names. The other declarations comprise 2,946
-definitions and 485 entries of other kinds. These figures count
+The dependency check compares selected results on cubic forms
+and pencils with the proofs of \lean{intrinsicFiniteClassification},
+\lean{classificationStatement} and \lean{MainResults.terminal_formula}.
+It finds no path between the two groups in either direction. For the grid test it checks that the proof for the
+output class reaches both the rank and Hessian calculations.
+
+The replay succeeded on 24,520 distinct safe declarations. Among
+19,051 theorem entries it found 98 repeated copies, leaving 18,953
+distinct theorem names. The other declarations comprise 4,782
+definitions and 785 entries of other kinds. These figures count
 internal and generated names as well as human-facing theorems.
-Only the external packages were cached at the start of the build.
+This run reused matching compiled modules from the previous edition.
+Lean compiled the new terminal proofs and all affected modules from
+source. The kernel replay covered the entire revised library.
 \file{checks/ReplaySupplements.lean} replays two groups separately
 over their imports. The first comprises \file{OrbitOpenness.lean},
 \file{Counts.lean} and \file{Proofs.lean} from \file{Checks/}.
@@ -86,7 +100,15 @@ The report's \file{checks/Dependencies.lean} extracts project constant
 references from both types and bodies of safe declarations.
 The script \file{checks/metrics.py} follows these references transitively,
 counting the starting name once. \Cref{tab:deps} shows selected results.
-These sets overlap. For example \lean{Counts.counts} reaches the
+The script \file{checks/alignment.py} compares the declaration tables
+in the introduction and in the companion's Appendix D with the
+compiled library. In particular, the first five proof types must be the five
+propositions in \lean{FiveStatements}. The check also matches each
+row A--G to the file defining its upper bound. These comparisons
+check names and references. Interpreting the mathematical statements
+still requires reading their definitions.
+
+The sets in \cref{tab:deps} overlap. For example \lean{Counts.counts} reaches the
 classification through the proof identifying the numerical counts
 with their geometric definitions.
 
@@ -99,16 +121,20 @@ with their geometric definitions.
 \toprule
 Starting declaration & All names & Theorem names\\
 \midrule
+\lean{ScalarTail.Chain.graded} & 45 & 37\\
 \lean{Fibers.decomposition} & 178 & 137\\
 \lean{familyThresholds} & 385 & 290\\
 \lean{Infinitesimal.upper} & 466 & 352\\
 \lean{presentationStatement} & 604 & 455\\
+\lean{MainResults.terminal_formula} & 3,242 & 2,634\\
+\lean{MainResults.quadratic_threshold} & 3,256 & 2,648\\
 \lean{intrinsicFiniteClassification} & 5,196 & 4,436\\
 \lean{exactTwoStatement} & 5,842 & 4,992\\
-\lean{classificationStatement} & 11,812 & 10,213\\
-\lean{Counts.count_one} & 12,109 & 10,421\\
-\lean{Counts.count_at_most_one} & 12,263 & 10,534\\
-\lean{Counts.counts} & 12,360 & 10,617\\
+\lean{classificationStatement} & 14,053 & 12,067\\
+\lean{MainResults.threshold} & 14,138 & 12,114\\
+\lean{Counts.count_one} & 14,350 & 12,275\\
+\lean{Counts.count_at_most_one} & 14,504 & 12,388\\
+\lean{Counts.counts} & 14,601 & 12,471\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -117,7 +143,13 @@ The expression for \lean{classificationStatement} uses
 \lean{OneTemplate.lower}, \lean{remainingCases} and
 \lean{Infinitesimal.intrinsic}. Neither the pencil example nor
 \lean{higherModalityBounds} is required in that expression.
-Such paths record references, including both directions of a cited
+The proofs for rows B, D, F and G each reach
+\lean{MainResults.terminal_formula}. The latter reaches the two
+weight estimates and the higher-degree test. There is no path back
+to the classification, the previous separate upper bounds, or
+the explicit pencil family.
+Such paths record references,
+including both directions of a cited
 equivalence. They do not prove mathematical necessity.
 
 \subsection{Reproducing the checks}
@@ -133,7 +165,8 @@ lake env lean -DautoImplicit=false --run Checks/Replay.lean
 \end{quote}
 In the report directory, \file{bash checks/check_project.sh} runs
 these commands, verifies the manifests, checks the remaining files,
-recomputes \cref{tab:deps} and replays the supplements.
+compares the two papers with the compiled declarations, recomputes
+\cref{tab:deps} and replays the supplements.
 Selected outputs are in \file{evidence/verification.txt}.
 
 Among all $16{,}384$ candidate lists through length $15$, 762 are

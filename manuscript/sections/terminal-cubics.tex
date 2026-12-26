@@ -1,0 +1,75 @@
+\subsection{Cubic eigenspaces}
+
+\begin{lemma}\label{lem:terminal-cubics}
+Let $k\subseteq\C$ be a subfield and $T$ a nonscalar endomorphism of
+the space of $n\ge3$ letters. Let $u$ be the largest eigenspace dimension of its
+infinitesimal action $D$ on cubics. Then
+\[
+ k_T+u\le N,\qquad
+ k_T=\operatorname{trdeg}_k k(T),\qquad N=\binom{n+2}{3}.
+\]
+The same bound holds on the dual space.
+\end{lemma}
+
+\begin{proof}
+Write $h$ for the largest eigenspace dimension of $T$. Subtracting
+a suitable scalar leaves a matrix of rank $n-h$, determined by
+$n-h$ rows and columns meeting in an invertible minor. Hence
+$k_T\le n^2-h^2+1$. We bound $u$ by passing to nilpotent matrices.
+If $s g_sTg_s^{-1}$ tends to $E$ as $s\to0$, then
+$u\le\dim\ker D_E$, where $D_E$ denotes the cubic action of $E$.
+Indeed the eigenspace for $\lambda$ transforms into one for
+$s\lambda$, and rank cannot increase in the limit. Transposition
+and change of sign preserve the largest eigenspace dimension.
+
+\emph{Counting the kernel.}
+Give a Jordan block of length $l$ the weights $2i-l+1$ for
+$0\le i<l$. In a rescaled basis take
+$E v_i=\sqrt{(i+1)(l-1-i)}\,v_{i+1}$, with the last image zero.
+Make these bases orthonormal. Then $[E,E^*]$ acts by the weights.
+On the symmetric tensors of degree three, $D_E^*=D_{E^*}$ and
+$[D_E,D_E^*]$ acts by the sum of the three weights, since the
+actions on different factors commute. Thus on the weight space $P_j$,
+\[
+ \|D_E^*v\|^2-\|D_Ev\|^2=j\|v\|^2.
+\]
+Consequently $D_E:P_j\to P_{j+2}$ is injective for $j<0$ and
+surjective for $j\ge0$ by injectivity of its adjoint on $P_{j+2}$.
+Summing the kernel dimensions gives $\dim P_0+\dim P_1$.
+
+\emph{Pairs of independent vectors.}
+For $1\le a\le\min(\lfloor n/2\rfloor,n-h)$ a general $a$-plane $U$
+has $\dim(U+TU)=2a$. Indeed, planes containing an eigenline
+depend on at most $h-1+(a-1)(n-a)$ parameters. Those containing
+$v,Tv$ independent depend on at most $n-1+(a-2)(n-a)$, by first
+choosing the line of $v$ (this case requires $a\ge2$). Both bounds
+are below $a(n-a)$, and the two cases exhaust failure of injectivity
+of $U\to V/U$, $v\mapsto Tv\bmod U$, where $V$ is the letter space.
+
+Take $g_s$ equal to $sI$ on $U$ and the identity on a complement
+containing $TU$. The limit $E$ equals $T$ on $U$ and vanishes on
+the complement. Its weights are $a$ copies each of $1,-1$ and
+$c=n-2a$ zeros. Counting cubic monomials of weights zero and one gives
+\[
+ u\le \binom{c+2}{3}+a^2c+a\binom{c+1}{2}+a\binom{a+1}{2}.
+\]
+Take $a=\min(3,\lfloor n/2\rfloor,n-h)$. For $a=3$ the resulting
+bound on $N-u$ is $n^2+(n^2-9n+22)/2\ge n^2$. For $a=1$ and
+$h=n-1$ it is $\binom{n+1}{2}\ge2n\ge k_T$.
+For $a=2$ it is $n^2-n+2$, sufficient whenever $h^2\ge n-1$.
+This holds if $h\ge2$, since then either $n\le5$ or $h=n-2$.
+
+\emph{Small cyclic matrices.}
+There remain $h=1$ and $n=3,4,5$. There is one Jordan block per
+eigenvalue, so a cyclic basis $v_i=T^iv_0$ exists. Taking
+$g_s v_i=s^{-i}v_i$ gives a single nilpotent block in the limit.
+Its cubic monomials of weights zero and one correspond to
+$0\le i\le j\le l<n$ with $i+j+l=\lceil3(n-1)/2\rceil$.
+There are respectively $2,3,5$ such triples. This suffices for
+$n=4,5$ and for $n=3$ with $k_T\le8$. If $n=3$ and $k_T=9$,
+the entries of $T$ are algebraically independent. The discriminant
+of the characteristic polynomial of $D$ is a nonzero polynomial
+in those entries, since distinct cubic monomials for
+$T=\operatorname{diag}(1,4,16)$ have distinct sums of weights.
+Hence $u=1$ in this last case.
+\end{proof}

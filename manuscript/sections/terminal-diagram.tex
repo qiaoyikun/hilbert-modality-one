@@ -1,0 +1,88 @@
+\subsection{The specialization order in terminal modality one}\label{subsec:terminal-diagram}
+
+Order the classes by $B\le A$ if a presentation of $B$ belongs to
+the closure of the presentation orbit of $A$. By the comparison of closures in the proof
+of Theorem~\ref{thm:modality}, the same order
+results from laws. A set of classes is closed, dense or constructible
+when its union of presentation orbits is so. Draw arrows downwards
+for covers in this order.
+
+\begin{corollary}\label{cor:terminal-diagram}
+Suppose $qr=n^2$ in Theorem~\ref{thm:terminal-formula}.
+Every infinite set of classes is dense and every constructible set
+is finite or cofinite. Put
+\[
+ J=\{B:\text{infinitely many classes }A\text{ satisfy }B<A\}.
+\]
+Apart from finitely many exceptions, the classes are maximal and
+have strict lower set $J$. The order is therefore given by a finite
+diagram with one marked maximal vertex repeated continuum many
+times. Its outgoing arrows go to the maximal elements of $J$.
+Complementary last layers have the same diagram.
+\end{corollary}
+
+\begin{proof}
+The Grassmannian is irreducible of dimension $b=P+1$, and only
+finitely many orbits have dimension below $P$, by
+Theorem~\ref{thm:terminal-formula}. A proper closed subset has
+dimension at most $P$. Each $P$-dimensional orbit contained in it
+has closure an irreducible component, and no two such orbits share
+a closure. This proves density. Two disjoint dense constructible
+sets are impossible, since each contains a nonempty open.
+
+Proper specialization lowers orbit dimension, so the nonmaximal
+classes form a finite set. For each such $B$, the set of $A$ with
+$B<A$ is constructible by Lemma~\ref{lem:orbit-equations}.
+Outside a finite set of $A$ this comparison therefore holds exactly
+when $B\in J$. Keep all exceptional vertices individually and
+replace the maximal vertices with lower set $J$ by one marked vertex.
+The multiplicity follows from Proposition~\ref{prop:finite-iff-zero}.
+This rule is intrinsic to the order, and expanding the marked vertex
+recovers it. Even the topology is recovered, since the proper closed
+sets are exactly the finite lower sets. Annihilator duality preserves
+the order and the mark.
+
+If orbit dimensions are recorded, retain separately all vertices
+with $p<P$ and label the repeated vertex by $P$ in presentation
+coordinates. For laws add $D(D-n)$ to each label. The finite set
+of exceptions with this convention is stable under $\Aut(\C/k)$
+for any $k\subseteq\C$, because conjugation preserves order and
+dimension. Each exceptional class thus has $d_k=0$ by
+Corollary~\ref{cor:generic-conjugacy}. Their finitely many tables
+can all be defined over one finite extension of $k$.
+\end{proof}
+
+\begin{example}[The two binary quartics]\label{ex:quartic-diagram}
+For $(1,2,3,4,q)$ with $q=1,4$, the presentation problem is that
+of a degree-four divisor on $\mathbb P^1$ up to projectivity.
+Write multiplicities as partitions. The four exceptional vertices
+form a diamond, and the marked vertex represents the squarefree
+classes. With the mark denoted by $*$, the entire order is
+\[
+ \begin{array}{@{}ccccccc@{}}
+ 1111_* &&&& 211\\[-2pt]
+ &\searrow&&\swarrow&&\searrow\\[-2pt]
+ &&31&&&&22\\[-2pt]
+ &&&\searrow&&\swarrow\\[-2pt]
+ &&&&4
+ \end{array}
+ \qquad J=\{31,4\}.
+\]
+There is one class for each pattern with at most three points, by
+triple transitivity. The presentation orbit dimension is the smaller
+of three and the number of distinct points. In particular $211$
+is exceptional even though its orbit has the largest dimension.
+
+To check all limits, label the four points and take the closure of
+the graph of their simultaneous transformation in
+$\mathbb P(\operatorname{Mat}_2)\times(\mathbb P^1)^4$.
+Projection followed by forgetting the labels is proper, so this
+gives the entire orbit closure. An invertible matrix stays in the
+orbit. For a rank-one matrix every point off the kernel goes to the
+image point, and coincident points stay coincident. Thus a proper
+limit has either one point or two with masses $m,4-m$, where $m$
+is the multiplicity of a source point. Conversely put that point
+at infinity and scale the affine coordinate to zero. Choosing
+infinity outside the support gives the single point. These limits
+give precisely the displayed covers.
+\end{example}

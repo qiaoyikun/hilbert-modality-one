@@ -282,11 +282,11 @@ For the upper bound return to \(n=4\) with \(p=0\). We now allow
 general \(a,Q,T\) in \eqref{eq:pure-table} and use the generator
 changes realizing \eqref{eq:pure-transform}. First put \(Q\) in a fixed form by rank, and use \(\tau\) to clear \(a\) on a nondegenerate complement of its radical. On the radical \(a\) is zero or a chosen first covector.
 
-For $Q$ of rank three the regular-pencil argument in the proof
-of Proposition~\ref{prop:e-two} reduces the self-adjoint operator
-$Q^{-1}T$ to Jordan data by isometry. Formula~\eqref{eq:pure-transform}
-allows arbitrary affine changes of the eigenvalues via $\alpha,\zeta$,
-leaving at most one parameter among three.
+For $Q$ of rank three we have $a=0$. By Lemma~\ref{lem:fixed-output}
+the Jordan data of $Q^{-1}T$ determine $T$ up to isometry of $Q$.
+With $l=1$ and $\tau=0$, \eqref{eq:pure-transform} still allows
+$\lambda\mapsto(\lambda-\zeta)/\alpha^e$ on the eigenvalues.
+This leaves at most one parameter among three.
 
 If \(Q\) has rank two, use a hyperbolic plane with matrix \(J\) and one radical coordinate. Write
 \[
@@ -325,15 +325,14 @@ finite orbit fibres and gives $\mu(H)\ge n-3$.
 For the upper bound take $n=4$.
 \emph{Split.} The changes following Lemma~\ref{lem:gf-leading}
 add $l(v,-)$ to $\beta$ and $m(h,-)$ to $\gamma$, leaving only
-the covectors modulo these images. If both forms are invertible,
-the self-adjoint argument for $k=2$ and independent scalings leave
-at most one parameter. Suppose $l$ alone is invertible, exchanging
-axes if necessary. For rank-one $m$, its defining covector is
-isotropic or nonisotropic for the dual of $l$. Each type gives
-one orbit up to scaling and isometry, as seen in a hyperbolic
-basis. Only one coordinate of $\gamma$ remains. For $m=0$,
-diagonal isometries in that basis leave at most one parameter
-in $\gamma$.
+the covectors modulo these images. If $l$ is invertible,
+Lemma~\ref{lem:fixed-output} reduces $l^{-1}m$ to Jordan data.
+Independent scalings normalize any one nonzero eigenvalue. For
+rank two $m$ this leaves at most one parameter. For rank one
+there is at most one nonzero eigenvalue and only one coordinate
+of $\gamma$ remains. For $m=0$ the common scaling below reduces
+the two coordinates of $\gamma$ to at most one parameter.
+Exchange the axes if only $m$ is invertible.
 
 Two rank-one forms are fixed up to finitely many choices by equality or independence of the defining lines, using independent scalings. There are at most two residual covector coordinates, and scaling \(x,y\) by \(t^2\) and \(Z\) by \(t^k\) fixes the forms and scales both coordinates by \(t^{2-k}\). For one rank-one form \(l\) and \(m=0\) take \(l=\operatorname{diag}(1,0)\). The shears adding the second basis vector to the first clear the first coordinate of \(\gamma\) when its second is nonzero. They preserve the residual coordinate of \(\beta\) modulo the image of \(l\). Again at most two coordinates remain before the same common scaling. With both forms zero, two covectors modulo \(\GL(Z)\) have at most one parameter, coming from proportionality. This completes the split bound.
 
@@ -361,7 +360,11 @@ This kills \(x'z'\) and adds \(wR\) to \(y'z'\). The corrections square to zero 
 
 Write \(D_1=\operatorname{diag}(1,0)\), \(D_2=\operatorname{diag}(0,1)\) and use \(J\) for the antidiagonal identity. The following exhausts the ranks.
 
-If \(m\) is nonsingular, \(h,v\) clear \(d,c\). The form \(l\) modulo isometry of \(m\), scalar and addition of a multiple of \(m\) has finitely many types by the two-dimensional self-adjoint calculation of the \(k=2\) case. Both affine operations are available by \eqref{eq:gf-weights4} and \eqref{eq:gf-shears}.
+If $m$ is nonsingular, $h,v$ clear $d,c$. By Lemma~\ref{lem:fixed-output}
+it suffices to classify $m^{-1}l$ up to similarity and the affine
+changes available by \eqref{eq:gf-weights4} and \eqref{eq:gf-shears}.
+These normalize the at most two distinct eigenvalues, giving
+finitely many types.
 
 For rank-one \(m\) take \(m=D_1\). The lower triangular group and the shift in \(l\) give \(l=D_2\), \(J\) or \(0\). Indeed if \(l_{22}\ne0\) clear the cross term by a shear, otherwise keep it if present. The first diagonal is removable by the shift and the remaining entry is scalable. Use \(h_1,v_1\) to clear \(d_1,c_1\). For \(l=D_2\), \(h_2\) clears \(c_2\) and \(d_2\) scales nontrivially by \eqref{eq:gf-weights4} with \(P=\operatorname{diag}(p,q)\), \(p^2=a^k\), \(q^2=a^{k-1}b\). For \(l=J\) impose \(p^2=a^k\), \(pq=a^{k-1}b\). The two weights on \(c_2,d_2\) are \(b/p\), \(b^2/(ap)\), independent since their determinant in \((a,b)\) is \((2-k)/2\). For \(l=0\), \(q\) is free, and the two factors have ratio \(b/a\) in the order \(d_2\) to \(c_2\). This gives finite support choices in all three cases.
 

@@ -7,8 +7,8 @@ and $T_+=\ker\epsilon$ for the augmentation ideal. The locus $Y_H$
 consists of ideals $J\subseteq T_+^2$ with
 $\dim((T_+^i+J)/J)=\sum_{a=i}^e h_a$ for $1\le i\le e+1$.
 Otherwise set $Y_H=\varnothing$. In \lean{Presents}, $J\in Y_H$
-presents $\beta\in X_H$ when $T_+/J$ with its product is linearly
-isomorphic to $(V,\beta)$.
+presents $\beta\in X_H$ when a product-preserving linear bijection
+identifies $(V,\beta)$ with $T_+/J$.
 
 Lifts of a basis of $V/V^2$ give a surjection from $T$ to the
 unitisation with kernel in $T_+^2$. Conversely a frame on $T_+/J$
@@ -20,8 +20,8 @@ is zero, but the law orbit has positive dimension.
 
 \subsection{Quotient charts and a common determinant}
 
-The companion frames $T_+/J$ with $D$ vectors. Lean uses $D+1$
-marks $u_i\in T$ for $T/J$. If their images form a basis, the map
+The companion describes both the radical frame of $D$ vectors and
+the full quotient charts. Lean uses $D+1$ marks $u_i\in T$ for $T/J$. If their images form a basis, the map
 $q:T\to\C^{D+1}$ with kernel $J$ and $q(u_i)=e_i$ is unique.
 Its array records values on spanning words of $e$ slots, each a
 variable or $1$. Changing marks multiplies $q$ by the inverse matrix
@@ -112,6 +112,12 @@ preserves \eqref{eq:threshold}.
 
 \lean{PresentationStatement} requires well-formedness and puts the
 comparison under $e\ge1$, including unrealised lists.
-\lean{transportShift} works for arbitrary invariant subsets without
-constructibility. In the example above it gives $j_X=D(D-n)$.
+Its \lean{UnionShift} clause concerns constructible unions of orbits
+in one stratum. The stronger theorem \lean{transportShift} gives
+\eqref{eq:shift} for arbitrary invariant sets, as in
+\cite[Theorem~2.3]{modality}. In the example above it gives $j_X=D(D-n)$.
+For any set of unmarked classes,
+\lean{TerminalGeometry.Presentation.correspondence} also identifies
+the relative closures on both sides. It characterises irreducibility
+of the ideal locus by primality of the vanishing ideal of the laws.
 All comparisons concern complex points and closure dimensions.

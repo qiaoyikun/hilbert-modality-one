@@ -8,7 +8,15 @@ For every admissible $H$, **modality is at most one exactly on the union of the 
 |---|---|---|
 | Proposition 2.11 | `AdmissibilityStatement` | [admissibilityStatement](HilbertModality/Admissibility.lean) proves all equivalences and constructs a lex quotient. |
 | Proposition 2.7 | `FinitenessCriterion` | [finitenessCriterion](HilbertModality/Criterion.lean) identifies modality zero with finitely many isomorphism classes for every admissible function. |
-| Theorem 2.3 | `PresentationStatement` | [presentationStatement](HilbertModality/FamilyComparison.lean) proves the orbit correspondence, both dimension shifts and all threshold comparisons, including empty loci. |
+| Theorem 2.3 | `PresentationStatement` and `TransportShift` | [presentationStatement](HilbertModality/FamilyComparison.lean) compares orbit strata and all thresholds, including empty loci. [transportShift](HilbertModality/TransportProof.lean) proves the dimension shift on arbitrary invariant subsets. |
+| Lemma 3.6 | `ScalarTail.Chain` | [ScalarTail](HilbertModality/ScalarTail.lean) treats every surviving generator and constructs the covector on the tangent quotient. Purity requires $d<e$. |
+| Theorem 3.8 | `MainResults.terminal_formula` | [Threshold](HilbertModality/Terminal/Threshold.lean) gives the exact answer, [Formula](HilbertModality/Terminal/Formula.lean) the strict drop and extrema and [Automorphisms](HilbertModality/Terminal/Automorphisms.lean) the group dimension. |
+| Corollary 3.10 | `TerminalGeometry.Terminal.Shape.one_classification` | [Diagram](HilbertModality/Terminal/Diagram.lean) reduces the order to a finite marked diagram. |
+| Proposition 4.2 | `MainResults.quadratic_threshold` | [Threshold](HilbertModality/Terminal/Threshold.lean) proves all three comparisons with $n^2$ and identifies the three equality cases. |
+| §3 and Example 3.9 | `TerminalGeometry.Terminal.Flow.derivationCoordinates` | [Derivations](HilbertModality/Terminal/Derivations.lean) splits the generator images, counts forbidden substitutions and gives the polar coordinates. |
+| §4, results 4.3–4.6 | `TerminalGeometry.Segre.Four.counts` | [Congruence](HilbertModality/Terminal/Congruence.lean) preserves the output map. [PencilCount](HilbertModality/Terminal/PencilCount.lean) gives eight ternary classes and 21 quaternary classes outside the four-distinct-root family. |
+| §6.8 | `TerminalGeometry.BinaryPencil.dual_eq` | [SignedLifts](HilbertModality/Terminal/SignedLifts.lean) identifies the involution and proves the field criterion. [SignedRanks](HilbertModality/Terminal/SignedRanks.lean) gives the orbit and derivation dimensions. |
+| Lemma 12.3 | `TerminalGeometry.TernaryCubic.definition_fields` | [PlaneModels](HilbertModality/Terminal/PlaneModels.lean) proves descent for both profiles. [PlaneTest](HilbertModality/Terminal/PlaneTest.lean) classifies rational cubics up to complex equivalence. |
 | Theorem 14.1 | `ClassificationStatement` | [classificationStatement](HilbertModality/HigherClassification.lean) gives the two lists, the complement, the combined threshold, the narrow complement and the intrinsic finite criterion. |
 | Theorem 11.4 | `ExactTwoStatement` | [exactTwoStatement](HilbertModality/NarrowClassification.lean) proves both implications for every $k\ge3$ and $s\ge0$. |
 
@@ -16,12 +24,18 @@ For every admissible $H$, **modality is at most one exactly on the union of the 
 import HilbertModality
 open HilbertModality
 
+example : ModalityExactly [1,3,6,5] 17 :=
+  MainResults.terminal_formula (n := 3) (d := 3) (q := 5)
+    (by decide) (by decide) (by decide) (by decide)
+
 example : HigherModalityBounds := higherModalityBounds
 example : ClassificationStatement := classificationStatement
 example : FiveStatements := fiveStatements
 example (H : HF) (ha : Admissible H) :
     ModalityAtMost H 1 ↔ FiniteTemplate H ∨ OneTemplate H := thresholdClassification H ha
 ```
+
+[MainResults](HilbertModality/MainResults.lean) gives a single statement `MainResults.threshold` using the quotient by unmarked isomorphism. The theorem `MainResults.one_parameter` compares polynomial law families and presentation strata, `MainResults.embedding_bound` gives $h_1\le4$ at modality one, and `MainResults.conditional_limits` proves both conditional limits with the same positive denominator.
 
 ## Finite list
 
@@ -105,12 +119,12 @@ $$
 | Row | Hilbert function | Range |
 |---|---|---|
 | [A](HilbertModality/BinaryResult.lean) | $(1,2^{[k]},1^{[s]})$ | $k\ge3,\ 2\le s,\ s+3\le2k$ |
-| [B](HilbertModality/BinaryTwoCubicBounds.lean) | $(1,2,3,2^{[k-2]},1^{[s]})$ | $k\ge3$ with the ranges below |
+| [B](HilbertModality/TerminalRows.lean) | $(1,2,3,2^{[k-2]},1^{[s]})$ | $k\ge3$ with the ranges below |
 | [C](HilbertModality/BinaryCubicBounds.lean) | $(1,2,3^{[m]},2^{[b]},1^{[s]})$ | The four cases below |
-| [D](HilbertModality/BinaryQuarticBounds.lean) | $(1,2,3,4,1)$, $(1,2,3,4,5,1^{[s]})$, or $(1,2,3,4,4^{[u]})$ | $s\ge2$ and $1\le u\le4$ for the respective families |
+| [D](HilbertModality/TerminalRows.lean) | $(1,2,3,4,1)$, $(1,2,3,4,5,1^{[s]})$, or $(1,2,3,4,4^{[u]})$ | $s\ge2$ and $1\le u\le4$ for the respective families |
 | [E](HilbertModality/NarrowClassification.lean) | $N(k,s)$ | $k\ge3$ and either $s=0,\ k\equiv2\pmod3$, or $s>0,\ (k,s)\notin T$ |
-| [F](HilbertModality/FourScalarBounds.lean) | $(1,4,2^{[t]},1^{[s]})$ | $t\ge1$ and either $t=1$ or $s=0$ |
-| [G](HilbertModality/TernaryUpper.lean) | $(1,3,3,1^{[s]})$, $(1,3,4,5)$, $(1,3,5,7,9)$, $(1,3,6,1)$, $(1,3,6,9)$, $(1,4,8)$, or $(1,4,9,16)$ | $s\ge0$ |
+| [F](HilbertModality/TerminalRows.lean) | $(1,4,2^{[t]},1^{[s]})$ | $t\ge1$ and either $t=1$ or $s=0$ |
+| [G](HilbertModality/TerminalRows.lean) | $(1,3,3,1^{[s]})$, $(1,3,4,5)$, $(1,3,5,7,9)$, $(1,3,6,1)$, $(1,3,6,9)$, $(1,4,8)$, or $(1,4,9,16)$ | $s\ge0$ |
 
 **Row B** uses these ranges of $s$.
 
@@ -268,14 +282,14 @@ lake env lean -DautoImplicit=false --run Checks/Arithmetic.lean
 On a fresh checkout with Elan installed, `lake exe cache get` can populate the Mathlib cache before the first build. To fetch just the imported modules and their dependencies, use
 
 ```sh
-lake exe cache get $(awk '/^import Mathlib\./ {print $2}' HilbertModality/*.lean | sort -u)
+lake exe cache get $(awk '/^import Mathlib\./ {print $2}' HilbertModality/*.lean HilbertModality/Terminal/*.lean | sort -u)
 ```
 
-[Proofs.lean](Checks/Proofs.lean) checks terms against the original types and prints the axiom dependencies of the named proofs. For Proposition 2.7, `Verification.stratum_finite_of_zero` in that file proves the finite union assertion. [OrbitOpenness.lean](Checks/OrbitOpenness.lean) proves `Verification.lawOrbit_open_in_closure` by showing that the boundary of any law orbit in its closure is algebraic. Neither extra clause is part of the type `FinitenessCriterion`. For Proposition 2.13, `Verification.stratum_le_of_lifting` in [Proofs.lean](Checks/Proofs.lean) derives the inequality on every nonempty stratum from [`Infinitesimal.upper`](HilbertModality/InfinitesimalBounds.lean).
+[Proofs.lean](Checks/Proofs.lean) checks terms against the original types and prints the axiom dependencies of the named proofs. For Proposition 2.7, `Verification.stratum_finite_of_zero` in that file proves the finite union assertion. [OrbitOpenness.lean](Checks/OrbitOpenness.lean) proves `Verification.lawOrbit_open_in_closure` by showing that the boundary of any law orbit in its closure is algebraic. The report supplement [Continuum](../formalisation-paper/checks/Continuum.lean) proves the continuum clause for the unmarked quotient. These assertions are separate from `FinitenessCriterion`. For Proposition 2.13, `Verification.stratum_le_of_lifting` in [Proofs.lean](Checks/Proofs.lean) derives the inequality on every nonempty stratum from [`Infinitesimal.upper`](HilbertModality/InfinitesimalBounds.lean).
 
 [Audit.lean](Checks/Audit.lean) traverses every theorem declaration in the imported project modules, including private lemmas and generated theorems. It fails on any dependency beyond `propext`, `Classical.choice` and `Quot.sound`.
 
-[Replay.lean](Checks/Replay.lean) loads only the external dependencies into a fresh environment, then sends the project declarations back through Lean’s kernel. It checks all theorem proofs and coalesces identical copies of generated lemmas. As in `Lean.Environment.replay`, unsafe and partial compiler code is excluded. [Inspect.lean](Checks/Inspect.lean) prints the original definitions. [Examples.lean](Checks/Examples.lean) proves the sample modalities and the existence of two distinct classes for $(1,2,1)$. It also checks `Examples.filteredExample : Examples.FilteredExample` and prints its axiom dependencies. [Counts.lean](Checks/Counts.lean) checks the counted sets, the series, the tables, the sharp finite formula and the asymptotic claims against explicit statements. Replay requires the filtered example, the classification theorems and the enumeration results. The commands above run the files in `Checks` separately from the library replay.
+[Replay.lean](Checks/Replay.lean) loads only the external dependencies into a fresh environment, then sends the project declarations back through Lean’s kernel. It checks all theorem proofs and coalesces identical copies of generated lemmas. As in `Lean.Environment.replay`, unsafe and partial compiler code is excluded. [Inspect.lean](Checks/Inspect.lean) prints the original definitions. [Examples.lean](Checks/Examples.lean) proves the sample modalities and the existence of two distinct classes for $(1,2,1)$. It also checks `Examples.filteredExample : Examples.FilteredExample` and prints its axiom dependencies. [Counts.lean](Checks/Counts.lean) checks the counted sets, the series, the tables, the sharp finite formula and the asymptotic claims against explicit statements. Replay requires the filtered example, scalar-tail results, quadratic comparison, classification theorems and enumeration results. It also rejects a dependency on `FiniteHilbert`. The commands above run the files in `Checks` separately from the library replay.
 
 ## Numerical checks
 

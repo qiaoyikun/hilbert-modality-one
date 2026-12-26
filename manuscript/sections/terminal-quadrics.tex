@@ -1,0 +1,124 @@
+\subsection{Two weights on quadrics}
+
+\begin{lemma}\label{lem:terminal-quadrics}
+Suppose $d=2$, $b=qr\ge n^2$ and $T$ is nonscalar. Let $D$ be
+its infinitesimal action on quadrics or on the dual space. For
+every $D$-invariant $m$-plane $W$ we have $k_T+w\le b$.
+\end{lemma}
+
+\begin{proof}
+For the dual action replace $T$ by $-T^{\mathsf t}$, which
+generates the same field of entries. Use the first two drops of
+Lemma~\ref{lem:terminal-drops}, with
+$u=\dim\ker(D-t)$ and
+$v=\dim(\ker(D-s)\cap\im(D-t))$ for the first two drops.
+Thus $u+v=\dim\ker((D-s)(D-t))$. We prove
+\begin{equation}\label{eq:quadratic-drops}
+ k_T+2u\le 2N,\qquad
+ k_T+u+v\le n^2+\begin{cases}1&t=s,\\2&t\ne s.\end{cases}
+\end{equation}
+For each eigenvalue $\lambda$ of $T$, let $c_\lambda(j)$ count
+its Jordan blocks of length at least $j$, for $j\ge1$. Set
+$C=\sum_\lambda\|c_\lambda\|^2$ and let $h$ be the transcendence
+degree over $k$ of the eigenvalues together. Then
+\[
+ k_T\le n^2-C+h.
+\]
+Indeed the centralizer has dimension $C$. Intertwiners between
+blocks of lengths $p,\ell$ have dimension $\min(p,\ell)$ at equal
+eigenvalues, by choosing the image of a cyclic vector, and zero
+otherwise. Summing these minima by columns gives $C$. Over the
+field of the eigenvalues the conjugacy orbit of the Jordan matrix
+has dimension $n^2-C$, since the invertible centralizer is open
+in the centralizer.
+
+\emph{Contributions of two blocks.}
+Two distinct blocks of lengths $p\le\ell$ at $\lambda,\mu$ give a
+tensor product summand in the symmetric square, of weight
+$\lambda+\mu$. Its nilpotent part is multiplication by $Z=X+Y$
+on $\C[X,Y]/(X^p,Y^\ell)$. Multiplication by $Z$ and $Z^2$ has
+nullities $p$ and $2p-[p=\ell]$, respectively. Indeed we can count
+cokernels. Modulo $Z$ put $Y=-X$. Modulo $Z^2$ the relation
+$(Z-X)^\ell=0$ adds only $X^{p-1}Z=0$ when $p=\ell$, and adds
+nothing for $p<\ell$.
+
+For the square of a single block take the part fixed by swapping
+$X,Y$, which commutes with passage to these quotients by averaging.
+With $L=X-Y$, the quotients have bases $1,L,\ldots,L^{p-1}$,
+with the additional terms $L^iZ$ for $0\le i<p-1$ in the second
+quotient. Indeed modulo $Z^2$ the two relations $(Z\pm L)^p=0$
+give $L^p=L^{p-1}Z=0$. Keeping the even powers of $L$ gives
+nullities $\lceil p/2\rceil$ and $p$.
+
+\emph{One weight.}
+Pair distinct eigenvalues summing to $t$. Each pair contributes
+$\langle c_\lambda,c_\mu\rangle$ to $u$ by summing the minima.
+The eigenvalue $t/2$ contributes
+$(\|c_{t/2}\|^2+o)/2$, where $o$ counts its odd blocks, with
+both terms zero if absent. This follows by separating the diagonal
+blocks in the sum for $\|c_{t/2}\|^2$.
+If there are $a$ pairs and $f$ unpaired eigenvalues other than
+$t/2$, then $h\le1+a+f$ by recording $t$, one member of each pair
+and the unpaired values. Since
+$2\langle c_\lambda,c_\mu\rangle\le\|c_\lambda\|^2+\|c_\mu\|^2$
+and each unpaired value costs at least one in $C$, we have
+$2u\le C-f+o$. Thus $k_T+2u\le n^2+1+a+o\le n^2+n=2N$.
+For the last inequality use $2a+o\le n$ if $a>0$, and $o<n$
+if $a=0$, since $o=n$ would force $T$ scalar.
+
+\emph{Repeated weight.}
+If $s=t$, the blocks at $t/2$ contribute at most $\|c_{t/2}\|^2$
+to $u+v$ by the second nullities above. Each pair contributes
+$2\langle c_\lambda,c_\mu\rangle-e_{\lambda\mu}$, where
+$e_{\lambda\mu}$ counts pairs of blocks of equal length across the
+two eigenvalues. This saves at least one against the two squared
+norms, since $\|c_\lambda-c_\mu\|^2+e_{\lambda\mu}\ge1$ even
+when the column vectors coincide. Thus $u+v\le C-a-f$,
+giving the bound in \eqref{eq:quadratic-drops}.
+
+\emph{Distinct weights.}
+If $s\ne t$, then $D-t$ acts invertibly on $\ker(D-s)$,
+so $v=\dim\ker(D-s)$. Draw an edge of colour $t$ or
+$s$ between eigenvalues whose sum is that colour, allowing loops.
+Each vertex has at most one edge of each colour. Ignoring loops,
+the components are paths, including isolated vertices. Indeed
+an alternating cycle would give a nonzero translation fixing a
+vertex, since the two reflections compose to translation by $t-s$
+or $s-t$. A loop can occur only at an endpoint. Two loops on
+one path are impossible, since traversing the path, the far loop,
+the reverse path and the near loop would again give a closed
+alternating walk of positive even length.
+
+By the first nullities, $2C-2(u+v)$ is the sum of
+$\|c_\lambda-c_\mu\|^2$ over nonloop edges and
+$\|c_\lambda\|^2$ for each colour missing at a vertex, less
+the number of odd blocks at loop vertices. A path without a loop
+contributes at least two from its two missing colours, counted
+at the same vertex for an isolated point. On a path with a loop,
+the squared norm at the free end and the squared differences along
+the path sum to at least the first column at the loop end. Indeed
+integer squares dominate absolute values, so this follows by
+telescoping the first coordinates. That column covers all odd
+blocks there. If $a_0$ paths have no loop, then
+$u+v\le C-a_0$ and $h\le2+a_0$, since $t,s$ and one eigenvalue
+on each such path determine the spectrum. This proves
+\eqref{eq:quadratic-drops} and also $u+v\le C$ in both cases.
+
+\emph{The plane bound.}
+Here $m\ge2$ since $N-1<n^2$. If $n\ge4$, then
+$k_T+u+v+2\le n^2+4\le2N$. The two-drop estimate
+$w\le b-2N+\max(2u,u+v+2)$ now suffices.
+
+The only remaining case is $n=3$, $q=r=3$, since $b\le N^2/4$.
+The hyperplane restriction above gives $u\le N-R=3$.
+For the successive ambient drops $d_i=a_i+b_i$ starting with
+$u,v$, we have $1\le d_i\le3$, hence
+$a_i b_i\le\lfloor d_i^2/4\rfloor=d_i-1$. All drops after the
+first two are one unless the list is $(2,2,2)$, since they sum
+to six. Thus $w\le\sum_i a_i b_i\le u+v-2$ outside that exception,
+and \eqref{eq:quadratic-drops} gives $k_T+w\le9$.
+In the exception $w\le3$ and $C\ge u+v=4$. Since
+$\sum_{\lambda,j}c_\lambda(j)=3$, some column has size at least
+two, so $C\ge5$ and there are at most two eigenvalues. Hence
+$k_T\le9-5+2=6$, as required.
+\end{proof}

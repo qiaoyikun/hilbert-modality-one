@@ -1,0 +1,148 @@
+\section{The terminal upper bound}\label{app:terminal}
+
+We first measure the parameters of a single class in the quotient
+charts of Section~\ref{sec:modality}. In a terminal Grassmannian,
+a smaller orbit gives a nonscalar operator preserving the plane.
+Counting the operator and the plane together will bound every
+smaller stratum. None of the upper bounds for individual rows of
+the classification is needed.
+
+\input{sections/terminal-parameters}
+
+\subsection{Invariant planes}
+
+Fix a subfield $k\subseteq\C$. For a nonscalar $n$ by $n$ matrix
+$T$ write $k_T=\operatorname{trdeg}_k k(T)$.
+In this appendix $D$ denotes the induced linear vector field on
+$S_d=\Sym^d\C^n$, or on its dual. Let $W$ be an invariant
+$m$-plane, $m=\min(q,r)$, and let $w$ be the transcendence degree
+of its Grassmann coordinates over $k(T)$. Set $N=\dim S_d$ and
+$b=m(N-m)=qr$.
+
+\begin{lemma}\label{lem:terminal-drops}
+Let $u$ be the largest eigenspace dimension of $D$. Then
+\[
+ w\le b-j(N-u)+j(j-1)\qquad(1\le j\le m).
+\]
+For $m\ge2$, let $t$ attain $u$ and $v$ be the largest eigenspace
+dimension on $\im(D-t)$. Then
+\begin{equation}\label{eq:two-drops}
+ w\le b-2N+\max(2u,u+v+2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with $W$ in the ambient space and apply $D-t_i$ successively
+to both spaces, choosing at each step an eigenvalue of largest
+eigenspace on the current ambient image. Stop at zero. The choices
+are algebraic over $k(T)$. Write $a_i,b_i$ for the losses of dimension
+of the plane and of the quotient, respectively. The ambient drops
+$d_i=a_i+b_i$ are nonincreasing, since the images are nested and
+each eigenspace on an image is the intersection with the original
+eigenspace. Their first two values are $u,v$.
+
+At one step, with map $A=D-t_i$ on the current ambient space,
+the previous plane lies between its image $U$ and $A^{-1}U$ by
+invariance. Modulo $U$ we choose an $a_i$-plane in dimension $d_i$.
+Working backwards thus costs at most
+\[
+ w\le\sum_i a_i b_i,\qquad \sum_i a_i=m,\quad\sum_i b_i=N-m.
+\]
+Here and below a choice from a Grassmannian costs at most its
+dimension by the affine charts over the current field.
+
+To bound the difference $xy-\sum_i a_i b_i$, where $x=\sum_i a_i$
+and $y=\sum_i b_i$, move one unit from $a_i$ to $b_i$ at a time
+until $x=j$. Choose $a_i>0$ with $b_i-a_i\le y-x$. Such an index
+exists by summing, since $y\ge x$. The change in the difference
+is $(x-y)-(a_i-b_i)\le0$. At the end the new sum of products is
+at most $j(u-1)$. Thus the original difference is at least
+$j(N-j)-j(u-1)$. For $j=2$ the two units lie either in one row,
+giving at most $2(u-2)$, or in two rows, giving at most $u+v-2$.
+This yields \eqref{eq:two-drops}.
+\end{proof}
+
+\paragraph{An image bound.}
+For a positive integer $l$ one can stop at the first product $A$ whose nullity is at
+least $l$. Put $R=N_{d-1}(n)$. Each eigenspace has dimension at
+most $N-R$. Indeed choose a linear form $L$ with $TL\notin\C L$
+and restrict to $L=0$, using $-T^{\mathsf t}$ on dual letters.
+If a nonzero eigenform has positive $L$-adic order, differentiation
+lowers that order by one, a contradiction. Restriction is therefore
+injective and its target has dimension $N-R$.
+For $2l\le R+1$ the rank of $A$ is still at least $l$, since the
+last drop is at most $N-R$. Choosing $AW$ in $\im A$, then $W$
+between $AW$ and $A^{-1}(AW)$, gives
+\[
+ w\le xy+az\le b-lm+\lfloor l^2/2\rfloor,
+\]
+where $x=\dim AW$, $a=m-x$, $y=\rank A-x$, $z=\dim\ker A-a$.
+Indeed the loss $xz+ay$ is unchanged by interchanging the two
+rows $(x,y),(a,z)$, so take $x\le a$. Then
+$xz+ay=x(N-m)+(a-x)y\ge xm+(a-x)(l-x)
+=lm-2x(l-x)$, as required.
+
+\input{sections/terminal-cubics}
+\input{sections/terminal-quadrics}
+
+\subsection{Counting the stabilizer}
+
+\begin{proposition}\label{prop:terminal-saving}
+For $b=qr\ge n^2$ on the terminal Grassmannian, every class of
+presentation dimension $p<n^2-1$ satisfies $d_k(A)\le b-n^2$
+for every countable $k\subseteq\C$. Thus each nonempty such
+stratum has dimension at most $p+b-n^2$.
+\end{proposition}
+
+\begin{proof}
+Use annihilators if necessary to work with $m$-planes.
+By \eqref{eq:parameter-interval} choose a representative $W$
+with $\operatorname{trdeg}_k k(W)=d_k(A)+p$.
+The infinitesimal stabilizer in $\mathfrak{gl}_n$ consists of the
+matrices whose induced derivation preserves $W$. It is cut out by
+linear equations over $k(W)$ and has dimension $n^2-p$ by
+smoothness in characteristic zero. This dimension exceeds one.
+Choose a matrix $T$ in it with $n^2-p$ algebraically independent
+coordinates in a basis over $k(W)$. It is nonscalar. The two
+ways to count the same coordinates give
+\begin{equation}\label{eq:stabilizer-cost}
+ d_k(A)+n^2=\operatorname{trdeg}_k k(T,W)=k_T+w .
+\end{equation}
+In degree two Lemma~\ref{lem:terminal-quadrics} bounds this by $b$.
+For cubics with $n\ge3$ use Lemma~\ref{lem:terminal-cubics} and
+Lemma~\ref{lem:terminal-drops} with $j=1$. For binary cubics
+$b\ge4$ forces $q=r=2$. Here $R=3$, so $j=2$ gives a saving of
+$2R-2=4\ge k_T$. Finally for $d\ge4$ we have
+$R\ge\binom{n+2}{3}\ge n^2$ and $j=1$ suffices.
+The dimension assertion follows from \eqref{eq:parameter-maximum}.
+\end{proof}
+
+In particular, when $b\ge n^2$, for \emph{any} subfield $k$
+the conjugates of a terminal class are dense if and only if
+$d_k(A)=b+1-n^2$. Indeed $d_k(A)\le d_{\Q}(A)$, so equality
+forces the largest orbit dimension. Now apply
+Corollary~\ref{cor:generic-conjugacy}. Such a class exists exactly
+when the ambient transcendence degree permits it.
+
+\paragraph{A direct restriction test.}
+For countable $k$ and $p(A)<n^2-1$ choose $W,T$ as in the
+preceding proof. An ordered basis $F$ of the plane, viewed as a column of forms,
+satisfies $D F=B F$ for an $m$ by $m$ matrix $B$. The same
+restriction to $L=0$ is injective on solutions for fixed $T,B$.
+If all components vanish on $L=0$, the least $L$-adic order of
+a nonzero component is positive. It drops on the left and cannot
+drop on the right. Starting from a basis over $k(W)$, choose a
+change of basis with $m^2$ algebraically independent entries over
+$k(T,W)$.
+The matrix $B$ is determined by $F,T$, and $W$ by $F$. Thus
+\[
+ d_k(A)+n^2+m^2\le n^2+m^2+m(N-R),\qquad
+ d_k(A)\le b-m(R-m).
+\]
+Consequently $m(R-m)\ge n^2-1$ already proves the formula by
+comparison with the full projective dimension. Strict inequality
+forces every maximizing class for positive modality onto the
+largest orbits. This test covers $m=1$ for $d\ge4$ and all $m\ge1$
+for $d\ge\max(4,n)$, since $N=R(n+d-1)/d$ gives
+$R-m\ge R/(2d)$ there. Hence $1\le m\le R-1$ by integrality and
+$m(R-m)\ge R-1\ge n^2-1$.

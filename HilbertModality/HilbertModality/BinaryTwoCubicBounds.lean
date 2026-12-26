@@ -1,7 +1,7 @@
 import HilbertModality.BinaryPenultimate
 import HilbertModality.CubicSixth
 
-/-! Row B with all allowed lengths of the binary and scalar strings. -/
+/-! Long binary strings in row B. -/
 noncomputable section
 namespace HilbertModality.Binary.Lifting
 open Module Infinitesimal Ternary.Pencil TrivSqZeroExt
@@ -82,18 +82,5 @@ theorem upper {t : ℕ} (ht : 2 ≤ t) (h : bRange (t+2) s = true) :
   obtain ⟨w,a,b,C,V,f,hc,hv,hy⟩ := setup (n := t+1) f hn hf (hr _ le_rfl (by omega))
   exact solve f h hc hv hy
 
-theorem upperRowB {H : HF} (h : rowB H = true) : ModalityAtMost H 1 := by
-  simp only [rowB,Bool.and_eq_true,beq_iff_eq] at h
-  obtain ⟨t,s,hg,rfl⟩ : ∃ t s, bRange (t+2) s = true ∧ H =
-      [1,2,3] ++ block 2 t ++ block 1 s := ⟨_,_,h⟩
-  by_cases ht : 2 ≤ t
-  · exact upper ht hg
-  have : t = 1 ∧ (s = 0 ∨ s = 1 ∨ s = 3) := by
-    simp only [bRange,Bool.or_eq_true,Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq] at hg
-    omega
-  obtain ⟨rfl,rfl|rfl|rfl⟩ := this
-  · exact ShortPair.shortUpper
-  · exact ShortPair.longUpper
-  exact Sixth.upper
 end Strip
 end HilbertModality.Binary.Lifting

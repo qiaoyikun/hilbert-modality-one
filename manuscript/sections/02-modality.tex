@@ -5,8 +5,8 @@ parameters, by orbit fibres and by infinitesimal changes of basis.
 Throughout, isomorphisms are unmarked $\C$-algebra isomorphisms and
 $H$ records ordinary powers of $\fm$. We allow any list starting
 with $1$ and having positive entries, with $n,D,e$ as in
-Section~\ref{sec:introduction}. Dimensions of constructible sets are
-those of their closures, with $\dim\emptyset=\max\emptyset=-\infty$.
+Section~\ref{sec:introduction}. We take the dimension of each
+subset to be that of its closure, with $\dim\emptyset=\max\emptyset=-\infty$.
 
 \paragraph{Laws.}
 On $V=\C^D$ write $V^1=V$, $V^{i+1}=\beta(V,V^i)$ (linear span)
@@ -76,8 +76,9 @@ Corresponding orbits of dimensions $j_X,j_Y$ satisfy
 \begin{equation}\label{eq:incidence}
  j_X+nD=j_Y+D^2.
 \end{equation}
-The same shift holds for corresponding constructible unions of
-orbits of fixed dimension. In particular
+For any corresponding unions of orbits $S\subseteq X_H$ and
+$T'\subseteq Y_H$ we have $\dim S+nD=\dim T'+D^2$.
+In particular
 $\mu(H)=\mu_{\Aut(T)}(Y_H)$, including the empty case.
 This is the largest dimension of a family as in
 Definition~\ref{def:family} in either model.
@@ -97,13 +98,20 @@ since the unit is fixed even in the $D+1$ dimensional chart.
 
 An isomorphism of quotients lifts to a substitution by lifting the
 images of the variables. Its linear part is invertible since both
-ideals lie in $T_+^2$ (see also Proposition~\ref{prop:presentation}).
-Thus corresponding orbits, and hence corresponding unions $Z,Z'$,
-have the same inverse image. Constructibility transfers by projection,
-and the fibre dimensions give
-$\dim Z+nD=\dim Z'+D^2$. Applying this first to single orbits and
-then to whole strata proves \eqref{eq:incidence} and the equality of
-modalities. The assertion about families follows from
+ideals lie in $T_+^2$. Thus corresponding orbits, and hence their
+unions $S,T'$, have a common inverse image. Both projections are
+open surjections. The first restricts the projection from
+$X_H\times V^n$ to an open subset. The second is a frame bundle,
+locally a product with $\GL_D$ by the quotient charts. For any continuous
+open surjection $p$ we have
+$p^{-1}(\overline S)=\overline{p^{-1}(S)}$, since every open
+neighbourhood maps to an open neighbourhood. Hence the relative
+closures of $S,T'$ also have a common inverse image. Its dimension
+is $\dim S+nD$ by the first description and $\dim T'+D^2$ by the
+second. The empty case follows by convention. Apply the shift first
+to individual orbits and then to each stratum of fixed orbit
+dimension to obtain \eqref{eq:incidence} and equality of modalities.
+The assertion about families follows from
 Proposition~\ref{prop:family-interpretation}.
 \end{proof}
 
@@ -175,9 +183,10 @@ preserving finite inverse images.
 \end{remark}
 
 \begin{proposition}\label{prop:finite-iff-zero}
-For admissible $H$, $\mu(H)=0$ if and only if there are finitely many
-isomorphism classes. In this case each $X_j$ is a finite union of
-orbits and every orbit is open in its closure.
+Every law orbit is open in its closure. For admissible $H$,
+$\mu(H)=0$ if and only if there are finitely many isomorphism
+classes, in which case each $X_j$ is a finite union of orbits.
+If $\mu(H)>0$ there are continuum many classes.
 \end{proposition}
 
 \begin{proof}
@@ -189,6 +198,14 @@ an irreducible component of $\overline{X_j}$. Distinct orbits have
 distinct closures since two dense opens in one component meet.
 There are finitely many components and strata. Conversely a finite
 union of $j$-dimensional orbits has dimension $j$ when nonempty.
+
+For positive modality take a positive-dimensional family from
+Proposition~\ref{prop:family-interpretation}. On an affine open
+some coordinate is nonconstant, so its image is infinite and
+constructible in $\C$, hence cofinite. There are thus continuum
+many points, and only finitely many above each orbit. Structure
+constants give the matching upper bound. An empty locus has no
+classes.
 \end{proof}
 
 \begin{lemma}[Differential test]\label{lem:differential-test}
@@ -501,7 +518,12 @@ over $K$, by the derivation construction above. This fibre is
 constructible, and each coordinate projection is a countable
 constructible subset of $\C$, hence finite. Thus the whole fibre is
 finite and Lemma~\ref{lem:counting}(ii) gives $\mu(H)\ge\dim P$.
-The pencil in Proposition~\ref{prop:e-two} illustrates this test.
+For example, take the pencil following Proposition~\ref{prop:e-two}
+with squares $u_0,v_0,u_0+v_0,u_0+tv_0$. Since $L(e_i^2)=2e_iL(e_i)$,
+the lift takes each square into its own line. The first three squares
+force $L(u_0)=cu_0$ and $L(v_0)=cv_0$ for a common $c$. On the fourth
+we obtain $c(u_0+tv_0)+\delta(t)v_0$. This belongs to the line of
+$u_0+tv_0$ only if $\delta(t)=0$, even at $t=0,1$.
 
 In the opposite direction, suppose that finitely many multiplication
 tables with entries polynomial in at most $q$ scalars meet every orbit

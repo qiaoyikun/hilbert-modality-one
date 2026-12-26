@@ -14,7 +14,7 @@ All upper bounds must include exceptional orbit strata.
 Cases & Sections & Main inputs \\
 \midrule
 $e=2$, A & \ref{sec:quadratic-two-generator} &
-Grassmannians, pencils, cubic extensions of nets, binary normal forms\\
+Terminal formula, binary normal forms\\
 B & \ref{sec:binary-two-cubic} & Binary growth, differential test, filtered relations\\
 C & \ref{sec:binary-three-cubic} & Row changes, squarefree endpoints, differential test\\
 D & \ref{sec:binary-defect-four} & Scalar tails, graphs, \eqref{eq:M}, endpoint selectors\\
@@ -32,9 +32,11 @@ First defect, row changes, enlargement, ternary cubics\\
 \end{table}
 
 The isomorphism test is proved in Theorem~\ref{thm:modality}
-by lifting the variables. The net bound in Proposition~\ref{prop:e-two}
-uses the cubic case of Theorem~\ref{thm:ternary-b1}. That case
-depends on Lemma~\ref{lem:ternary-cubic}, independently of nets.
+by lifting the variables. Theorem~\ref{thm:terminal-formula} uses
+the finite ternary pencil calculation and the invariant-plane
+bounds in Appendix~\ref{app:terminal}. It precedes the binary
+and ternary extensions and gives the cubic modality used in
+Lemma~\ref{lem:ternary-cubic}.
 Lemma~\ref{lem:higher-growth} precedes Theorem~\ref{thm:ternary-core}
 in the logical order, and that theorem is then used in
 Lemma~\ref{lem:higher-quadric}. Lemma~\ref{lem:f12-finite}
@@ -95,7 +97,8 @@ For a component $Z$ of a fixed orbit stratum and $x\in Z$,
  \dim Z-j=\dim Z-\dim G+\dim\operatorname{Stab}_G(x).
 \]
 The shift $j_X-j_Y=D^2-nD$ applies also to the dimensions of
-corresponding invariant constructible unions in these strata.
+arbitrary corresponding unions of orbits, taking dimensions of
+closures.
 It cancels in the difference. Proposition~\ref{prop:finite-iff-zero}
 identifies modality zero with finitely many classes for admissible $H$.
 The comparison concerns complex points and requires no coarse

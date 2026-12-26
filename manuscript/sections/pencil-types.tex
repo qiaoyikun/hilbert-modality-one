@@ -1,0 +1,137 @@
+\paragraph{Counting the remaining pencils.}
+The following independent calculation supplies the ternary pencil
+case of Theorem~\ref{thm:terminal-formula} and counts the quaternary
+classes outside the family with four distinct roots. A pencil is a pair
+of independent symmetric forms up to simultaneous congruence and
+change of the two generators. It is \emph{regular} if it contains
+a nonsingular form.
+
+\begin{lemma}[Congruence with prescribed output]\label{lem:fixed-output}
+Let $F,G$ be vector-valued symmetric bilinear forms. If
+$wF(x,y)=G(ux,vy)$ for linear isomorphisms $u,v,w$, then
+$wF(x,y)=G(gx,gy)$ for a linear isomorphism $g$, with the same $w$.
+In particular, ordered pairs $(A,B)$ and $(A',B')$ with $A,A'$
+nonsingular are congruent precisely when $A^{-1}B$ and
+$(A')^{-1}B'$ are similar.
+\end{lemma}
+
+\begin{proof}
+Symmetry gives $G(z,Tz')=G(Tz,z')$ for $T=vu^{-1}$. There is a
+polynomial $P$ with $P(T)^2=T$. Indeed, at each eigenvalue
+$\lambda\ne0$ truncate the binomial expansion of $\sqrt X$ modulo
+$(X-\lambda)^m$ for its multiplicity $m$, combine by the Chinese
+remainder theorem and apply Cayley--Hamilton. By self-adjointness
+$g=P(T)u$ gives $G(gx,gy)=G(ux,Tuy)=wF(x,y)$.
+
+Congruence gives similarity. Conversely, choose $u$ intertwining
+$M=A^{-1}B$ with $M'=(A')^{-1}B'$ and determine $v$ by
+$A'(ux,vy)=A(x,y)$. Then $B'(ux,vy)=A'(uMx,vy)=B(x,y)$.
+Apply the first assertion with $w=I$.
+\end{proof}
+
+\begin{corollary}\label{cor:regular-pencil}
+A regular pencil is classified by the roots of its determinant up
+to projectivity, with a partition of each multiplicity into Jordan
+block lengths. All such data occur except the all-ones partition
+at a single root.
+\end{corollary}
+
+\begin{proof}
+Choose $A$ nonsingular, so the roots of $\det(B-tA)$ are the
+eigenvalues of $M=A^{-1}B$. Changing generators to $aA+bB,cA+dB$
+with the first nonsingular replaces $M$ by
+$f(M)=(aI+bM)^{-1}(cI+dM)$. This realizes every projectivity
+$f$ with no pole on the spectrum. The block lengths are unchanged,
+since
+\[
+ f(M)-f(\lambda)I
+ =\frac{ad-bc}{a+b\lambda}(aI+bM)^{-1}(M-\lambda I)
+\]
+has the same kernels of powers as $M-\lambda I$. Thus
+Lemma~\ref{lem:fixed-output} gives the classification. For existence
+take direct sums of the pairs $(H,HJ)$ for Jordan blocks $J$, where
+$H$ is the reverse identity, so $HJ$ is symmetric. The first form
+depends only on the block lengths and the second depends affinely
+on the eigenvalues. They are independent exactly when $M$ is nonscalar.
+\end{proof}
+
+\begin{lemma}\label{lem:singular-pencil}
+In at most four variables the singular pencils with zero common
+radical are precisely
+\[
+ (2uv,2uw)\quad\text{and}\quad (2uv+z^2,2uw)
+\]
+in three and four variables respectively, up to equivalence.
+\end{lemma}
+
+\begin{proof}
+Regard $A,B$ as maps to the dual. Choose five distinct $t_i$ and
+$v_i\ne0$ with $Av_i=t_iBv_i$. Then $Bv_i\ne0$, and symmetry
+gives $B(v_i,v_j)=0$ for $i\ne j$. Choose two indices $i,j$
+with nonzero coefficients in a dependence among the five vectors.
+Pairing the dependence with $v_i,v_j$ shows that $Bv_i,Bv_j$
+annihilate the span of all five. If independent, these covectors force
+the span to have dimension at most two. Yet for any third index $k$,
+applying $A-t_kB$ to a relation among $v_i,v_j,v_k$ gives their
+independence. Hence we may rescale so $Bv_i=Bv_j=L$. Put
+\[
+ y=(v_i-v_j)/(t_i-t_j),\qquad x=v_i-t_i y.
+\]
+Then $Ax=By=0$ and $Bx=Ay=L\ne0$.
+
+Choose $e$ with $L(e)=1$ and subtract
+$(B(e,e)x+A(e,e)y)/2$ from it to kill both squares. On
+$ue+vy+wx$ the forms are now $(2uv,2uw)$. The covectors $L,Ae,Be$
+restrict to the dual basis, so their common kernel is a simultaneous
+orthogonal complement of dimension at most one. In dimension four
+the coefficient vector of the extra square $z^2$ is nonzero.
+A change of generators sends it to $(1,0)$ and the inverse change
+on $(v,w)$ restores the mixed terms. Both displayed pairs are
+everywhere singular and have zero common radical.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal-finite-pencil}
+There are eight ternary pencil classes. In four variables the
+complement of the family with four distinct roots has $21$ classes,
+of which $12$ are regular and $9$ singular.
+\end{lemma}
+
+\begin{proof}
+Quotient by the common radical. Its dimension and the resulting
+pair up to equivalence classify the original pencil, since one can
+extend any change of basis by the unused variables. The quotient
+has dimension at least two by independence of the forms. At most three
+distinct roots can always be matched in any order by a projectivity.
+By Corollary~\ref{cor:regular-pencil} there are two regular binary
+types and $1+2+2=5$ regular ternary types, the latter according as
+the root multiplicities are $111,21,3$. Lemma~\ref{lem:singular-pencil}
+adds one ternary type and rules out singular binary pencils. Thus
+there are $5+1+2=8$ ternary classes, and adjoining one unused
+variable to these gives all but one of the nine singular quaternary
+classes.
+
+For regular quaternary pencils with a repeated root it suffices to
+record two integers. Write $m_i$ for the length of a block at $a_i$.
+Then
+\[
+ \sum_i m_i^2,\qquad
+ \sum_{i,j:\,a_i=a_j}m_i m_j
+\]
+recover the partitions of four by block lengths and by root
+multiplicities respectively. Indeed the partitions $1111,211,22,31,4$
+give distinct sums of squares $4,6,8,10,16$. The grouping is forced
+when the lengths are equal or there are at most two blocks.
+For lengths $2,1,1$ at two roots, the double block shares a root
+with a singleton for $31$ and stands alone for $22$.
+For multiplicities $211,22,31,4$ the numbers of choices are
+respectively $2,3,3,4$. For $22$ take an unordered pair of
+partitions of two, and for $4$ exclude the scalar operator.
+Thus there are $12$ repeated-root classes and $12+9=21$ classes
+in the complement.
+\end{proof}
+
+These two integers no longer suffice in dimension five. Put blocks
+of lengths $(2,1)$ at one root and $(1,1)$ at another, or put
+$(2)$ at one root and $(1,1,1)$ at the other. Both pencils give
+$(7,13)$, but the root carrying the double block has different
+multiplicity.

@@ -24,7 +24,7 @@
 \definecolor{ocean}{HTML}{185E67}
 \definecolor{quiet}{HTML}{435868}
 \hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
-  pdftitle={Formalising the Classification of Artinian Local Algebras of Modality at Most One in Lean},
+  pdftitle={Formalising the Classification of Hilbert Functions of Modality at Most One in Lean},
   pdfauthor={},pdfsubject={Formal verification and commutative algebra}}
 \urlstyle{tt}
 \newcommand{\leantxt}[1]{{\small\color{ink}\nolinkurl{#1}}}
@@ -109,26 +109,30 @@
 \vspace{3.8ex}
 {\centering\color{ink}\fontsize{23}{27}\selectfont\bfseries
 Formalising the Classification of\\
-Artinian Local Algebras of Modality\\
+Hilbert Functions of Modality\\
 at Most One in Lean\par}
 \vspace{3.4ex}
 
 \begin{abstract}
-We describe a Lean 4 proof classifying the Hilbert functions of
-commutative Artinian local complex algebras with at most one parameter
-of isomorphism classes. It uses ordinary powers of the maximal ideal
-and tests every stratum of fixed orbit dimension.
-A decomposition of constructible relations yields large families meeting
-each orbit finitely. An infinitesimal criterion bounds modality by one
-when some nontrivial linear combination of every pair of field derivations
-lifts to the algebra. The formal proof uses polynomial paths and an argument
-with finite sets of labels. Filtered inverse systems give lower bounds
-without a uniform choice of monomial basis. Supplementary proofs
-give continuum many classes in every infinite case and an obstruction
-to standard grading in a binary family. The classification implies
-exact formulas for counts by length, including two equivalences with
-Singmaster's conjecture. We explain the distinctions between the formal
-and geometric proofs and test two extractions using Mathlib alone.
+We formalise in Lean 4 the classification of Hilbert functions of
+commutative local Artinian complex algebras whose isomorphism classes
+depend on at most one parameter. Beyond the finite list, seven families
+have modality one, all in embedding dimension at most four.
+We use ordinary powers of the maximal ideal and test every stratum
+of fixed orbit dimension. For $n\ge1$ generators
+with full growth below the last degree $d\ge2$, let $q\ge1$ and
+$r\ge0$ count the outputs and relations in degree $d$, so
+$q+r=\binom{n+d-1}{d}$. The formalisation gives the exact modality
+$\max(0,qr+1-n^2)$ and identifies the unique maximising orbit dimension
+when this number is positive.
+We construct families meeting each orbit finitely and prove a lifting
+criterion for modality at most one using field derivations and polynomial
+paths. Filtered inverse systems give lower bounds without fixing a
+common monomial basis. Lean also proves that every infinite case has
+continuum many classes. We count Hilbert functions by length and
+prove that two bounded-error estimates are each equivalent to
+Singmaster's conjecture. We compare the formal and geometric arguments
+and isolate two proofs using Mathlib alone.
 \end{abstract}
 \begingroup\small
 \noindent\textbf{Contributions.}

@@ -14,7 +14,7 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# TeX build products, keeping the two reading copies
+# TeX build products, keeping the three reading copies
 *.aux
 *.bbl
 *.blg
@@ -27,6 +27,7 @@ __pycache__/
 *.pdf
 !/manuscript/main.pdf
 !/formalisation-paper/main.pdf
+!/output/pdf/hilbert-functions.pdf
 
 # Local archives and work in progress
 *.zip

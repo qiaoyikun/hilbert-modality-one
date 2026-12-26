@@ -13,7 +13,7 @@ symmetric associative laws with
 \]
 These are polynomial equations and rank conditions on iterated products.
 For ill-formed $H$ take $X_H=\varnothing$. Adjoining a unit to a law
-gives a local algebra with radical $V$. Conversely, split off the
+in $X_H$ gives a local algebra with radical $V$. Conversely, split off the
 scalars and frame the radical using \eqref{eq:tails}. Thus isomorphism
 corresponds to the $\GL(V)$-orbit $\Orb_\beta$. Write $X_j$ for the
 stratum of laws with orbit dimension $j$.
@@ -39,7 +39,7 @@ sets. For projections, \file{Chevalley.lean} applies Mathlib's
 \lean{PrimeSpectrum.isConstructible_comap_image}, then finds a closed
 point in a locally closed part of the fibre over a complex point.
 The Nullstellensatz returns a complex lift
-\cite[cf.\ Tags 054K and 05F6]{stacks}.
+\cite[Tags 054K and 00FV]{stacks}.
 
 Let $R$ have constructible graph in $\C^I\times\C^J$ with both index
 sets finite. For a subrelation $P$ write $P_x=\{y:(x,y)\in P\}$,
@@ -98,7 +98,8 @@ numbers of coordinates appended.
 
 Applying \eqref{eq:piece} to singletons shows that the fibre dimension
 at $x$ is the largest $k$ among pieces present at $x$. Thus the fibre
-strata are constructible. If all fibres over $S$ have dimension $j$,
+strata are constructible (compare~\cite[Tag 05F6]{stacks}).
+If all fibres over $S$ have dimension $j$,
 the pieces with $k=j$ cover the base $S$ by their supports. One of
 them has $\dim(S\cap B_P)=\dim S$ for $S$ nonempty. Consequently
 $\dim(R|_S)=\dim S+j$. The graph of the orbit relation is constructible
@@ -174,6 +175,13 @@ open preserves dimension and shrinks inverse images of whole orbits.
 Finite fibres over individual laws would allow moving frames on a
 fixed algebra.
 
+For admissible $H$, \lean{MainResults.one_parameter} characterises
+A--G by the existence of such a family of dimension one and the
+absence of a family of dimension at least two. It gives the equivalent
+test on presentation strata. In Lean the family predicate is defined
+on laws. The geometric argument in~\cite[Proposition~2.5]{modality}
+also treats families of ideals.
+
 \begin{corollary}[Avoiding exceptional parameters]\label[corollary]{cor:avoid}
 Let $(P,f)$ be a family as in \cref{thm:families} and let
 $B$ be constructible in the ambient parameter space with
@@ -220,9 +228,11 @@ classes is finite.
 
 \subsection{How many classes occur in an infinite case?}
 
-\lean{pairwise_nonisomorphic} gives a sequence of distinct classes.
-The supplement \file{checks/Continuum.lean} recovers the stronger
-cardinality statement of~\cite[\S2]{finite} by slicing.
+For an admissible list outside $\fin$, \lean{pairwise_nonisomorphic}
+gives a sequence of distinct classes. The library proves the full
+cardinality assertion of~\cite[Proposition~2.7]{modality} in
+\file{Terminal/Classes.lean}. Here \lean{TerminalGeometry.Classes}
+abbreviates \lean{IsomorphismClasses} for arbitrary $H$.
 
 \begin{corollary}[Cardinality of the intrinsic quotient]\label[corollary]{cor:continuum}
 For any list $H$ the isomorphism classes of algebras realising $H$
@@ -242,6 +252,10 @@ by \lean{Cardinal.exists_infinite_fiber}. Choosing one table per class
 gives the reverse bound. For admissible $H$ apply finite classification.
 \end{proof}
 
+In the namespace \lean{TerminalGeometry}, the unrestricted equivalence
+is \lean{Presentation.continuum_iff_modality}. Under admissibility
+the off-list criterion is part of \lean{classification}. The supplement
+\file{checks/Continuum.lean} gives another proof.
 The quotient of models with carriers in \lean{Type} lives in
 \lean{Type 1}. In \lean{ModalityPaper.small_representatives} the
 choice of tables identifies it with a subset of a coordinate space,

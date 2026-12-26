@@ -308,40 +308,49 @@ generators and $d=3$ to allow any $h_2$ between $N_2(w)$ and $N_2(n)$.
 \subsection{One-dimensional tails}
 
 \begin{lemma}\label{lem:scalar-chain}
-Suppose $h_d=\cdots=h_e=1$ with $2\le d\le e$.
-For any $x\in\fm$ with $x^d\notin\fm^{d+1}$,
+Suppose $1\le d\le e$ and $h_d=1$. There is an $x\in\fm$ with
+$x^d\notin\fm^{d+1}$. For every such $x$, put
+$K=\fm\cap\ann(x^{d-1})$. Then
 \[
- \fm^i=(x^i)=\langle x^i,\ldots,x^e\rangle\qquad(d\le i\le e).
+ \begin{aligned}
+ \fm^i&=(x^i)=\langle x^i,\ldots,x^e\rangle &&(d\le i\le e),\\
+ \fm&=(x)+K,\qquad K\fm^d=0,\qquad K\fm^{d-1}\subseteq\C x^e .
+ \end{aligned}
 \]
-If $e>d$, multiplication in degree $d$ is a pure power $\ell^d$
-in the basis $x^d$, with $\ell(\bar x)=1$.
-Whenever this pure power condition holds, including at $e=d$, one
-can lift $\ker\ell$ to a space $E\subset\fm$ with $x^{d-1}E=0$.
-For $d=3$ these lifts satisfy $xE^2+E^3\subseteq\C x^e$.
+In particular $h_d=\cdots=h_e=1$. The covector on $\fm/\fm^2$
+defined by $x^{e-1}y=\ell(\bar y)x^e$ satisfies $\ell(\bar x)=1$,
+and $K$ maps onto $\ker\ell$. If $d<e$, the degree-$i$ product in
+the basis $x^i$ is $\ell^i$ for every $d\le i\le e$.
 \end{lemma}
 
 \begin{proof}
-Such an $x$ exists by polarization. Nakayama gives $\fm^d=(x^d)$.
-If $J\subset I$ are ideals with $J^i=I^i$ for $i>0$, then
+Polarization gives $x$, since products of $d$ elements of $\fm$
+span the nonzero degree-$d$ layer. Nakayama gives $\fm^d=(x^d)$.
+For ideals $J\subseteq I$ with $J^i=I^i$ and $i>0$,
 \[
  I^{i+1}=J^i I\subseteq J I^i=J^{i+1}\subseteq I^{i+1}.
 \]
-Apply this to $(x)\subseteq\fm$ and lift the successive bases.
-In particular $x$ kills exactly $\C x^e$ on $\fm^d$.
+Apply this to $(x)\subseteq\fm$. Every power through degree $e$
+is nonzero, so the classes of $x^i$ for $d\le i\le e$ give successive
+bases. On $\fm^d$ multiplication by $x$ therefore has kernel $\C x^e$.
 
-If $e>d$, multiplication by $v\in V$ sends the class of $x^d$
-to $\ell(v)x^{d+1}$ in the next layer. Writing $P$ for the symmetric
-$d$-linear product in the basis $x^d$, the form $P\otimes\ell$ is
-symmetric. Inserting an element of $\ker\ell$ in any slot gives zero.
-Since $\ell(\bar x)=P(\bar x,\ldots,\bar x)=1$, this gives $P=\ell^d$.
-
-For such a power, each lift $u$ of a vector in $\ker\ell$ satisfies
-$x^{d-1}u\in\fm^{d+1}=x^{d-1}\fm^2$. Adjust a basis of lifts by
-elements of $\fm^2$ to obtain $E$. When $d=3$, first $xE^2$ and
-then $E^3$ lie in the kernel on $\fm^3$, since $x^2E=0$ and
-$xE^3=(xE^2)E=0$.
+For $y\in\fm$, write $x^{d-1}y=ax^d$ with $a\in A$. Then
+$y-ax\in K$. Since $K$ kills $x^d$, it kills $\fm^d$.
+Now $K\fm^{d-1}\subseteq\fm^d$ is killed by $x$, proving the
+mixed-product assertion. Multiplication by $x^{e-1}$ kills
+$\fm^2$ and $K$, so $\ell(\bar y)$ is the residue of $a$.
+Reducing the decomposition modulo $\fm^2$ proves the assertion
+about $\ker\ell$. In a product of $i$ factors a term containing
+$K$ vanishes for $i>d$, and lies in $\C x^e$ for $i=d$.
+If $d<e$ this last term also vanishes in the corresponding layer.
 \end{proof}
 
+Let $E\subseteq K$ be the span of lifts of a basis of $\ker\ell$. For $d=2$
+we have $xE=0$ and $E^2\subseteq\C x^e$. For $d=3$ we have
+$x^2E=0$ and $xE^2+E^3\subseteq\C x^e$. These conclusions include
+$d=e$. Purity can fail there, as the rank-two product of
+$\C[u,v]/(u^2,v^2)$ in degree two shows.
+
 \begin{remark}\label{rem:scope}
-All statements of this section concern the dimensions of constructible loci of ideals and laws and the existence of finite presentations. No coarse moduli space is constructed, no families over nonreduced bases are considered, and no stack dimension is used.
+We work with complex points and ordinary powers of the maximal ideal. No coarse moduli space is constructed, no families over nonreduced bases are considered, and no stack dimension is used.
 \end{remark}

@@ -17,5 +17,6 @@ if [[ $# -eq 0 ]]; then
 else
   python3 -B scripts/check_revision_rows.py
   bash formalisation-paper/checks/check_project.sh
+  (cd HilbertModality && lake env lean -DautoImplicit=false ../companion/Reader.lean)
   (cd HilbertModality && lake env lean -DautoImplicit=false ../scripts/ReviewClassification.lean)
 fi

@@ -1,4 +1,4 @@
-Verification of the December 2026 source edition
+Verification of the revised December 2026 source edition
 
 Run from the repository root with the pinned dependencies available.
     bash scripts/verify.sh --full
@@ -9,37 +9,94 @@ Python 3.15.2
 pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
 Macaulay2 1.26.06
 
+Compatibility review of 26 December 2026
+
+The original 647 Lean files and the pinned package inputs matched the preceding
+fully verified edition byte for byte. The compatibility review reran
+lake build, the library axiom audit and kernel replay, and compilation
+and replay of the seven report supplements. The freshly extracted
+project references agreed byte for byte with the earlier extraction.
+The dependency, source, row, full numerical and printed-count checks
+ran again. Results for the unchanged project check files and the
+Macaulay2 transcript below come from the preceding full run.
+
+Both proof indexes agree on 12 library theorems and the five original targets.
+Rows A–G agree with the compiled upper-bound types and their source modules.
+The report's result numbers agree with the typeset mathematical manuscript.
+The result-number check used the new mathematical manuscript's main.aux.
+The file and declaration comparisons check references. Mathematical
+interpretation of the Lean statements was reviewed separately.
+
+Statement guide and publication checks
+
+The five-page guide has an additional file, companion/Reader.lean.
+The release check reran lake build and separately elaborated that file
+and scripts/ReviewClassification.lean over the verified library.
+The reader theorems are separate from the library replay totals.
+
+Checked 13 reader theorems. Axioms [propext, Quot.sound, Classical.choice]
+
+The mathematical manuscript was rebuilt with the finite classification
+referenced internally as Theorem A.1. All 231 label numbers and pages
+agree with the edition used for the statement guide. The proof indexes
+were checked against the new main.aux and the same compiled library.
+The formalisation report and statement guide PDFs were unchanged.
+
 Build and inputs
 
-The local build started with no project build directory. It reused the
-pinned dependency checkouts and their build caches. All 573 library
-modules, including the root, were built from source. The library does
-not import the numerical checks or the supplementary proof files.
+The revision starts at Git commit 5b1888f4f3481cc90573d45be74cb2b59155d413.
+The incremental build reused matching package and library caches. Lean
+compiled the terminal modules and affected rows from source. Kernel replay
+checked the complete library over the external dependencies. Mathlib is
+the only direct package. The checks reject local path dependencies and
+imports of FiniteHilbert. The classification uses the local proof of
+intrinsicFiniteClassification. The seven report supplements and the
+numerical checks are outside its proof dependencies.
 
-The source manifest lists 665 files. The 18-file comparison manifest
+The source manifest lists 737 files. The 30-file comparison manifest
 and 14-file computation manifest were checked separately. SHA256SUMS
-at the repository root covers the source manifest, this record and both
+at the repository root covers the source manifest, this record and all three
 reading copies. Recompiled PDF bytes may vary with build metadata.
 
 Library axiom audit and Lean kernel replay
 
-Checked 12444 theorem declarations in 573 project modules. Axioms [propext, Quot.sound, Classical.choice]
-Checked 15778 distinct declarations from 573 project modules
-Found 12444 theorem entries, including 97 identical repeats
+Checked 19051 theorem declarations in 629 project modules. Axioms [propext, Quot.sound, Classical.choice]
+Checked 24520 distinct declarations from 629 project modules
+Found 19051 theorem entries, including 98 identical repeats
 Kernel replay succeeded
 
-The 12,347 distinct theorem names include generated and private ones.
+The 18,953 distinct theorem names include generated and private ones.
 Replay excludes unsafe and partial compiler code. The external
 dependencies form the starting environment for the library replay.
 
 Selected checked declarations
 
+'HilbertModality.fiveStatements' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.classificationStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.presentationStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.exactTwoStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.intrinsicFiniteClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.finiteClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.remainingInfinitude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.residualBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.higherModalityBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.one_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.embedding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.terminal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.terminal_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.terminal_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.terminal_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.binary_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.quadratic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.quadratic_pencils' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.quadratic_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.quadratic_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.MainResults.conditional_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.ScalarTail.exists_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.ScalarTail.chain_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.ScalarTail.Chain.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertModality.ScalarTail.scalar_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.Verification.lawOrbit_open_in_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.Verification.stratum_finite_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.Verification.stratum_le_of_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,13 +105,78 @@ Selected checked declarations
 'HilbertModality.Counts.count_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.Counts.count_at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertModality.Counts.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.automorphism_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Presentation.local_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Presentation.modality_by_open_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Parameters.classOrbit_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Parameters.generic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Parameters.local_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Paired.dual_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Paired.recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Paired.strict_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.uniform_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.uniform_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.uniform_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.direct_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.unique_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.smaller_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.one_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.one_constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.finite_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.one_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Quadrics.distinct_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Quadrics.repeated_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Quadrics.two_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Coordinates.Leading.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Paired.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.restriction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.off_top_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.integral_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.irregular_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.one_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Shape.generic_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.TerminalQuartic.arrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.TerminalQuartic.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.TerminalQuartic.Relation.arrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.TerminalQuartic.Relation.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Flow.derivation_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Flow.monomial_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Terminal.Paired.powers_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.BinaryPencil.dual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.BinaryPencil.project_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.BinaryPencil.square_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.BinaryPencil.real_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.BinaryPencil.law_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.TernaryCubic.eight_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.TernaryCubic.definition_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.TernaryCubic.Input.dual_classify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Congruence.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.SingularPencil.AllSingular.normal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.SingularPencil.FourVariables.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Segre.Four.score_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalGeometry.Segre.Four.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Separate replays over the imported library and Mathlib
 
 Replayed 22 declarations in 3 project checks, including 19 theorem names
 Replayed 65 declarations in 7 supplements, including 65 theorem names
-Both reported only propext, Quot.sound and Classical.choice.
-The recomputed dependency table matched evidence/dependencies.txt.
+'ModalityPaper.continuum_iff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalityPaper.continuum_iff_off_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Both replays reported only propext, Quot.sound and Classical.choice.
+The recomputed dependency report matched evidence/dependencies.txt,
+including all fourteen rows in the printed table. Rows B, D, F and G
+reach the exact terminal formula. The formula and the equivalence with
+the eight profiles are independent of both global classifications and
+the separate upper bounds. The formula reaches the two quadratic weight
+estimates, the plane estimate and the higher-degree test.
+The selected examples do not depend on the formula or on either global
+classification, and the three proofs do not depend on those examples.
+The grid classifier reaches both the rank and Hessian calculations.
+The pencil count reaches the polynomial square root and the reduction
+of an everywhere singular pencil in four variables. Checks/Examples.lean
+also tested the rational cubic classifier on the zero polynomial, all
+eight singular types, the smooth parameters zero and infinity, and the
+smooth parameter two.
 The following two results in scripts/ReviewClassification.lean are
 separate from the replay totals.
 
@@ -63,6 +185,7 @@ separate from the replay totals.
 
 Independent arithmetic and transcription checks
 
+Terminal cases verified on 1688 inputs, including 8 profiles of modality one
 28 syntax, boundary and example checks passed
 16384 candidates, 178 finite, 72 one, 3 exact two, 509 other excluded
 Macaulay vs lexicographic extension counts: 2048 pairs
@@ -79,6 +202,12 @@ All 16 markings have rank 15. A flipped selector has support 2.
 Checked 125 numerical bounds, including b=9, c=5.
 Checked 3283 samples. 0 to inspect.
 
+As a separate transcription check, for each n from 1 through 100
+and each r from 1 through N = n(n+1)/2, the decision on (1,n,r)
+and the independent list tests agreed with the comparison of r(N-r) to n^2. Of 171,700 inputs,
+300 were finite, 3 had modality one and 171,397 had modality at
+least two. Lean proves the criterion without the cutoff.
+
 The separate Macaulay2 run described in Appendix C reproduced all 40
 rows and the final message of computations/Witness.txt byte for byte.
 These numerical checks apply to the tested inputs.
@@ -86,9 +215,10 @@ These numerical checks apply to the tested inputs.
 Manuscripts
 
 Both papers compiled from their supplied sources with pdfLaTeX and
-BibTeX. The mathematical paper has 88 pages and the formalisation report
-has 23. Neither build reported an unresolved reference or citation.
+BibTeX. The mathematical paper has 104 pages and the formalisation report
+has 26. Neither build reported an unresolved reference or citation.
 
-5985962af942fc0f09da0aefa324c9d2dc0c28d141c1cffed32dcfa79a9076ef  formalisation-paper/evidence/sources.sha256
-fda61a0c6e96248f6eb6c3590d8cab378aed4dd0a576eb0498725252ad61ef16  manuscript/main.pdf
-97980db616c9c859a29dbc5057254eed6e54b5c6cb145157c325ca59ca923963  formalisation-paper/main.pdf
+22dc441e9c9e70982b3dfec14fad7b6e9629e8a7a27e82460b9207a2ee898e87  formalisation-paper/evidence/sources.sha256
+4ec9a77bf6f8d7c3df8b47b2c232c9d44dbefe8b7d1ee25eeb94ec68485be34b  manuscript/main.pdf
+733c14a3a7b2db92143607d50e6c193f112f9cd7a336eee5dbc715fe08c4c3ce  formalisation-paper/main.pdf
+30279d89c737d0193c682fadbe61652e47451d4bc54ffd1e70224b148f4fdcb0  output/pdf/hilbert-functions.pdf

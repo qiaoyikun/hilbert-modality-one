@@ -9,14 +9,38 @@ This gives the short cases of F and G.
 Let $k\ge2$ and $s\ge0$, and let $H=(1,2^{[k]},1^{[s]})$. Then $\mu(H)=1$ if and only if $k\ge3$ and $2\le s\le 2k-3$; otherwise $\mu(H)=0$.
 \end{theorem}
 
-\begin{proposition}\label{prop:e-two}
-Let $H=(1,n,r)$ with $n\ge1$ and $1\le r\le N_2(n)$, and put $u=\min(r,N_2(n)-r)$. Then the following hold.
-\begin{enumerate}[label=(\roman*)]
-\item $\mu(H)=1$ for $H\in\{(1,3,3),(1,4,2),(1,4,8)\}$;
-\item among the remaining functions, $\mu(H)=0$ exactly when $u\le1$ or $n=3$;
-\item $\mu(H)\ge2$ otherwise.
-\end{enumerate}
+\begin{proposition}[Quadratic threshold]\label{prop:e-two}
+For $H=(1,n,q)$, $n\ge1$ and $1\le q\le N=N_2(n)$, the modality
+is $\max(0,q(N-q)+1-n^2)$. It is one precisely for $(1,3,3)$,
+$(1,4,2)$ and $(1,4,8)$. In particular a pencil and its complement
+have modality $\max(0,n-3)$.
 \end{proposition}
+
+\begin{proof}
+Apply Theorem~\ref{thm:terminal-formula} at $d=2$ and its table.
+For a pencil $2(N-2)+1-n^2=n-3$. For the two descriptions of
+quadratic multiplication compare \cite[Lemma~1.3(3)]{Poonen2008}.
+For explicit representatives of ternary nets see
+\cite[Theorems~1--2, Table~1]{AEI2022}.
+\end{proof}
+
+\paragraph{The four distinct roots.}
+For $(1,4,2)$ consider the laws with radical basis
+$e_1,\ldots,e_4,u_0,v_0$ and only nonzero products
+\[
+ e_1^2=u_0,\quad e_2^2=v_0,\quad e_3^2=u_0+v_0,\quad
+ e_4^2=u_0+tv_0,\qquad t\in\C .
+\]
+The radical square has basis $u_0,v_0$ for every $t$. The determinant
+of the pencil is $XY(X+Y)(X+tY)$. Away from $t=0,1$, ordering its
+roots and normalizing the first three recovers $t$ up to finitely
+many choices, just as for the squarefree binary quartics in
+Example~\ref{ex:quartic-diagram}. Thus the whole affine line has
+finite orbit fibres. Compare \cite[proof of Proposition~2.1]{Poonen2008}.
+By Corollary~\ref{cor:regular-pencil} below this gives every class
+with four distinct roots.
+
+\input{sections/pencil-types}
 
 \subsection{Proof of Theorem~\ref{thm:quadratic}}
 
@@ -117,104 +141,3 @@ Independence of these words gives $b=a^r$ and $c=c'$. Our comparison
 allowed arbitrary higher changes. The tables are polynomial in $c$
 on the displayed basis, so Lemma~\ref{lem:counting}(ii) gives the
 lower bound.
-
-\subsection{Proof of Proposition~\ref{prop:e-two}}
-
-Write $N=N_2(n)$. The ideal $J\subset S_2$ has dimension $N-r$ and
-all higher substitutions act trivially. Using $J$ or $J^\perp$,
-we have $u$-planes in a space of quadrics on $n$ variables, up to
-$\PGL_n$. In particular
-\[
- \mu(H)\ge u(N-u)-(n^2-1)
-\]
-by Theorem~\ref{thm:modality}. For $u=0$ there is one class and for
-$u=1$ only rank matters.
-
-\emph{Pencils.}
-For $u=2$ the bound is $n-3$, which suffices for $n\ge5$.
-For $n=4$ take the pencil spanned by $I_4$ and
-$\operatorname{diag}(0,1,2,\lambda)$ with $\lambda\notin\{0,1,2\}$.
-The four singular members recover $\lambda$ up to finitely many
-choices by ordering the four points on the projective line.
-
-One can also verify finiteness of the parameter fibres of this
-$(1,4,2)$ family by the lifting test of Section~\ref{sec:modality}.
-In a basis $x_1,\ldots,x_4,u,v$ the only nonzero products are
-$x_i^2=u+t_i v$, with $(t_1,t_2,t_3,t_4)=(0,1,2,\lambda)$.
-A lift of $\delta$ preserves $V^2=\langle u,v\rangle$. Write
-$L(u)=p u+q v$ and $L(v)=r u+s v$. Since $2x_iL(x_i)$ is a
-multiple of $u+t_i v$, comparison with $L(u+t_i v)$ gives
-\[
- \delta(t_i)=r t_i^2+(p-s)t_i-q .
-\]
-The right hand side vanishes at $0,1,2$, so it is identically zero.
-In particular $\delta(\lambda)=0$, as required.
-
-\emph{Regular pencils.}
-For a nonsingular member $A$ and a second generator $B$, set
-$T=A^{-1}B$. Self-adjointness for $A$ makes the generalized
-eigenspaces orthogonal, since $T-\lambda I$ acts invertibly on the
-other eigenspaces. On the $\lambda$-space write $N_\lambda=T-\lambda I$
-and let $k$ be its nilpotency index. By polarization choose $v$ with
-$\langle v,N_\lambda^{k-1}v\rangle_A\ne0$. On the cyclic span,
-identified with $\C[t]/(t^k)$ by $p\mapsto p(N_\lambda)v$, we have
-\[
- \langle p,q\rangle_A=[t^{k-1}]\,u(t)p(t)q(t),\qquad
- u(t)=\sum_{i=0}^{k-1}\langle v,N_\lambda^{k-1-i}v\rangle_A t^i .
-\]
-Replacing $v$ by $u(N_\lambda)^{-1/2}v$ gives the reverse identity
-as Gram matrix. Repeat on the invariant orthogonal complement.
-Thus only eigenvalues and discrete block sizes are needed.
-
-Pencil basis changes act on eigenvalues by projectivities, preserving
-block sizes away from the pole by the nonzero derivative. Normalize
-up to three distinct eigenvalues. To keep them all finite, compose
-with one of $n+1$ fixed projectivities with distinct poles, one of
-which avoids the transformed spectrum. This gives at most
-$\max(0,n-3)$ parameters.
-
-\emph{Singular pencils.}
-Let $r$ be the maximal rank, $r<n\le4$, and choose generators
-\[
- A=\begin{pmatrix}Q&0\\0&0\end{pmatrix},\quad
- B=\begin{pmatrix}D&C\\ C^{\mathsf t}&E\end{pmatrix},\qquad Q
- \text{ invertible of size }r .
-\]
-The Schur complement $tE-t^2C^{\mathsf t}(Q+tD)^{-1}C$ vanishes
-identically by maximality of $r$. Thus $E=0$ and
-$C^{\mathsf t}Q^{-1}C=0$. Since $r\le3$, the totally isotropic
-image of $C$ has dimension at most one. Discard common kernel
-directions. If $C=0$, the regular case in $r\le3$ variables applies.
-Otherwise take the cross term to be $xw$ with $x$ in a hyperbolic
-pair for $Q$, and shift $w$ to absorb the terms divisible by $x$.
-The pair becomes
-\[
- xy+z^2,\qquad xw+cy^2+dyz+fz^2
-\]
-with $z$ omitted for $r=2$. For $t\ne0$ the $x,w$ pair in $A+tB$
-contributes rank two, leaving $tcy^2+tdyz+(1+tf)z^2$. For $r=2$
-this forces $c=0$. For $r=3$ the determinant vanishes identically,
-forcing $c=d=0$. Rescaling the second generator and $w$ leaves
-$f=0$ or $1$. This proves finiteness for singular pencils and
-completes the pencil case.
-
-\emph{Three or more quadrics.}
-For $n\ge4$ we have $3\le u\le N/2$, whence
-$\mu(H)\ge3(N-3)-(n^2-1)\ge6$. Only $n=u=3$ remains, where
-the dimension bound gives $9-8=1$.
-
-For the upper bound, take any family of nets $K\subset S_2$ as in
-Definition~\ref{def:family}. Since $\dim VK\le9<10=\dim S_3$,
-each $K$ extends to a graded ideal with Hilbert function $(1,3,3,1)$
-by taking a hyperplane in $S_3$ containing $VK$ and killing all
-higher degrees. On a nonempty open of the parameter variety the
-rank is constant, and one can choose this hyperplane regularly
-by solving the linear equations on a fixed minor chart. The extended
-family still has finite orbit fibres, since quotienting by the third
-power recovers the original algebra. Thus
-\[
- \mu((1,3,3))\le\mu((1,3,3,1))=1
-\]
-by Theorem~\ref{thm:modality} and the independent cubic argument in
-Subsection~\ref{subsec:ternary-b1-e3}. For the full orbit classification
-of nets see \cite[Theorems~1--2, Table~1]{AEI2022}.

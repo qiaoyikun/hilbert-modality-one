@@ -24,15 +24,11 @@ Let $n\ge2$ and $s\ge1$, and let $H=(1,n,1^{[s]})$, so $e=s+1$. Then $\mu(H)=0$.
 \end{lemma}
 
 \begin{proof}
-Choose $x$ as in Lemma~\ref{lem:scalar-chain} for $d=2$. Then
-$x^2,\ldots,x^e$ form a basis of $\fm^2$. Multiplication by $x$
-from $\fm/\fm^2$ to $\fm^2/\fm^3$ has kernel complementary to
-$\C\bar x$. Lift a basis of this kernel to $E\subset\fm$ and
-adjust by elements of $\fm^2$ to get $xE=0$, using $x\fm^2=\fm^3$.
-This works also when $e=2$.
-
-Since $\ker(x:\fm^2\to\fm^3)=\C x^e$, the remaining products are
-$uv=B(u,v)x^e$ on $E$. Together with the powers of $x$ and $1$, a
+At $d=2$, Lemma~\ref{lem:scalar-chain} gives a basis
+$x^2,\ldots,x^e$ of $\fm^2$ and a lift $E\subseteq K$ of
+$\ker\ell$. Thus $xE=0$ and $uv=B(u,v)x^e$ on $E$ for a
+symmetric bilinear form $B$, also when $e=2$. Together with $1$ and
+the powers of $x$, a
 basis of $E$ diagonalizing $B$ with entries zero or one gives a
 multiplication table determined by $r=\rank B$. Conversely
 $\ann(\fm)=\C x^e\oplus\ker B$, as one sees by multiplying first
@@ -45,7 +41,7 @@ Let $s\ge2$ and $e=s+2$. For $H=(1,3,6,1^{[s]})$ one has $\mu(H)=0$.
 
 \begin{proof}
 Apply Lemma~\ref{lem:scalar-chain} at $d=3$. Choose $x$ and a
-two-dimensional space $E$ lifting the intrinsic plane $\ker\ell$,
+two-dimensional space $E\subseteq K$ lifting the plane $\ker\ell$,
 so that $x^2E=0$. Write
 \[
  xuv=B(u,v)x^e,\qquad uvw=C(u,v,w)x^e\qquad(u,v,w\in E)
@@ -60,29 +56,23 @@ dimension six, we have
 Thus $B,C$ determine the whole table.
 
 \emph{Changes of generators.}
-Any other such system has the form
+For $a\in\C^\times$, $P\in\GL(E)$ and $\tau\in E$ take
 \[
- x'=ax+\tau+p(x)+R,\qquad u'=Pu+q_u(x)+S_u,
+ x'=ax+\tau,\qquad
+ u'=Pu-a^{-2}\bigl(2aB(\tau,Pu)+C(\tau,\tau,Pu)\bigr)x^{e-2}.
 \]
-where $a\ne0$, $\tau\in E$, $P\in\GL(E)$, $p,q_u\in x^2\C[x]$
-and $R,S_u\in xE+E^2$. Mixed products of order at least four
-vanish, so
-\[
- 0=(x')^2u'=(ax+p)^2q_u+
-       \bigl(2aB(\tau,Pu)+C(\tau,\tau,Pu)\bigr)x^e.
-\]
-Consequently $q_u$ has order at least $e-2$. Since $2e-3>e$,
-the terms $(ax+p)q_uq_v$ and $q_uq_vq_w$ vanish. Expanding the
-two cubic products and using $(x')^e=a^ex^e$ gives
+The linear parts are invertible since $e\ge4$. The correction
+cancels $(ax+\tau)^2Pu$, so $(x')^2u'=0$, and $(x')^e=a^ex^e$.
+In $x'u'v'$ and $u'v'w'$ a single correction gives a mixed word
+of length at least four. Two or more corrections have order at
+least $2e-3>e$. Thus
 \begin{equation}\label{eq:f12-transform}
  \begin{aligned}
  C'(u,v,w)&=a^{-e}C(Pu,Pv,Pw),\\
  B'(u,v)&=a^{-e}\bigl(aB(Pu,Pv)+C(\tau,Pu,Pv)\bigr).
  \end{aligned}
 \end{equation}
-Conversely every $a,P,\tau$ occurs. Take $p=R=S_u=0$ and
-$q_u=-a^{-2}\bigl(2aB(\tau,Pu)+C(\tau,\tau,Pu)\bigr)x^{e-2}$
-to ensure $(x')^2u'=0$.
+These changes suffice for a finite cover.
 
 \emph{Reduction of the pair.}
 A binary cubic is equivalent to $0,Y^3,Y^2Z$ or $YZ(Y-Z)$ by
@@ -95,5 +85,6 @@ $\dim U_C=2$, leaving a one-dimensional quotient, with zero and
 nonzero as the only possibilities. For $C=Y^3$ write
 $B=\beta YZ+\gamma Z^2$ modulo $Y^2$. If $\gamma\ne0$, the shear
 $Z\mapsto Z-\beta Y/(2\gamma)$ removes the cross term. Thus $0,YZ,Z^2$
-suffice in this last case.
+suffice in this last case. The four cubic types therefore require at
+most $3,3,2,2$ labels, respectively. No separation of labels is needed.
 \end{proof}

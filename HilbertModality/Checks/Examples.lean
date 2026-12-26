@@ -34,3 +34,21 @@ example : FilteredExample := filteredExample
 #print axioms filteredExample
 
 end HilbertModality.Examples
+
+-- Ordinary cubic coefficients in decreasing lexicographic order.
+-- Test the eight singular types, the two smooth endpoints and a nonzero parameter.
+section
+open TerminalGeometry.TernaryCubic.Input
+#guard classify 0 = none
+#guard classify ![0,0,0,0,0,0,0,0,0,1] = some .pure
+#guard classify ![0,0,1,0,0,0,0,0,0,0] = some .double
+#guard classify ![1,0,0,0,0,0,1,0,0,0] = some .concurrent
+#guard classify ![0,0,1,1,0,0,0,0,0,0] = some .tangent
+#guard classify ![0,0,1,0,0,0,1,0,0,0] = some .cusp
+#guard classify ![0,0,0,0,1,0,0,0,0,0] = some .triangle
+#guard classify ![1,0,0,0,1,0,0,0,0,0] = some .secant
+#guard classify ![1,0,0,0,1,0,1,0,0,0] = some (.regular (some (-27/4)))
+#guard classify ![0,0,1,0,0,0,1,0,0,1] = some (.regular (some 0))
+#guard classify ![0,0,1,0,0,0,1,0,1,0] = some (.regular none)
+#guard classify ![0,0,1,0,0,0,1,0,2,2] = some (.regular (some 2))
+end

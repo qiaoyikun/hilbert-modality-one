@@ -461,3 +461,82 @@ example (b : ℕ) (hb : 2 ≤ b) (he : b ≠ 3) :
 #print axioms narrowComplement
 #print axioms exactTwoStatement
 #print axioms fiveStatements
+
+-- Main results of the paper and the scalar-tail lemma.
+#print axioms MainResults.threshold
+#print axioms MainResults.one_parameter
+#print axioms MainResults.embedding_bound
+#print axioms MainResults.quadratic_examples
+#print axioms MainResults.quadratic_threshold
+#print axioms MainResults.conditional_limits
+#print axioms ScalarTail.exists_power
+#print axioms ScalarTail.chain_of_power
+#print axioms ScalarTail.exists_chain
+#print axioms ScalarTail.Chain.span
+#print axioms ScalarTail.Chain.covector
+#print axioms ScalarTail.Chain.pure
+#print axioms ScalarTail.Chain.graded
+#print axioms ScalarTail.scalar_tail
+
+-- The terminal formula, the boundary strictness and the order theorem.
+#print axioms HilbertModality.MainResults.terminal_formula
+#print axioms HilbertModality.MainResults.terminal_threshold
+#print axioms HilbertModality.MainResults.terminal_cases
+#print axioms HilbertModality.MainResults.terminal_one_iff
+#print axioms HilbertModality.MainResults.binary_terminal
+#print axioms HilbertModality.MainResults.quadratic_formula
+#print axioms TerminalGeometry.automorphism_dimension
+#print axioms TerminalGeometry.Presentation.local_coordinates
+#print axioms TerminalGeometry.Presentation.modality_by_open_ideals
+#print axioms TerminalGeometry.Parameters.classOrbit_presentation
+#print axioms TerminalGeometry.Parameters.generic_unique
+#print axioms TerminalGeometry.Parameters.local_parameters
+#print axioms TerminalGeometry.Terminal.Paired.dual_shifts
+#print axioms TerminalGeometry.Terminal.Paired.recognition
+#print axioms TerminalGeometry.Terminal.Paired.strict_minima
+#print axioms TerminalGeometry.Terminal.Shape.uniform_formula
+#print axioms TerminalGeometry.Terminal.Shape.uniform_boundary
+#print axioms TerminalGeometry.Terminal.Shape.uniform_dense
+#print axioms TerminalGeometry.Terminal.Shape.direct_extrema
+#print axioms TerminalGeometry.Terminal.Shape.unique_stratum
+#print axioms TerminalGeometry.Terminal.Shape.smaller_finite
+#print axioms TerminalGeometry.Terminal.Shape.one_dense
+#print axioms TerminalGeometry.Terminal.Shape.one_constructible
+#print axioms TerminalGeometry.Terminal.Shape.finite_exceptional
+#print axioms TerminalGeometry.Terminal.Shape.one_classification
+#print axioms TerminalGeometry.Terminal.Quadrics.distinct_cost
+#print axioms TerminalGeometry.Terminal.Quadrics.repeated_cost
+#print axioms TerminalGeometry.Terminal.Quadrics.two_drops
+#print axioms TerminalGeometry.Coordinates.Leading.plane
+#print axioms HilbertModality.MainResults.quadratic_pencils
+
+-- Fields, symmetric restriction and the two binary quartic diagrams.
+#print axioms TerminalGeometry.Terminal.Paired.count_eq
+#print axioms TerminalGeometry.Terminal.Shape.restriction_bound
+#print axioms TerminalGeometry.Terminal.Shape.off_top_count
+#print axioms TerminalGeometry.Terminal.Shape.integral_dense
+#print axioms TerminalGeometry.Terminal.Shape.irregular_field
+#print axioms TerminalGeometry.Terminal.Shape.one_incoming
+#print axioms TerminalGeometry.Terminal.Shape.generic_arrows
+#print axioms TerminalGeometry.TerminalQuartic.arrow_iff
+#print axioms TerminalGeometry.TerminalQuartic.dimensions
+#print axioms TerminalGeometry.TerminalQuartic.Relation.arrow_iff
+#print axioms TerminalGeometry.TerminalQuartic.Relation.dimensions
+
+-- Explicit terminal calculations and fields of definition.
+#print axioms TerminalGeometry.Terminal.Flow.derivation_dimension
+#print axioms TerminalGeometry.Terminal.Flow.monomial_dimension
+#print axioms TerminalGeometry.Terminal.Paired.powers_coordinate
+#print axioms TerminalGeometry.BinaryPencil.dual_eq
+#print axioms TerminalGeometry.BinaryPencil.project_arrow
+#print axioms TerminalGeometry.BinaryPencil.square_criterion
+#print axioms TerminalGeometry.BinaryPencil.real_obstruction
+#print axioms TerminalGeometry.BinaryPencil.law_dimensions
+#print axioms TerminalGeometry.TernaryCubic.eight_singular
+#print axioms TerminalGeometry.TernaryCubic.definition_fields
+#print axioms TerminalGeometry.TernaryCubic.Input.dual_classify_iff
+#print axioms TerminalGeometry.Congruence.simultaneous
+#print axioms TerminalGeometry.SingularPencil.AllSingular.normal_four
+#print axioms TerminalGeometry.SingularPencil.FourVariables.counts
+#print axioms TerminalGeometry.Segre.Four.score_complete
+#print axioms TerminalGeometry.Segre.Four.counts

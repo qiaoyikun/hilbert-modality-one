@@ -6,7 +6,7 @@ Theorems \lean{finiteTemplate_iff_shape} and \lean{oneTemplate_iff_shape}
 identify the executable tests with inductive descriptions of the rows
 in~\cite[Tables~1--4]{modality} on every input. For instance F4 has $t+1$
 twos including $h_1$, so its long-tail range $s\ge2t$ starts just after
-the endpoint $2k-3$ in A, where $k=t+1$. In B, $k-2$ counts only the
+the endpoint $2k-3$ in A when $k=t+1\ge3$. In B, $k-2$ counts only the
 twos after $(1,2,3)$. In E the last two has degree $k$ and $s$ counts
 the final ones. Write $\mathcal E_2$ for the pairs giving modality two
 in \cref{thm:result}.
@@ -32,10 +32,16 @@ When the cube vanishes, \lean{square_table_of_cube_zero} reduces
 the problem to the quadratic map $V/V^2\to V^2$, covering both
 one output and $(1,3,2)$.
 
-For F9 with $s>0$, \lean{Ternary.Nine.finite} takes the argument
-$s-1$ and uses eleven Boolean coefficients. The sharper counts of
-eight at $s=0$ and eighteen at $s>0$ in~\cite{finite} are separate
-assertions.
+For F9 with $s=0$ the ternary pencil calculation
+\lean{TerminalGeometry.Segre.Four.ternary_count} gives exactly
+eight classes. For $s>0$, \lean{Ternary.Nine.finite} takes the
+argument $s-1$ and uses eleven Boolean coefficients. The proof
+needs only a finite cover, independently of the count of eighteen
+in the earlier manuscript~\cite{finite}.
+For F12, \lean{Ternary.finite} uses five Boolean coefficients.
+The ten labels in~\cite[\S13]{modality} give a smaller cover.
+Neither finiteness argument requires that its labels be distinct
+up to isomorphism.
 
 \lean{MiddleFiniteRows.finite} joins F7--F10 and
 \lean{FiniteTemplate.finite} adds the other rows. Off the list,
@@ -82,9 +88,10 @@ uses the uniform two-parameter bound for positive tails.}\label{fig:assembly}
 
 \subsection{A binary curve and the effect of imposing a grading}\label{sec:binary}
 
-The family and its parameter invariant come from~\cite[\S4 and proof
-notes, part B]{finite}. The supplement checks the parameter zero,
-the whole family, the socle and an obstruction to standard grading.
+The companion~\cite[\S4]{modality} proves the parameter invariant for
+the family introduced in~\cite[\S4 and proof notes, part B]{finite}.
+The supplement treats the whole parameter line, including zero,
+and computes the socle and an obstruction to standard grading.
 
 \begin{proposition}[The curve in row A]\label[proposition]{prop:curve}
 Suppose $k\ge3$, $2\le s\le2k-3$. Put $e=k+s$ and
@@ -150,8 +157,10 @@ In \file{WeightedLaw.lean}, $P_i=x^{i+1}$ and $M_i=x^iz$.
 uses only positive integer parameters.
 
 \file{checks/WeightedCurve.lean} handles zero by symmetry, proves
-\lean{ModalityPaper.Weighted.curve} as a \lean{LawFamily} and checks the
+\lean{ModalityPaper.Weighted.curve} for a given frame and checks the
 annihilator and independence of the possible socle words.
+The theorem \lean{ModalityPaper.Weighted.rowA_curve} constructs the
+frame and the \lean{LawFamily} throughout the stated range.
 \lean{ModalityPaper.Weighted.no_simultaneous_lifts} proves precisely
 $uv=0\Rightarrow v^2\ne0$ for the indicated lifts. The implications
 for standard gradings and the Gorenstein interpretation of socle
@@ -191,15 +200,22 @@ methods, as in \cref{ex:quartic}.
 Row & Upper bound & Source file\\
 \midrule
 A & \lean{rowA_upper} & \file{BinaryUpper.lean}\\
-B & \lean{Binary.Lifting.Strip.upperRowB} & \file{BinaryTwoCubicBounds.lean}\\
+B & \lean{Binary.Lifting.Strip.upperRowB} & \file{TerminalRows.lean}\\
 C & \lean{Binary.Lifting.Obstruction.upperRowC} & \file{BinaryCubicBounds.lean}\\
-D & \lean{Rows.upperRowD} & \file{BinaryQuarticBounds.lean}\\
+D & \lean{Rows.upperRowD} & \file{TerminalRows.lean}\\
 E & \lean{Narrow.Drop.upperRowE} & \file{NarrowClassification.lean}\\
-F & \lean{Quartet.Tail.upperRowF} & \file{FourScalarBounds.lean}\\
-G & \lean{Ternary.Pencil.upperRowG} & \file{TernaryUpper.lean}\\
+F & \lean{Quartet.Tail.upperRowF} & \file{TerminalRows.lean}\\
+G & \lean{Ternary.Pencil.upperRowG} & \file{TerminalRows.lean}\\
 \bottomrule
 \end{tabularx}
 \end{center}
+
+The upper bounds for the eight profiles in \cref{sec:terminal} enter B, D, F
+and G through \lean{MainResults.terminal_at_square}. For example
+the two quartics in D have $q=1$ or $4$ in degree four. A further
+layer calls the filtered arguments. The isolated function
+$(1,4,9,16)$ has an earlier relation and is outside the terminal
+formula.
 
 \lean{OneTemplate.modality} pairs the lower bound with the upper
 bound from A or B--G. For the complement, \lean{remainingCases}
@@ -222,7 +238,8 @@ assembly.
 
 \subsection{A uniform two-parameter calculation}
 
-For $k\ge2$, $s\ge1$ put $e=k+s$ and $n=k-2$.
+Extend the notation $H_{k,s}$ to $k=2$ by the same formula.
+For $k\ge2$ and $s\ge1$ put $e=k+s$.
 \lean{Narrow.Drop.start} first places $yz,z^2$ at opposite
 endpoints. For the two-parameter bound we can forget which
 endpoint each product occupies. For $H_{k,s}$, \lean{Narrow.shapes}
@@ -254,6 +271,10 @@ For $k\ge3$ the stronger bound one outside $\mathcal E_2$ is
 \lean{Narrow.Drop.outside}. It handles $s=0$ separately, where F10
 and E divide the residue classes of $k$ modulo three. For positive
 $s$ it uses the lifting criterion. On $\mathcal E_2$ the matching
-lower bound gives \lean{Tower.Interior.exact}. The biconditional
-\lean{exactTwoStatement} follows. This completes the assembly of
-\cref{thm:result} and accounts for both jumps in the opening example.
+lower bound gives \lean{Tower.Interior.exact}. These two arguments
+give the standalone proof \lean{exactTwoStatement}. The bundled
+proof \lean{fiveStatements} recovers the same biconditional from
+the classification via \lean{ClassificationStatement.exactTwoStatement},
+without calling the standalone proof.
+This completes \cref{thm:result} and accounts for both jumps in the
+opening example.

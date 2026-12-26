@@ -125,9 +125,10 @@ For every real $X\ge0$,
 For the support of $B$ only, take $2\le j\le k$ with
 $P(k,j)=\binom{k+j}j\le X$. Write $j-2=2r+\varepsilon$,
 $\varepsilon\in\{0,1\}$. The function \lean{Counts.sparseKey} encodes
-the pair as $(\varepsilon,(2k+1)2^r)$. Unique odd part gives
+$(j,k)$ as $(\varepsilon,(2k+1)2^r)$. Unique odd part gives
 injectivity (\lean{Counts.sparse_inj}). Since $P(k,i+1)\ge2P(k,i)$
-for $i<k$, \lean{Counts.sparse_bound} gives
+for $i<k$, the calculation in the
+proof of \lean{Counts.sparse_bound} gives
 \[
  ((2k+1)2^r)^2\le 8P(k,2)\,2^{j-2}\le8P(k,j).
 \]
@@ -185,5 +186,6 @@ uniform one. The ratios follow by dividing by $\ell$.
 In \lean{Counts.counts} the subtractions are performed after conversion
 to $\R$. Subtracting in $\N$ would truncate negative differences.
 Both directions of both equivalences are proved without an assumption
-on the truth of $\mathcal S$. The denominators in the two proportions
-count the functions of modality at most one.
+on the truth of $\mathcal S$. The theorem \lean{MainResults.conditional_limits} gives both
+proportions with the common denominator $a_\ell=f_\ell+g_\ell$
+and proves its positivity at every length $\ell\ge1$.

@@ -12,7 +12,7 @@ requires the following.
 \item For $1\le k\le e$, list $R_k$ by $h_k$ rows such that the
 columns $(f(w))_{f\in R_k}$ for $|w|=k$ span $\C^{h_k}$.
 All layers above $e$ are empty.
-\item If $f\in R_k$ and $|w|>k$, then $f(w)=0$.
+\item If $k>0$, $f\in R_k$ and $|w|>k$, then $f(w)=0$.
 \item For every letter $i$ and every row of positive order, the shifted
 row belongs to the span of all positive-order rows. The shift takes
 $w$ to $f(w+\{i\})$ for $w\ne0$ and is zero at the empty word.
@@ -161,5 +161,173 @@ The first three products force $L(a)=u a$ and $L(b)=u b$. Thus
 $L(a+tb)=u(a+tb)+\delta(t)b$ forces $\delta(t)=0$
 (\lean{ModalityPaper.pencil_stationary}).
 \lean{ModalityPaper.pencil_lower_by_lifting} applies
-\lean{Infinitesimal.fromLaw} on the whole line. The classification
-uses finite type to obtain the lower bound for row F.
+\lean{Infinitesimal.fromLaw} on the whole line.
+The general classification obtains its lower bound for row F from
+\lean{OneTemplate.lower}. The terminal calculation gives both bounds
+on the pencil independently of this explicit family.
+
+\subsection{The exact modality in the last degree}\label{sec:terminal}
+
+Let $H$ have full growth below degree $d\ge2$, with $n$ generators
+and $q$ outputs in degree $d$. Put $N=\binom{n+d-1}{d}$, $r=N-q$
+and $b=qr$. No earlier relations are allowed. The declaration
+\lean{MainResults.terminal_formula} in \file{Terminal/Threshold.lean}
+requires $n,q>0$ and $q\le N$. It proves exact modality $b+1-n^2$
+with subtraction in $\N$, including $r=0$. A comparison of $b$ with
+$n^2$ therefore gives the three thresholds. In particular
+\lean{MainResults.binary_terminal} gives $\max(0,b-3)$, and
+\lean{MainResults.quadratic_pencils} gives $\max(0,n-3)$ on
+both sides of annihilator duality for $n\ge2$. The theorem
+\lean{MainResults.terminal_one_iff} lists exactly the eight
+equality profiles without invoking the global classification.
+
+We give auxiliary names relative to \lean{TerminalGeometry}.
+For each $1\le i\le d$ the dimension of $T_+^i$ exceeds the
+prescribed dimension of $\fm^i$ by the same integer $r$.
+This is the rank condition in \lean{Terminal.Shape}.
+The equivalence \lean{Terminal.Shape.characterize} recovers the
+full prefix from it. The ideal locus has dimension $b$ by
+\lean{Terminal.Shape.total_dimension} and each presentation orbit
+has dimension $p\le n^2-1$ by \lean{Terminal.Shape.projective_bound}.
+For $b<n^2$, \lean{Terminal.Shape.zero_iff} uses finite covers for
+the full truncation, a single quadric, a ternary pencil and a binary
+cubic, together with the complementary profiles.
+
+\paragraph{Parameters of a class.}
+For $k\subseteq\C$, let $d_k(A)$ be the least number of scalars
+to adjoin to $k$ so that $A$ admits a model after algebraic extension
+(\lean{Parameters.count}). By \lean{Parameters.classOrbit_presentation}
+the union of presentations of the $\Aut(\C/k)$-conjugates of $A$
+has dimension $d_k(A)+p$. Fix a word basis occurring on the orbit.
+On any nonempty relatively open part of the orbit the attainable
+transcendence degrees of the normalised coordinates are precisely the integers $t$ satisfying
+\[
+  d_k(A)\le t\le d_k(A)+p,\qquad t\le\operatorname{trdeg}_k\C
+\]
+by \lean{Presentation.local_coordinates}. For countable $k$ the
+last constraint is automatic. Thus $\mu(H)\le m$ if and only if,
+for each class, some such open part has coordinate ranks at most
+$m+p$ (\lean{Presentation.modality_by_open_ideals}).
+
+In an irreducible constructible family stable under $\Aut(\C/k)$,
+\lean{Parameters.generic_unique} identifies any two conjugacy orbits
+whose unions of laws have the full dimension of the family.
+A conjugacy orbit dense in the whole class space lies on the largest
+presentation stratum by \lean{Parameters.dense_mem_top}.
+
+\paragraph{A nonscalar stabiliser.}
+Suppose $b\ge n^2$ and $p<n^2-1$. Work first over the prime field.
+Choose a presentation of maximal coordinate rank $d_{\Q}(A)+p$.
+The infinitesimal stabiliser has dimension at least $n^2-p>1$,
+so one can choose a nonscalar matrix contributing at least $n^2-p$
+further algebraically independent entries.
+Thus it suffices to bound the joint transcendence degree of the matrix
+and its invariant relation plane by $b$. This gives
+$d_{\Q}(A)\le b-n^2$, one less than the proposed modality.
+The same bound follows for $d_k(A)$ by \lean{Parameters.count_antitone}.
+
+For quadrics, \lean{Terminal.Flow.class_leading} retains the two
+largest successive image drops. The estimates
+\lean{Terminal.Quadrics.distinct_cost} and
+\lean{Terminal.Quadrics.repeated_cost} distinguish two weights
+from a repeated one. In the latter case the second drop is computed
+on the first image. For $n\ge4$ the plane bound is
+\lean{Coordinates.Leading.plane}. The ternary net uses
+\lean{Coordinates.Leading.net} and \lean{Terminal.Quadrics.cyclic_pair}.
+For higher degrees the proof uses restriction to a moving hyperplane
+and a separate cubic estimate by independent pairs and cyclic
+coefficients. The written proof in~\cite[Appendix E]{modality}
+uses limits of matrices for cubics and Jordan columns for quadrics.
+
+For $b\ge n^2$ the whole locus gives the lower bound $b+1-n^2$,
+since $p\le n^2-1$. The strict estimate \lean{Terminal.Shape.uniform_saving}
+bounds the smaller strata, and the stratum with $p=n^2-1$ contributes
+at most $b+1-n^2$. Together with the finite cases this gives
+\lean{Terminal.Shape.uniform_formula}.
+Only afterwards does
+\lean{Terminal.Shape.direct_peak} deduce that the largest presentation
+orbit has dimension $\min(b,n^2-1)$. The same calculation yields
+the largest law orbit and least derivation dimension, with
+\lean{automorphism_dimension} identifying the latter with the
+group dimension in any basis. For positive modality
+\lean{Terminal.Shape.unique_stratum} identifies the unique
+maximising orbit dimension. At equality $b=n^2$,
+\lean{Terminal.Shape.smaller_finite} proves finiteness below the
+largest orbit dimension. By \lean{Terminal.Shape.one_dense} every
+infinite set of classes is dense. The finite marked diagram
+determines the order by \lean{Terminal.Shape.one_classification}. By \lean{Terminal.Shape.irregular_field}
+all exceptional vertices of the labelled diagram admit models
+over a single finite extension of $k$.
+
+For the one-output binary quartic in~\cite[Example~3.11]{modality},
+\lean{TerminalQuartic.arrow_iff} computes the covers. The special
+vertex with three distinct roots covers both middle vertices.
+The others with three-dimensional orbits cover only the triple root.
+Along any two successive covers the presentation dimension drops
+strictly twice, staying between one and three. This determines the
+labels in \lean{TerminalQuartic.dimensions}. Duality transfers
+the diagram and labels to the one-relation profile in
+\lean{TerminalQuartic.Relation.arrow_iff} and
+\lean{TerminalQuartic.Relation.dimensions}.
+
+\subsection{Reading off the class in small dimensions}
+
+We continue to use names relative to \lean{TerminalGeometry}.
+Once we fix a quotient map, evaluation on its generators embeds derivations into
+tuples of elements of the radical. In \lean{Terminal.Flow} the
+key equality is \lean{generator_range}. The linear parts of the
+tuples must preserve the space of relations. Any terms of order
+two or higher can be prescribed freely because they raise the degree
+of a relation beyond the cutoff. Injectivity on both sides gives
+the linear equivalence \lean{derivationCoordinates}. For a monomial
+space, \lean{monomial_dimension} counts each forbidden substitution
+once, even when several monomials detect it. For a single equation
+$z$, \lean{Terminal.Paired.powers_coordinate} identifies the power
+of a linear combination in the dual algebra with evaluation of $z$
+times a fixed nonzero output vector.
+
+\paragraph{Pencils of binary cubics.}
+In \lean{BinaryPencil}, the minors of the four cubic products retain
+a quartic and a scalar $\kappa$. The map \lean{project} drops the
+scalar. The article proves the specialization assertion by a finite
+map of projective varieties. Lean compares the normal forms and their
+degenerations directly. By \lean{dual_eq} the sign change is polarity.
+The tests \lean{project_le} and \lean{project_arrow} compare two
+images by testing either sign of one lift. For the bottom vertex
+a single substitution moves the relation plane. Two strict dimension
+increases now force all the labels in \lean{law_dimensions}.
+For a finite nonzero parameter $s$ on the three- or four-root locus,
+\lean{square_criterion} asks whether $-27/(64s)$ is a square in the
+base field. In \lean{real_obstruction} the class at $s=27/64$
+even has an integral table, but neither lift has a real model.
+
+\paragraph{Plane cubics.}
+The proof of \lean{TernaryCubic.unique_normal_form} uses a Hessian
+identity to distinguish the parameters without a preferred flex.
+The two complementary classes admit models over their fields of
+moduli by \lean{TernaryCubic.definition_fields}. In the subnamespace
+\lean{Input}, \lean{classify} operates on rational coefficients.
+The ten vectors of the companion give both Hessian coefficients
+and the rank of the nine cubics $x_j\partial_i f$. Lean also includes
+$f$ as a row, which leaves the rank unchanged by Euler's identity.
+The rank
+distinguishes a triangle, a secant and a node even though all three
+give the same parameter. Theorems \lean{classify_iff}
+and \lean{dual_classify_iff} compare the answer with the actual
+complex isomorphism classes. The zero polynomial gives no class.
+
+\paragraph{Pencils of quadrics.}
+A polynomial square root makes two input changes equal in
+\lean{Congruence.symmetrize}. The theorem \lean{Congruence.simultaneous}
+retains the prescribed output change.
+For four distinct roots \lean{Segre.Four.generic_eq} uses
+projectivity and permutation. For repeated roots \lean{score_complete}
+in the same namespace uses the sums of squares of block lengths
+and root multiplicities. The proof checks an exhaustive table of
+twelve distinct scores. On the singular side, removing the common
+radical leaves one new class in four variables. Reinstating the
+unused variable in each of the eight ternary classes gives the
+other eight. Thus \lean{Segre.Four.counts} gives a complement of
+size $21$ for each of the two dual profiles. The collision in
+\lean{Segre.Five.collision} explains the dimension restriction
+on the two scores.

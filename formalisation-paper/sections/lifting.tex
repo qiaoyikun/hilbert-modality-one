@@ -185,7 +185,7 @@ uses field derivations and requires no equivalence of the two tests.
 
 \subsection{Lifting through an intrinsic presentation}
 
-On a unital algebra $A$ use the square-zero extension $A\ltimes A$
+For a local model $A$ use the square-zero extension $A\ltimes A$
 with the scalar map $c\mapsto(c,\delta c)$. A lift is a ring section
 of first projection respecting this map. If $x^m=0$ for $x\in\fm$,
 its second component $L$ satisfies $mx^{m-1}L(x)=0$. Taking the least
@@ -205,7 +205,12 @@ solution $(u,v)$.
 \begin{example}[A simple factor of the quartic]\label[example]{ex:quartic}
 Consider the branch of row D with $H=(1,2,3,4,\power{4}{m})$,
 $1\le m\le4$, $e=3+m$. Its length is $4e-2$.
-For a simple factor choose $xy^3=x^2t$ with $t\in\fm^2$.
+In \file{QuarticFactors.lean}, Hensel's lemma lifts a simple root
+of the leading quartic. Subtract the lifted root times one generator
+from the other. Since the derivative at the root is a unit, the
+resulting relation has the form $xy^3=x^2t$ with $t\in\fm^2$.
+By \lean{Binary.Four.Simple.series} we may take
+$t=ax^2+bxy+cy^2$ with $a,b,c\in\C[x]$.
 After a shear removes the quadratic term in $y$,
 \lean{Binary.Lifting.normalizeCubic} normalises a cubic multiplied
 by $x^d$ without cancelling this factor. With $d=0$ it treats the
@@ -222,5 +227,6 @@ Their count is $(e+1)+e+(e-1)+(e-2)=4e-2$. Every derivation
 killing $a$ therefore lifts. The argument needs no isomorphism
 test on $a$. After separate reductions for double factors and
 fourth powers, \lean{Binary.Four.plateau} applies \cref{thm:lift}
-to the whole locus.
+to the whole locus. In the assembled row D proof this argument is
+needed only for $m>1$. The case $m=1$ follows from the terminal formula.
 \end{example}

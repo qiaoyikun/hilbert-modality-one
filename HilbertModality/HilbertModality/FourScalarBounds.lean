@@ -139,15 +139,4 @@ theorem one (s : ℕ) : ModalityAtMost ([1,4,2] ++ block 1 (s+1)) 1 := by
     exact p.finish
   exact h.active hi hy hz hv h₁ h₂ h₃
 
-theorem upperRowF {H : HF} (h : rowF H = true) : ModalityAtMost H 1 := by
-  unfold rowF at h
-  generalize (H.drop 2).count 2 = t at h
-  generalize (H.drop 2).count 1 = s at h
-  simp only [Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq,beq_iff_eq] at h
-  obtain ⟨⟨ht,hs⟩,rfl⟩ := h
-  cases s with
-  | zero => simpa [block] using Pencil4.plateau t ht
-  | succ s =>
-    rw [hs.resolve_right (by omega)]
-    exact one s
 end HilbertModality.Quartet.Tail

@@ -4,8 +4,8 @@
 With three quadratic outputs we now consider one or two cubic
 outputs. For one output we classify the leading planes and the
 remaining corrections. For two we construct families and apply
-Section~\ref{sec:modality}. The first argument also supplies the
-upper bound for nets in Proposition~\ref{prop:e-two} by truncation.
+Section~\ref{sec:modality}. The terminal net itself was settled by
+Theorem~\ref{thm:terminal-formula}.
 
 \begin{theorem}\label{thm:ternary-b1}
 Let $s\ge1$. The Hilbert function $H=(1,3,3,1^{[s]})$ has $\mu(H)=1$.
@@ -109,12 +109,16 @@ In each case the displayed changes leave at most one free entry or one projectiv
 
 Let $e=3$. Write $T\in(S^3V)^*$ for the nonzero cubic functional, defined up to scale. The leading quadratic kernel $K$ is a three-plane in the kernel of the contraction $S^2V\to V^*$ against $T$. The other data are corrections on $K$ with values in the cubic output. With $R$ the radical of $T$, quadratic changes of generators leave at most $\eta$ on $K\cap S^2R$, by the same symmetrization argument using the pairing of $V$ with $S^2V/K$. A simultaneous scalar projectivizes nonzero $\eta$.
 
-If $R=0$, then $K$ is forced and $\eta=0$. The projective
-ternary cubic determines the class. Thus at most one parameter
-remains by Lemma~\ref{lem:ternary-cubic}, whose proof uses only
-the geometry of plane cubics. Indeed taking the leading cubic is
-regular on quotient charts, and distinct algebra classes here
-give distinct projective cubic orbits.
+If $R=0$, the contraction has rank three, so $K$ is its kernel
+and $\eta=0$. Each such $T$ occurs by taking the homogeneous ideal
+with layers $K,\ker T$ and all words of degree at least four.
+Thus the projective cubic determines the class. Taking the leading
+cubic is regular on quotient charts, so at most one parameter remains
+by Theorem~\ref{thm:terminal-formula} for $(1,3,6,1)$. More precisely,
+this stratum contains all smooth classes and exactly five singular
+ones. Of the eight in Lemma~\ref{lem:ternary-cubic}, the three
+binary types alone have $R\ne0$, since a vanishing directional
+derivative in a nonzero direction eliminates one variable.
 
 If $\dim R=1$, use $R=\langle z\rangle$. The binary cubic on the quotient has finitely many types. Its contraction kernel in binary quadrics is one line $\langle q\rangle$, so $K$ is a hyperplane in $\langle z^2,zx,zy,q\rangle$. Write its defining functional as $(u,\lambda_1,\lambda_2,w)$. If $u\ne0$, normalize $u=1$ and add multiples of $z$ to $x,y$ to clear both middle entries; at most $w$ remains and $\eta=0$. If $u=0$, scaling $z$ normalizes the relative amplitude of the middle pair and $w$ when both are nonzero. This leaves at most the direction of that pair. The correction space has dimension at most one before the simultaneous scalar, which fixes the hyperplane.
 

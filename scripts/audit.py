@@ -9,6 +9,13 @@ SEC = os.path.join(ROOT, "manuscript", "sections")
 MAIN = os.path.join(ROOT, "manuscript", "main.tex")
 
 REQUIRED = [
+    "eq:terminal-derivations", "eq:polar-coordinate", "ex:terminal-monomials",
+    "subsec:signed-quartic", "lem:fixed-output", "cor:regular-pencil",
+    "lem:singular-pencil", "lem:ternary-cubic",
+    "thm:terminal-formula", "lem:terminal-finite-pencil", "cor:terminal-diagram",
+    "ex:quartic-diagram", "app:terminal", "prop:presentation-parameters",
+    "cor:generic-conjugacy", "lem:terminal-drops", "lem:terminal-cubics",
+    "lem:terminal-quadrics", "prop:terminal-saving",
     "sec:modality", "thm:modality", "lem:counting", "prop:finite-iff-zero",
     "lem:differential-test", "prop:admissibility", "sec:presentations",
     "prop:presentation", "lem:row-change", "lem:selector-comparison",

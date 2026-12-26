@@ -1,6 +1,12 @@
 \section{Mathematical provenance and reuse}\label{sec:reuse}
 
-The finite and modality-one classifications appear in~\cite{finite,modality}.
+The present library proves the finite list of~\cite{finite} before
+assembling the modality-one rows of~\cite{modality}. It incorporates
+adapted proofs of the one-dimensional tail and terminal results.
+The source history is recorded in \file{revision/README.md}.
+The build uses the local algebra model throughout and needs no
+checkout of the finite-type project. Mathlib is the only direct
+package dependency.
 The mathematical companion includes the series, the recurrence failure
 at $30$, the least-period proof and the lifting criterion.
 It also gives the direct encoding of \cref{prop:exception}.
@@ -25,8 +31,9 @@ finite $I$. After identifying the coordinate ring of a cylinder this
 could simplify the product proof, which at the pin uses a field
 calculation and Noether normalisation.
 
-The pin supplies Kähler differentials, square-zero extensions and base
-change for formally étale algebras~\cite[Tags 00RM and 031U]{stacks}.
+The pin supplies Kähler differentials, square-zero extensions and the
+base-change map used below. For background on differentials and
+formal smoothness of fields see~\cite[Tags 00RM and 031U]{stacks}.
 Upstream adds
 \lean{Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable}.
 The perfect-field instance assumes an essentially finite type extension,
@@ -49,9 +56,11 @@ give $d+1$ instead of $1$. Tau Ceti also has
 \lean{MonomialOrder.finrank_map_weightedHomogeneousSubmodule},
 which computes a graded piece from standard monomials.
 
-Useful next steps are to compare the greedy recursions, identify
-multisets with exponent vectors respecting the chosen variable order,
-and construct a lex witness and local algebra for a prescribed sequence.
+To replace the growth argument with one of these developments, one
+would need to compare the greedy recursions and identify multisets
+with exponent vectors in the chosen variable order. Our proof of
+\cref{prop:adm} also constructs a lex quotient and a local algebra
+for each admissible sequence.
 
 \paragraph{Orbits.}
 Tau Ceti's \lean{TauCeti.SchemeAction} namespace contains the local closedness
@@ -118,12 +127,23 @@ $d>0$ implies equality in every higher degree. Indeed for $i\ge d$,
  I^{i+1}=J^i I\subseteq JI^i=J^{i+1}
 \]
 by induction. \lean{Binary.Scalar.ideal_powers_eq_of_eq} treats this
-once for tails in two, three and four generators. If $x\in I$
+once for tails in two, three and four generators. If $d>0$, $x\in I$
 and $I^d=(x^d)$ in a commutative ring, \lean{Binary.Scalar.adjust}
 finds, for every $y\in I$, a ring element $a$ with
 $x^{d-1}(y+ax)=0$. In degree three,
 \lean{Binary.Scalar.mixed_cube_mem} recovers $x^2y$ modulo an ideal
 from the cubes of $x+y,x-y,y$ by dividing by six over $\C$.
+
+For $1\le d\le e$ and $h_d=1$, \lean{ScalarTail.exists_power}
+gives $x\in\fm$ with $x^d\notin\fm^{d+1}$. The theorem
+\lean{ScalarTail.chain_of_power} applies to every such $x$.
+With $K=\fm\cap\operatorname{Ann}(x^{d-1})$ it gives, through
+\lean{ScalarTail.Chain.mixed}, $K\fm^{d-1}\subseteq\C x^e$.
+The map defined by $x^{e-1}y=\ell(\bar y)x^e$ descends to
+$\fm/\fm^2$ with kernel the image of $K$.
+In \lean{ScalarTail.Chain.graded} this same functional computes
+the graded products in degrees $d$ to $e$ when $d<e$.
+At $d=e$ a mixed term can survive in the degree-$d$ quotient.
 
 The quotient by the intersection of evaluation kernels has the test
 \lean{Middle.eq_iff_evaluate}. Equality there is pointwise equality on

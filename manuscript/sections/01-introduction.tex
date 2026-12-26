@@ -134,18 +134,37 @@ The six isolated functions in row G are
  (1,4,8),\quad (1,4,9,16).
 \end{equation}
 
+\paragraph{A formula beyond the list.}
+When growth is full before the last degree $d\ge2$, put $q=h_d$
+and $r=N_d(n)-q$. Theorem~\ref{thm:terminal-formula} gives
+\[
+ \mu(H)=\max(0,qr+1-n^2).
+\]
+Thus one product comparison handles all such rows in the tables.
+At equality $qr=n^2$ every infinite set of classes is dense, and
+the entire specialization order has a finite description. For
+binary quartics this is a diamond with one further vertex repeated
+continuum many times (Example~\ref{ex:quartic-diagram}).
+Keeping track of a sign recovers the diagram for pencils of binary
+cubics (Subsection~\ref{subsec:signed-quartic}).
+Appendix~\ref{app:terminal} explains how to bound the contribution
+of every smaller orbit and how to measure parameters over a subfield.
+
 \paragraph{Proof and context.}
-The finite list agrees with \cite{hilbertFunctions2026}. We prove both
-directions here. For the graded problem see \cite{Loginov2017}, and for
-small lengths and pencils see \cite{Poonen2008}.
+Theorem~\ref{thm:finite-list} states the finite classification separately.
+Table~\ref{tab:finite-sources} gives the proof references for the finite
+cases of positive last degree. For every admissible function outside
+the finite classification we prove infinitude and decide whether one
+parameter suffices. For the graded problem see \cite{Loginov2017},
+and for small lengths and pencils see \cite{Poonen2008}.
 Sections~\ref{sec:modality} and~\ref{sec:presentations} compare laws
 and filtered presentations. The first degree $d$ with $h_d<N_d(n)$,
 when it exists, organizes the case analysis. The local arguments
 construct families for the lower bounds, and use normal forms or
 tangent calculations for the upper bounds.
-Theorem~\ref{thm:main} assembles the cases. In Lean the independent
-finite classification supplies the lower bound one throughout A--G
-(Appendix~\ref{app:lean}).
+Theorem~\ref{thm:main} assembles the cases.
+Appendix~\ref{app:lean} explains how the Lean proof uses the finite
+classification to obtain the lower bound one throughout A--G.
 
 \paragraph{Counting Hilbert functions.}
 At length $\ell=1+D$, the number of functions of modality one grows

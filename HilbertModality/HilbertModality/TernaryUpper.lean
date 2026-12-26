@@ -1,7 +1,7 @@
 import HilbertModality.PencilLifts
 import HilbertModality.PencilDual
 
-/-! The inner lifts, one linear condition on field derivations and all of row G. -/
+/-! The inner lifts, one linear condition on field derivations and the nonterminal case (1,3,4,5). -/
 noncomputable section
 namespace HilbertModality.Ternary.Pencil
 open Module Infinitesimal
@@ -162,17 +162,4 @@ theorem upper : ModalityAtMost [1,3,4,5] 1 := by
   · exact hh.finish ha (.inr hd)
   exact (hh.slide hn (c/(3*d))).finish ha (.inl (by field_simp;ring))
 
-theorem upperRowG {H : HF} (h : rowG H = true) : ModalityAtMost H 1 := by
-  simp [rowG] at h
-  rcases h with h | h | h | h | h | h | h
-  · rw [h]
-    cases H.length-3 with
-    | zero => exact Net.Extension.short
-    | succ s => exact Net.positive s
-  · exact h.symm ▸ upper
-  · exact h.symm ▸ Hypersurface.three_variables
-  · exact h.symm ▸ PlaneCubic.one
-  · exact h.symm ▸ PlaneCubic.nine
-  · exact h.symm ▸ Pencil4.dualUpper
-  exact h.symm ▸ Hypersurface.four_variables
 end HilbertModality.Ternary.Pencil

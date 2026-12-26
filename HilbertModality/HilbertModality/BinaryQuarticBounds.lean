@@ -5,7 +5,7 @@ import HilbertModality.BinaryQuarticPlateau
 import HilbertModality.BinaryQuinticTail
 import HilbertModality.BinaryQuarticTop
 
-/-! All binary first defects in degree four with a further layer, and the row D upper bound. -/
+/-! All binary first defects in degree four with a further layer, before assembly of row D. -/
 noncomputable section
 namespace HilbertModality.Rows
 open Module Fibers TopLayer
@@ -62,13 +62,4 @@ theorem Defect.binary_four (h : Defect H 4) (hn : embDim H = 2) (ho : ¬OneTempl
     exact Flat.three h hn h4 h5.ge (by decide) le_rfl (by decide)
   exact h.four_at_four hn h4 ho
 
-theorem upperRowD (h : rowD H = true) : ModalityAtMost H 1 := by
-  simp only [rowD,Bool.or_eq_true,Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq] at h
-  rcases h with (he|⟨hs,he⟩)|⟨⟨hm,hu⟩,he⟩
-  · rw [he];exact Binary.Lifting.short
-  · obtain ⟨s,hs'⟩ := Nat.exists_eq_add_of_le' hs
-    rw [he,hs']
-    exact Binary.Lifting.long s
-  rw [he]
-  exact Binary.Four.plateau _ hm hu
 end HilbertModality.Rows

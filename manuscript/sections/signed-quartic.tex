@@ -1,0 +1,131 @@
+\subsection{The signed quartic of a cubic pencil}\label{subsec:signed-quartic}
+
+For $H=(1,2,3,2)$ we can recover the entire diagram from
+Example~\ref{ex:quartic-diagram} by retaining one scalar.
+In a basis of $\fm^3$ take the columns $x^3,x^2y,xy^2,y^3$ and
+their minors $p_{ij}$, numbered from zero. Since $\fm^4=0$ the
+columns depend only on the linear generators. Write
+\[
+ (p_{01},p_{02},p_{03},p_{12},p_{13},p_{23})
+   =(a,2b,3(c+\kappa),c-\kappa,2d,e).
+\]
+For $\ell=Xx+Yy$ the determinant of $\ell^2x,\ell^2y$ is
+\[
+ Q=aX^4+4bX^3Y+6cX^2Y^2+4dXY^3+eY^4.
+\]
+The Pl\"ucker equation $p_{01}p_{23}-p_{02}p_{13}+p_{03}p_{12}=0$
+becomes $I=3\kappa^2$ for the projective pair $[Q:\kappa]$, where
+\[
+ I=ae-4bd+3c^2,\qquad J=ace+2bcd-ad^2-b^2e-c^3 .
+\]
+Each pair gives a unique pencil, the kernel of any rank-two matrix
+with those projective minors. A generator change $g$ gives
+$[Q\circ g:(\det g)^2\kappa]$. Indeed the determinant defining $Q$
+has the extra common factor $\det g$, and $p_{03}-3p_{12}$ acquires
+$(\det g)^3$. The latter identity and the factors
+$(\det g)^4,(\det g)^6$ for $I,J$ under precomposition follow by
+substitution for diagonal matrices, a shear and interchange.
+
+\paragraph{Classes and covers.}
+Here is the list without repetitions. The last column gives the
+presentation orbit dimension.
+\[
+\begin{array}{@{}llll@{}}
+\toprule
+ & (a,b,c,d,e\,;\kappa)&\text{Immediate specializations}&p\\
+\midrule
+ P &(1,0,0,0,0\,;0)&\text{none}&1\\
+ T &(0,0,0,1,0\,;0)&P&2\\
+ D_{\pm} &(0,0,\pm1,0,0\,;1)&P&2\\
+ R_\infty &(1,0,0,1,0\,;0)&T&3\\
+ R_t,\ t\in\C &(t,-3/4,0,1,0\,;1)&T,\ \text{also }D_\pm
+      \text{ if }t=\pm1&3\\
+\bottomrule
+\end{array}
+\]
+Without a simple root the quartic is a fourth power or has two
+double roots, giving $P$ or $D_\pm$. Otherwise put a simple root
+at $(0:1)$, so $e=0$ and $d\ne0$. Substitute $Y-cX/(2d)$ for $Y$
+to kill $c$ and rescale the pair to make $d=1$. Scaling $X$ by
+$u$ and restoring $d=1$ sends $(a,b,\kappa)$ to
+$(u^3a,u^2b,u\kappa)$. If $\kappa=0$ then $b=0$, giving $T$ or
+$R_\infty$. Otherwise set $\kappa=1$. Now $b=-3/4$ and
+$a=t=-J/\kappa^3$. This invariant distinguishes all $R_t$ and
+also separates $D_+$ from $D_-$. The remaining distinctions follow
+from the root multiplicities and vanishing of $\kappa$.
+Indeed $R_\infty$ has four distinct roots. For $R_t$ the three
+roots off $(0:1)$ satisfy $4z^3-3z+t=0$ with $z=Y/X$, giving
+type $211$ exactly at $t=\pm1$ and type $1111$ otherwise.
+
+\paragraph{The two signs.}
+Forgetting $\kappa$ defines a finite equivariant surjection $\pi$
+onto the quartics for $(1,2,3,4,1)$ in Example~\ref{ex:quartic-diagram}.
+Indeed $Q\ne0$ and in any affine coefficient chart we adjoin a
+square root of $I/3$. The sign change is precisely complementary
+duality. Choose coordinates with $a=1$ and write
+\[
+ (xy^2,y^3)=(x^3,x^2y)\begin{pmatrix}u&w\\v&z\end{pmatrix},
+ \qquad (u,v,w,z)=(\kappa-c,2b,-2d,3(c+\kappa)).
+\]
+The polar pairing of corresponding cubic monomials in the dual
+bases has diagonal $(1,1/3,1/3,1)$ by \eqref{eq:polar-coordinate}.
+Thus in generators $\xi=y^*,\eta=-x^*$ the annihilator relations are
+\[
+ \xi\eta^2=-(z/3)\xi^3+v\xi^2\eta,\qquad
+ \eta^3=w\xi^3-3u\xi^2\eta.
+\]
+This fixes $Q$ and negates $\kappa$.
+Thus the fibres on classes are $\{A,A^\vee\}$.
+Duality exchanges $D_+$ and $D_-$ and takes $R_t$ to $R_{-t}$
+by the scaling $u=-1$. It fixes $P,T,R_0,R_\infty$.
+
+The finite map preserves orbit dimensions and takes each orbit
+closure onto the closure of its image. It gives the quotient
+topology on classes and is open as well as closed, since the
+saturation of an open set is its union with its dual.
+Consequently every quartic specialization lifts from each chosen
+source to some sign of the target. In Example~\ref{ex:quartic-diagram}
+the only target with two possible signs in a proper specialization
+is $22$. On the closure of $R_t$ the equation $J+t\kappa^3=0$
+persists, allowing only $D_+$ for $t=1$ and $D_-$ for $t=-1$.
+This proves the table, since every lifted cover drops dimension
+by one and every $R_t$, including $R_\infty$, specializes through
+$T$ to $P$. In particular
+for both the order and its cover relation we have
+\[
+ \pi(B)\diamond\pi(A)\iff B\diamond A\ \text{or}\ B\diamond A^\vee
+ \qquad(\diamond\ \in\{\le,\lessdot\}).
+\]
+The law orbit and derivation dimensions upstairs are $35+p$ and
+$14-p$ by \eqref{eq:terminal-shifts} and \eqref{eq:terminal-derivations}.
+
+\paragraph{Fields and lifting.}
+On quartics with at least three distinct roots the parameter
+$s=[-I^3:64J^2]$ is complete. Indeed the images of the $R_t$ have
+\[
+ s=-\frac{27}{64t^2},\qquad 0\longleftrightarrow\infty ,
+\]
+so equality means exactly equality up to sign. For finite $s\ne0$
+the quartic $(s,s,0,1,0)$ in binomial coordinates has this parameter
+and a simple root at $(0:1)$. For $s=0,\infty$ use the images of
+$R_\infty,R_0$ respectively. The restriction on the number of
+roots separates $211$ from $22$. Both have $s=-27/64$, and the
+latter has the two rational lifts $D_\pm$.
+
+Over any subfield $K\subseteq\C$ take the field of moduli to be the
+fixed field of the stabilizer of the class in $\Aut(\C/K)$.
+For $R_t$ this is $K(t)$ for finite $t$, and for the quartic of
+finite parameter $s$ it is $K(s)$.
+The other labels on each list have field of moduli $K$.
+Indeed automorphisms over $K$ act on the labels by acting on
+their parameters, and the fixed field of $\Aut(\C/L)$ is $L$ for
+each intermediate field $L$. Each class has a model over its field
+of moduli by the displayed coordinates and row reduction in a
+nonzero minor chart. Thus complementary duality preserves the field of moduli,
+whereas forgetting the sign can reduce $K(t)$ to $K(t^2)$ without
+changing transcendence degree.
+
+In particular a quartic class with $s\in K^\times$ lifts to a
+pencil class having a $K$-model precisely when $-27/(64s)$ is a
+square in $K$. At $s=27/64$ the quartic is defined over $\Q$,
+but its only lifts $R_i,R_{-i}$ have no real model.

@@ -1,6 +1,7 @@
+import HilbertModality.BinaryCubicBounds
 import HilbertModality.HigherModalityBounds
 import HilbertModality.OffListBounds
-import HilbertModality.BinaryCubicBounds
+import HilbertModality.TerminalRows
 
 /-! The four higher bounds and all five statements of the classification. -/
 namespace HilbertModality
@@ -43,7 +44,7 @@ theorem thresholdClassification : ThresholdClassification := classificationState
 
 /-- The four higher-modality bounds in the original reduction. -/
 theorem higherModalityBounds : HigherModalityBounds :=
-  ⟨Pencil4.plateau, fun _ h _ ↦ h.upper,
+  ⟨Quartet.Tail.plateau_bound, fun _ h _ ↦ h.upper,
     fun _ _ _ ha hf ho _ _ _ _ _ _ ↦ remainingCases _ ha hf ho, Narrow.exactRange⟩
 
 theorem residualBounds : ResidualBounds :=

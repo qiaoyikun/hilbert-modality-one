@@ -1,0 +1,153 @@
+\subsection{Full growth up to the last degree}\label{subsec:terminal}
+
+Fix $n\ge1$, $d\ge2$, $N=N_d(n)$ and $q+r=N$ with $q>0$, $r\ge0$.
+Call
+\[
+ H_q=(1,n,N_2(n),\ldots,N_{d-1}(n),q)
+\]
+a \emph{terminal} profile, with the middle string empty for $d=2$.
+There are $q$ outputs and $r$ relations in degree $d$. By
+Proposition~\ref{prop:presentation} every ideal is just an $r$-plane
+of $S_d$. Only the linear part of a substitution acts on it.
+Thus $Y_{H_q}=\operatorname{Gr}(r,S_d)$ has dimension $b=qr$ and
+the action factors through $\PGL_n$. Write $p(A)$ for the dimension
+of a presentation orbit and $D_q=\sum_{i=1}^{d-1}N_i(n)+q$.
+
+\paragraph{Derivations.}
+Write $A=T/(R)$ for $R\subset S_d$, and use the chosen generators
+to split $\fm=V\oplus\fm^2$. For $U\in\operatorname{End}(V)$ let
+$D_U$ be its extension to $T$ by the product rule. Then, as vector spaces,
+\begin{equation}\label{eq:terminal-derivations}
+ \operatorname{Der}_{\C}(A)
+ \simeq \mathfrak s_R\oplus\Hom(V,\fm^2),\qquad
+ \mathfrak s_R=\{U:D_U R\subseteq R\},\qquad
+ p(A)=n^2-\dim\mathfrak s_R .
+\end{equation}
+Indeed a derivation preserves $\fm$. If $a$ has nilpotency index
+$l$, differentiating $a^l=0$ gives $a^{l-1}\delta(a)=0$, so
+$\delta(a)$ cannot be a unit. Conversely, prescribing the images
+of the generators in $\fm$ respects the cutoff. On a degree-$d$
+relation only the linear parts of these images contribute, giving
+exactly the condition on $U$. The orbit formula follows since
+$\mathfrak s_R$ is the Lie algebra of the stabilizer in $\GL(V)$
+and the characteristic is zero. With a lower relation the correction
+in $\fm^2$ can affect the next degree, so this splitting need no
+longer hold.
+
+\paragraph{Complementary profiles.}
+When $r>0$, taking annihilators and identifying $V^*$ with $V$
+interchanges $H_q$ and $H_r$. The identification
+$(\Sym^d V)^*=\Sym^d(V^*)$ uses characteristic zero.
+This is an isomorphism of Grassmannians intertwining the actions
+by inverse transpose, so it preserves orbit dimensions, modality
+and specialization. At a common presentation dimension $p$,
+\eqref{eq:incidence} gives
+\begin{equation}\label{eq:terminal-shifts}
+ \dim\Aut A_i=nD_i-p,\qquad
+ \dim O_i=D_i(D_i-n)+p,\qquad i=q,r ,
+\end{equation}
+where $O_i$ is the law orbit. Indeed its stabilizer consists of
+the algebra automorphisms restricted to the radical. The shifts
+from $q$ to $r$ are $n(r-q)$ and $(r-q)(D_q+D_r-n)$ respectively.
+The second applies also to dimensions of corresponding nonempty
+unions by Theorem~\ref{thm:modality}. When $q<r$ both shifts are
+positive. Thus even the minimum of either label distinguishes
+the profiles, irrespective of how one matches the classes.
+
+\paragraph{One relation and one output.}
+Suppose $R=\C z$. In the complementary quotient the degree-$d$
+piece is $\Sym^d(V^*)/z^\perp$. Pairing with $z$ identifies this
+line with $\C$. Write $w$ for the vector corresponding to $1$
+and $x_i$ for the dual generators. The pairing is normalized by
+\begin{equation}\label{eq:polar-coordinate}
+ \Big(\sum_i y_i x_i\Big)^d=z(y)w,\qquad
+ x^\alpha=\frac{z_\alpha}{\binom{d}{\alpha}}\,w
+ \quad (|\alpha|=d),
+\end{equation}
+where $z(y)=\sum_\alpha z_\alpha y^\alpha$. The first equality
+is evaluation on a pure power and the second follows by comparing
+coefficients. Thus for cubics one divides the coefficients by
+$1,3,6$ for one, two, three distinct indices respectively.
+In writing a multiplication table it suffices to check that the
+proposed $D_q$ radical vectors for $H_q$ include the generators
+and that their span is closed under products. They then span the
+radical, so they are a basis.
+
+\begin{theorem}[Terminal formula]\label{thm:terminal-formula}
+Put $D=D_q$. Then
+\[
+ \boxed{\ \mu(H_q)=\max(0,qr+1-n^2)\ },\qquad
+ P:=\max_A p(A)=\min(qr,n^2-1).
+\]
+The largest law orbit has dimension $D(D-n)+P$ and the smallest
+automorphism group has dimension $nD-P\ge n(D-n)+1$.
+If $qr\ge n^2$, only the stratum with law orbit dimension
+$D(D-n)+n^2-1$ attains the modality. In particular, when
+$qr=n^2$ there are only finitely many classes with smaller orbits.
+\end{theorem}
+
+\begin{proof}
+The largest orbits fill a dense open subset of the Grassmannian,
+so $b-P\le\mu(H_q)$ and $P\le\min(b,n^2-1)$. This gives the lower
+bound. For $b\ge n^2$ the essential estimate is
+\[
+ \dim\{J\in Y_{H_q}:p(T/J)=p\}-p\le b-n^2
+ \qquad (p<n^2-1).
+\]
+We prove it in Proposition~\ref{prop:terminal-saving} by counting
+planes invariant under a nonscalar infinitesimal substitution.
+The remaining stratum contributes at most $b-(n^2-1)$.
+Thus equality holds and only that stratum can attain it.
+At $b=n^2$ every smaller stratum is a finite union of orbits
+by the component argument of Proposition~\ref{prop:finite-iff-zero}.
+
+To finish the proof and locate every terminal row of modality one,
+suppose $b\le n^2$.
+If $r=0$ the space is a point. Otherwise put $m=\min(q,r)$.
+For $1\le j\le m$ we have
+\[
+ jN\le qr+j^2\le n^2+j^2
+\]
+by expanding $(q-j)(r-j)$. In degree two, $m=1$ gives strict
+inequality $b<n^2$. For $m\ge2$ take $j=2$ to get $n\le4$,
+and $j=3$ rules out $m\ge3$ at $n=4$. For $d\ge3$, $j=1$
+gives $N_3(n)-n^2=\binom n3\le1$. At $n=3$ this forces $d=3$,
+and at $n=2$ it gives $d\le4$. Substitution leaves the following
+complete table up to duality.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$d$ & $(n,m)$ with $qr<n^2$ & $(n,m)$ with $qr=n^2$\\
+\midrule
+2 & $(n,1)$ for $n\ge2$, $(3,2)$ & $(3,3)$, $(4,2)$\\
+3 & $(2,1)$ & $(2,2)$, $(3,1)$\\
+4 & none & $(2,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the strict column a single quadric is classified by rank and a
+binary cubic by root multiplicities. Ternary pencils have eight
+classes by the linear algebra calculation in
+Lemma~\ref{lem:terminal-finite-pencil} of Section~\ref{sec:quadratic-two-generator}.
+This proves the formula. Finally $b-P\le\mu(H_q)$ forces
+$P=\min(b,n^2-1)$, and \eqref{eq:terminal-shifts} gives both
+remaining extrema, also for $r=0$ by \eqref{eq:incidence}.
+\end{proof}
+
+In particular for two generators the answer for \emph{every} last
+layer is $\max(0,q(d+1-q)-3)$. The full prefix matters. With an
+earlier defect the last kernel must contain products of earlier
+relations and filtered corrections can contribute new parameters.
+
+\begin{example}[Monomial relations]\label{ex:terminal-monomials}
+For a monomial plane $R$, the dimension $p(A)$ is the number of
+ordered substitutions $x_i\mapsto x_j$, $i\ne j$, that take some
+basis monomial outside $R$ by replacing one factor. Indeed, on
+each monomial the different substitutions give distinct monomials
+with nonzero integer multipliers. Each forbidden substitution
+therefore sets one matrix entry to zero in
+\eqref{eq:terminal-derivations}, however often it occurs.
+In three variables the lines spanned by $z^3,x^2z,xyz$ give
+$p=2,4,6$ respectively. The same numbers hold for the one-output
+algebras by duality.
+\end{example}

@@ -1,8 +1,8 @@
-Imported project modules: 573
-Physical source lines, including the root, comments and blanks: 73177
+Imported project modules: 629
+Physical source lines, including the root, comments and blanks: 125875
 Check scripts (separate): 8
-Safe entries by kind: ('definition', 2946) ('other', 485) ('theorem', 12444)
-Distinct safe names: 15778 ('definition', 2946) ('other', 485) ('theorem', 12347)
+Safe entries by kind: ('definition', 4782) ('other', 785) ('theorem', 19051)
+Distinct safe names: 24520 ('definition', 4782) ('other', 785) ('theorem', 18953)
 Reachability in project types and bodies, counting the root
 root                                  names   thms
 admissibilityStatement                  393    313
@@ -16,17 +16,29 @@ Infinitesimal.upper                     466    352
 Infinitesimal.intrinsic                 472    355
 intrinsicFiniteClassification          5196   4436
 OneTemplate.lower                      5229   4469
-OneTemplate.modality                   7838   6649
+OneTemplate.modality                  10080   8504
 remainingCases                         6439   5574
-residualBounds                        11806  10209
-higherModalityBounds                  11732  10146
-classificationStatement               11812  10213
+residualBounds                        14047  12063
+higherModalityBounds                  13973  12000
+classificationStatement               14053  12067
 exactTwoStatement                      5842   4992
-fiveStatements                        12092  10430
+fiveStatements                        14218  12202
 Examples.filteredExample                200    155
-Counts.count_one                      12109  10421
-Counts.count_at_most_one              12263  10534
-Counts.counts                         12360  10617
+Counts.count_one                      14350  12275
+Counts.count_at_most_one              14504  12388
+Counts.counts                         14601  12471
+MainResults.threshold                 14138  12114
+MainResults.one_parameter             14097  12091
+MainResults.embedding_bound           14098  12092
+MainResults.terminal_formula           3242   2634
+MainResults.terminal_cases             3245   2637
+MainResults.terminal_one_iff           3258   2650
+MainResults.binary_terminal            3244   2636
+MainResults.quadratic_threshold        3256   2648
+MainResults.conditional_limits        14560  12438
+ScalarTail.chain_of_power                22     13
+ScalarTail.Chain.graded                  45     37
+ScalarTail.scalar_tail                   63     48
 Selected reachable names (not a test of logical necessity)
 admissibilityStatement: -
 finitenessCriterion: -
@@ -39,17 +51,36 @@ Infinitesimal.upper: Fibers.decomposition Fibers.transversal
 Infinitesimal.intrinsic: Fibers.decomposition Fibers.transversal Infinitesimal.upper
 intrinsicFiniteClassification: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Rows.Valid Rows.polynomial_count
 OneTemplate.lower: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Rows.Valid Rows.polynomial_count
-OneTemplate.modality: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
+OneTemplate.modality: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
 remainingCases: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Rows.Valid
-residualBounds: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
-higherModalityBounds: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification
-classificationStatement: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
+residualBounds: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
+higherModalityBounds: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification
+classificationStatement: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower
 exactTwoStatement: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification
 fiveStatements: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
 Examples.filteredExample: -
-Counts.count_one: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
-Counts.count_at_most_one: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
-Counts.counts: Fibers.decomposition Fibers.transversal Fibers.parameter_bound Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement Counts.sparseKey
+Counts.count_one: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+Counts.count_at_most_one: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+Counts.counts: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement Counts.sparseKey
+MainResults.threshold: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+MainResults.one_parameter: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+MainResults.embedding_bound: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+MainResults.terminal_formula: Fibers.decomposition Fibers.parameter_bound transportShift
+MainResults.terminal_cases: Fibers.decomposition Fibers.parameter_bound transportShift
+MainResults.terminal_one_iff: Fibers.decomposition Fibers.parameter_bound transportShift
+MainResults.binary_terminal: Fibers.decomposition Fibers.parameter_bound transportShift
+MainResults.quadratic_threshold: Fibers.decomposition Fibers.parameter_bound transportShift
+MainResults.conditional_limits: Fibers.decomposition Fibers.transversal Fibers.parameter_bound transportShift Infinitesimal.upper Infinitesimal.intrinsic Rows.Valid Rows.polynomial_count finiteClassification OneTemplate.lower classificationStatement
+ScalarTail.chain_of_power: -
+ScalarTail.Chain.graded: -
+ScalarTail.scalar_tail: -
+Terminal proof reaches both quadratic weight bounds, the plane estimate and the higher test.
+The terminal proof is independent of the finite and modality-one classifications
+and of the separate upper bounds for the eight equality profiles.
+Rows B, D, F and G each reach the terminal formula.
+No dependency in either direction between the selected examples and the three main proofs.
+Checked derivation coordinates, polarization, the signed and plane cubic calculations,
+the rank and Hessian tests, congruence and the singular four-variable reduction.
 No path from classificationStatement to presentationStatement
 classificationStatement -> OneTemplate.modality -> OneTemplate.lower
 classificationStatement -> remainingCases
@@ -72,3 +103,9 @@ classificationStatement -> Narrow.exactRange -> Narrow.allPositive -> Narrow.upp
 classificationStatement -> remainingCases -> Rows.off_list -> Rows.Defect.binary_done -> Rows.Defect.binary_four -> Rows.vary_rank -> Rows.Vary.lower_rank -> Rows.countRows
 No path from classificationStatement to Pencil.finite_orbit_fiber
 Counts.counts -> Counts.exceptional_real -> Counts.exceptional_explicit -> Counts.exceptional_bound -> Counts.half_card -> Counts.sparseKey
+classificationStatement -> OneTemplate.modality -> LaterOneRows.upper -> Binary.Lifting.Strip.upperRowB -> MainResults.terminal_at_square -> MainResults.terminal_cases -> MainResults.terminal_threshold -> MainResults.terminal_formula
+MainResults.quadratic_threshold -> MainResults.terminal_cases -> MainResults.terminal_threshold -> MainResults.terminal_formula
+No path from MainResults.terminal_formula to classificationStatement
+No path from MainResults.terminal_formula to Pencil.finite_orbit_fiber
+No path from MainResults.quadratic_threshold to classificationStatement
+No path from ScalarTail.Chain.graded to classificationStatement

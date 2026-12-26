@@ -12,8 +12,9 @@ from math import comb
 from pathlib import Path
 import re
 
-from modality import decision
+from modality import decision, terminal_modality
 from crosscheck import admissible, atlas_order
+from finite_type import is_finite_type
 from validate import direct, letter
 import check_threshold
 import word_check
@@ -54,14 +55,45 @@ def test_small():
     assert [decision((1,3,2,2)+(1,)*s).dimension for s in range(3)] == list("021")
     assert decision((1,4,9,16)).dimension == "1"
     assert decision((1,3,3,2)).dimension == ">=2"
-    for bad in [(1,0), (1,2,2,3), (1,3,5,8)]:
-        try:
-            decision(bad)
-        except ValueError:
-            continue
-        raise AssertionError(bad)
+    for classify in (decision, terminal_modality):
+        for bad in [(1,0), (1,2,2,3), (1,3,5,8)]:
+            try:
+                classify(bad)
+            except ValueError:
+                continue
+            raise AssertionError(bad)
     assert lengths.counts(35) == (51,31,82)
     print("All 762 inputs through length 15 and boundary examples passed")
+
+
+def test_terminal():
+    ones = set()
+    tested = 0
+    for n in range(1, 7):
+        for d in range(2, 7):
+            prefix = tuple(comb(n+i-1, i) for i in range(d))
+            values = []
+            for q in range(1, comb(n+d-1, d)+1):
+                h = prefix + (q,)
+                mu = terminal_modality(h)
+                assert mu is not None and mu >= 0, h
+                assert (mu == 0) == is_finite_type(h), h
+                assert (mu <= 1) == direct(h), h
+                assert decision(h).dimension == (str(mu) if mu <= 1 else ">=2"), h
+                if mu == 1:
+                    ones.add(h)
+                values.append(mu)
+                tested += 1
+            assert values[-1] == 0 and values[:-1] == values[-2::-1], prefix
+    assert ones == {(1,3,3), (1,4,2), (1,4,8), (1,2,3,2), (1,3,6,1),
+                    (1,3,6,9), (1,2,3,4,1), (1,2,3,4,4)}
+    assert terminal_modality((1,5,2)) == 2
+    assert terminal_modality((1,3,6,5)) == 17
+    assert terminal_modality((1,2,3,4,5,3)) == 6
+    for h in [(1,), (1,4), (1,3,2,2), (1,3,2,2,1), (1,4,9,16),
+              (1,2,3,4,1,1), (1,3,3,2)]:
+        assert terminal_modality(h) is None, h
+    print(f"Terminal cases verified on {tested} inputs, including {len(ones)} profiles of modality one")
 
 
 def test_samples():
@@ -96,6 +128,7 @@ def main():
     args = parser.parse_args()
     check_manifest()
     test_small()
+    test_terminal()
     test_samples()
     if args.full:
         output = StringIO()
